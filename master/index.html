@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chisel Master</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F4F6FB;--card:#fff;--ink:#172033;--mute:#6B7488;--faint:#9AA3B5;--line:#E4E8F0;--blue:#1E7BD8;--blueL:#E6F0FC;--green:#1FA872;--greenL:#E3F6EE;--gold:#E9A100;--violet:#6C4CE0;--red:#D9434A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:#111827;color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+header b{font-size:16px}
+header .sp{flex:1}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav button{background:none;border:0;color:#9CA3AF;font-weight:700;padding:7px 12px;border-radius:9px}
+header nav button.on{background:#1F2937;color:#fff}
+header small{color:#9CA3AF}
+.hbtn{background:#1F2937;border:0;color:#E5E7EB;border-radius:9px;padding:7px 12px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+h2{font-size:15px;margin:22px 0 10px;color:#374151;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.15}
+.kpi span{color:var(--mute);font-size:12.5px}
+.kpi i{font-style:normal;font-size:12px;color:var(--faint)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #F0F2F6;vertical-align:top}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#F7F9FC}
+.ok{color:var(--green);font-weight:800}
+.no{color:#C5CDDB;font-weight:800}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#EEF1F6;color:#4A5468;margin:1px 2px 1px 0}
+.tag.b{background:var(--blueL);color:#1760C2}.tag.g{background:var(--greenL);color:var(--green)}.tag.v{background:#EEEAFD;color:var(--violet)}.tag.o{background:#FFF0E0;color:#B5620B}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:6px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.bars i{display:block;width:100%;background:var(--blue);border-radius:5px 5px 2px 2px;min-height:2px}
+.bars span{font-size:10px;color:var(--faint)}
+.bars em{font-style:normal;font-size:10.5px;color:var(--mute);font-weight:700}
+.hb{display:flex;align-items:center;gap:8px;margin:5px 0}
+.hb label{width:170px;flex:none;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{flex:1;height:12px;background:#EEF1F6;border-radius:9px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--violet);border-radius:9px}
+.hb b{width:48px;text-align:right;font-size:12.5px}
+.funnel .hb .t i{background:var(--green)}
+.mono{font:12px/1.5 ui-monospace,Menlo,monospace;color:#374151;word-break:break-all}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{width:100%;resize:vertical}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.btn.soft{background:var(--blueL);color:#1760C2}
+.btn.red{background:#FDECEC;color:var(--red)}
+.btn:disabled{opacity:.5}
+.login{max-width:380px;margin:10vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.login h1{margin:0 0 4px;font-size:22px}
+.login p{color:var(--mute);margin:0 0 16px}
+.login input{width:100%;margin-bottom:10px}
+.msg{margin-top:10px;font-size:13px;color:var(--mute)}
+.msg.err{color:var(--red)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.08);z-index:20;overflow-y:auto;padding:18px 20px;transform:translateX(105%);transition:transform .22s}
+.drawer.show{transform:none}
+.drawer h3{margin:0;font-size:19px}
+.x{float:right;background:#F3F4F6;border:0;border-radius:9px;padding:6px 10px;font-weight:700}
+.note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-size:13px;color:#78350F;margin-bottom:14px}
+.muted{color:var(--mute)}
+.small{font-size:12px}
+.timeline td{font-size:12.5px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1E2638;color:#fff;border-radius:12px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="root"><div class="login"><h1>Chisel Master</h1><p>Loading…</p></div></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* Same project and PUBLISHABLE key as the app (www/cloud.js). Never put the secret or service_role key here.
+   Reading data needs a signed-in admin account; see supabase-master.sql. */
+const CLOUD = {url:"https://tnywmakurofeyrzsosql.supabase.co", key:"sb_publishable_ADVR85-m1fEcb_r3axTxug_50TTaTOE"};
+const DEMO = /[?&]demo\b/.test(location.search);
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dayOf = at => dkey(new Date(at));
+const addDays = (k, n) => { const [y,m,d] = k.split("-").map(Number); const x = new Date(y, m-1, d + n); return dkey(x); };
+const today = () => dkey(new Date());
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDay = k => { const [y,m,d] = k.split("-").map(Number); return `${MON[m-1]} ${d}`; };
+const fmtTime = at => new Date(at).toLocaleString([], {month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"});
+const ago = at => { if(!at) return "never"; const s = (Date.now() - new Date(at)) / 1000; return s < 90 ? "just now" : s < 3600 ? Math.round(s/60) + " min ago" : s < 86400 ? Math.round(s/3600) + " h ago" : Math.round(s/86400) + " d ago"; };
+const med = a => { if(!a.length) return null; const s = a.slice().sort((x,y) => x - y), m = Math.floor(s.length/2); return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; };
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+const secs = ms => ms == null ? "–" : ms < 60000 ? (ms/1000).toFixed(1) + " s" : `${Math.floor(ms/60000)}m ${Math.round(ms % 60000 / 1000)}s`;
+const style = n => n == null ? "–" : n < 40 ? "Starter" : n > 60 ? "Striver" : "In between";
+const CORE = ["app_opened","task_added","task_completed","task_rolled_over","habit_checked","onboarding_answered","notification_sent","notification_opened"];
+const ACTIVE_SKIP = new Set(["notification_sent"]);
+let toastT = null;
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+let sb = null, D = {devices:[], events:[], messages:[], config:{}, loadedAt:null, days:30}, tab = "overview", filt = {t:"", dev:"", q:""};
+
+/* ---------- sign in ---------- */
+function loginView(msg, err){
+  $("#root").innerHTML = `<div class="login"><h1>Chisel Master</h1><p>Sign in with the admin account. The first account that signs in here becomes the admin.</p>
+    <input type="email" id="em" placeholder="Email" autocomplete="username"><input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+    <div class="row"><button class="btn" id="si">Sign in</button><button class="btn soft" id="su">Create account</button></div>
+    <div class="msg${err ? " err" : ""}" id="lm">${esc(msg || "")}</div>
+    <p class="small muted" style="margin-top:16px">Just looking? <a href="?demo">Open with sample data</a>.</p></div>`;
+  $("#si").onclick = () => auth(false); $("#su").onclick = () => auth(true);
+  $("#pw").addEventListener("keydown", e => { if(e.key === "Enter") auth(false); });
+}
+async function auth(create){
+  const em = $("#em").value.trim(), pw = $("#pw").value, lm = $("#lm");
+  if(!em || pw.length < 8){ lm.className = "msg err"; lm.textContent = "Enter your email and a password of at least 8 characters."; return; }
+  lm.className = "msg"; lm.textContent = create ? "Creating account…" : "Signing in…";
+  const r = create ? await sb.auth.signUp({email:em, password:pw}) : await sb.auth.signInWithPassword({email:em, password:pw});
+  if(r.error){ lm.className = "msg err"; lm.textContent = r.error.message; return; }
+  if(!r.data.session){ lm.textContent = "Account created. Confirm it from the email Supabase sent you, then sign in."; return; }
+  afterLogin();
+}
+async function afterLogin(){
+  const r = await sb.rpc("mvp_claim_admin");
+  if(r.error){ loginView("Couldn’t check admin rights: " + r.error.message + ". Has supabase-master.sql been run?", true); return; }
+  if(!r.data){ await sb.auth.signOut(); loginView("This account isn’t the admin. Only the first account that signed in here is.", true); return; }
+  await load();
+}
+
+/* ---------- data ---------- */
+async function load(){
+  $("#root").innerHTML = shellHTML() + `<main><div class="card">Loading data…</div></main>`; bindShell();
+  if(DEMO){ demoData(); render(); return; }
+  try{
+    const since = new Date(Date.now() - D.days * 864e5).toISOString();
+    const [dv, ms, cf] = await Promise.all([sb.from("mvp_devices").select("*"), sb.from("mvp_messages").select("*").order("id", {ascending:false}).limit(200), sb.from("mvp_config").select("*")]);
+    for(const x of [dv, ms, cf]) if(x.error) throw x.error;
+    let ev = [], from = 0;
+    while(true){
+      const r = await sb.from("mvp_events").select("id,device_id,t,at,d,v").gte("at", since).order("id", {ascending:true}).range(from, from + 999);
+      if(r.error) throw r.error;
+      ev = ev.concat(r.data); if(r.data.length < 1000 || ev.length >= 60000) break; from += 1000;
+    }
+    D.devices = dv.data; D.messages = ms.data; D.config = Object.fromEntries(cf.data.map(r => [r.key, r.value])); D.events = ev; D.loadedAt = Date.now();
+    render();
+  }catch(e){ $("main").innerHTML = `<div class="card"><b>Couldn’t load data.</b><p class="muted">${esc(e.message || e)}</p><p class="small muted">Check that supabase-master.sql has been run in Supabase.</p></div>`; }
+}
+function demoData(){
+  const names = ["Ekin","Mertcan","Ayşe","","Deniz","Can","","Zeynep","Efe"], now = Date.now(), ev = [], dev = [];
+  let id = 1; const R = n => Math.floor(Math.random() * n);
+  names.forEach((nm, i) => {
+    const did = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12), start = now - (R(12) + 1) * 864e5;
+    dev.push({id:did, name:nm, score:R(101), color:"clay", version:"0.1.0", platform:i % 4 ? "android" : "web", info:{notif:i % 3 !== 0, habits:1, lang:"tr-TR", level:1 + R(4)}, first_seen:new Date(start).toISOString(), last_seen:new Date(now - R(3) * 864e5 - R(36e5)).toISOString()});
+    const push = (t, at, d) => ev.push({id:id++, device_id:did, t, at:new Date(at).toISOString(), d:d || {}, v:"0.1.0"});
+    ["regular","miss","drive"].forEach((q, k) => push("onboarding_answered", start + 5000 + k*4000, {q, a:["start","onoff","steady"][R(3)]}));
+    push("onboarding_done", start + 20000 + R(60000), {ms:40000 + R(90000), screens:5, score:R(101), habit:true});
+    for(let d = 0; d < 12; d++){
+      const day = start + d * 864e5; if(day > now || Math.random() < .3) continue;
+      push("app_opened", day + 3600e3, {cold:true, loadMs:30 + R(60)});
+      push("screen", day + 3600e3 + 2000, {tab:"today"});
+      const n = 1 + R(4);
+      for(let k = 0; k < n; k++){
+        const src = ["type","type","voice","calendar"][R(4)];
+        push("tap", day + 3601e3 + k*9000, {a:["mic","done","open","sugg","tab:cal","day"][R(6)], tab:"today"});
+        push("task_added", day + 3602e3 + k*9000, {kind:R(6) ? "task" : "goal", src, whenWhere:R(3) === 0, sinceOpenMs:3000 + R(9000), tapsSinceOpen:1 + R(4)});
+        if(R(4)) push("task_completed", day + 3700e3 + k*9000, k ? {} : {first:true, ms:2500 + R(9000), taps:1 + R(4)});
+      }
+      if(R(2)) push("habit_checked", day + 4000e3, {day:d + 1});
+      if(R(3) === 0) push("task_rolled_over", day + 3600e3, {times:1});
+      if(R(2)){ push("notification_sent", day + 72000e3, {kind:"habit"}); if(R(2)) push("notification_opened", day + 72100e3, {action:R(2) ? "done" : "tap"}); }
+      if(R(3) === 0) push("voice_used", day + 3605e3, {chars:12 + R(20)});
+    }
+  });
+  D.devices = dev; D.events = ev.sort((a,b) => a.id - b.id); D.messages = [{id:1, device_id:null, text:"Welcome to the Chisel MVP test! Tell us what feels slow.", created_at:new Date(now - 2*864e5).toISOString()}];
+  D.config = {xp_mult:1, coin_mult:1, voice:true, tips:["Tap the mic and just say it."]}; D.loadedAt = Date.now();
+}
+
+/* ---------- metrics ---------- */
+function metrics(){
+  const ev = D.events, devs = D.devices, t = today();
+  const byDev = {}; devs.forEach(d => byDev[d.id] = {d, days:new Set(), ev:0, taps:0, done:0, added:0, first:null});
+  for(const e of ev){
+    let u = byDev[e.device_id]; if(!u) continue;
+    u.ev++; if(!ACTIVE_SKIP.has(e.t)) u.days.add(dayOf(e.at));
+    if(e.t === "tap") u.taps++; if(e.t === "task_completed" || e.t === "habit_checked") u.done++; if(e.t === "task_added") u.added++;
+  }
+  const users = Object.values(byDev);
+  const activeOn = k => users.filter(u => u.days.has(k)).length;
+  const wau = users.filter(u => [...Array(7)].some((_, i) => u.days.has(addDays(t, -i)))).length;
+  const firsts = ev.filter(e => (e.t === "task_completed" || e.t === "habit_checked") && e.d && e.d.first);
+  const kr1 = firsts.filter(e => e.d.ms < 5000 && e.d.taps <= 3).length;
+  const obs = ev.filter(e => e.t === "onboarding_done" && !(e.d && e.d.replay));
+  const cnt = {}; ev.forEach(e => cnt[e.t] = (cnt[e.t] || 0) + 1);
+  const adds = ev.filter(e => e.t === "task_added"), tasksOnly = adds.filter(e => e.d.kind !== "goal");
+  const ret = n => { const el = users.filter(u => addDays(dayOf(u.d.first_seen), n) <= t); return [el.filter(u => u.days.has(addDays(dayOf(u.d.first_seen), n))).length, el.length]; };
+  const days14 = [...Array(14)].map((_, i) => addDays(t, i - 13));
+  const evByDay = {}; ev.forEach(e => { const k = dayOf(e.at); evByDay[k] = (evByDay[k] || 0) + 1; });
+  const taps = {}; ev.filter(e => e.t === "tap").forEach(e => { const k = (e.d && e.d.a) || "?"; taps[k] = (taps[k] || 0) + 1; });
+  const onbDone = new Set(obs.map(e => e.device_id)), firstWin = new Set(ev.filter(e => e.t === "task_completed" || e.t === "habit_checked").map(e => e.device_id));
+  const cameBack = users.filter(u => [...u.days].some(k => k > dayOf(u.d.first_seen))).length;
+  return {users, dau:activeOn(t), wau, firsts, kr1, obs, cnt, adds, tasksOnly, ret, days14, activeOn, evByDay, taps, onbDone, firstWin, cameBack};
+}
+
+/* ---------- views ---------- */
+function shellHTML(){
+  return `<header><b>Chisel Master</b><nav>${[["overview","Overview"],["users","Users"],["events","Events"],["act","Messages & settings"]].map(([k,l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</nav>
+    <span class="sp"></span><small id="upd"></small><select class="hbtn" id="days" title="Data range">${[7,14,30,90].map(n => `<option value="${n}" ${D.days === n ? "selected" : ""}>Last ${n} days</option>`).join("")}</select>
+    <button class="hbtn" id="ref">Refresh</button>${DEMO ? `<span class="tag o">Sample data</span>` : `<button class="hbtn" id="out">Sign out</button>`}</header>`;
+}
+function bindShell(){
+  document.querySelectorAll("header [data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+  $("#ref").onclick = () => load();
+  $("#days").onchange = e => { D.days = +e.target.value; load(); };
+  if($("#out")) $("#out").onclick = async () => { await sb.auth.signOut(); loginView("Signed out."); };
+}
+function render(){
+  $("#root").innerHTML = shellHTML() + `<main id="main"></main><aside class="drawer" id="drawer"></aside>`; bindShell();
+  $("#upd").textContent = D.loadedAt ? "Updated " + ago(D.loadedAt) : "";
+  const m = metrics();
+  ({overview:viewOverview, users:viewUsers, events:viewEvents, act:viewAct})[tab](m);
+}
+function bars(vals, labels){
+  const mx = Math.max(1, ...vals);
+  return `<div class="bars">${vals.map((v, i) => `<div title="${labels[i]}: ${v}"><em>${v || ""}</em><i style="height:${Math.round(v / mx * 88)}%"></i><span>${labels[i].split(" ")[1]}</span></div>`).join("")}</div>`;
+}
+function hbars(obj, n, cls){
+  const arr = Object.entries(obj).sort((a,b) => b[1] - a[1]).slice(0, n || 12), mx = Math.max(1, ...arr.map(a => a[1]));
+  return arr.length ? `<div class="${cls || ""}">${arr.map(([k,v]) => `<div class="hb"><label title="${esc(k)}">${esc(k)}</label><div class="t"><i style="width:${Math.round(v / mx * 100)}%"></i></div><b>${v}</b></div>`).join("")}</div>` : `<p class="muted">No data yet.</p>`;
+}
+function viewOverview(m){
+  const n = D.devices.length, [r1, e1] = m.ret(1), [r7, e7] = m.ret(7);
+  const obMs = m.obs.map(e => e.d.ms).filter(x => x != null), fMs = m.firsts.map(e => e.d.ms), fT = m.firsts.map(e => e.d.taps);
+  const voice = m.adds.filter(e => e.d.src === "voice").length, ww = m.tasksOnly.filter(e => e.d.whenWhere).length, cal = m.adds.filter(e => e.d.src === "calendar").length, goals = m.adds.filter(e => e.d.kind === "goal").length;
+  const notifOn = D.devices.filter(d => d.info && d.info.notif).length;
+  let h = `<div class="grid g4">
+    <div class="card kpi"><b>${n}</b><span>installs (devices)</span></div>
+    <div class="card kpi"><b>${m.dau}</b><span>active today</span></div>
+    <div class="card kpi"><b>${m.wau}</b><span>active in the last 7 days</span></div>
+    <div class="card kpi"><b>${pct(r1, e1)}</b><span>day-1 return</span> <i>${r1}/${e1}</i></div>
+    <div class="card kpi"><b>${pct(r7, e7)}</b><span>day-7 return</span> <i>${r7}/${e7}</i></div>
+    <div class="card kpi"><b>${(m.cnt.task_completed || 0) + (m.cnt.habit_checked || 0)}</b><span>things done</span></div></div>`;
+  h += `<h2>OKR 1 key results, all users</h2><div class="grid g2">
+    <div class="card"><b>KR1 · open → first finished thing</b><p>Median <b>${secs(med(fMs))}</b> and <b>${med(fT) ?? "–"}</b> taps over ${m.firsts.length} sessions. <b>${pct(m.kr1, m.firsts.length)}</b> of sessions met “≤ 3 taps and under 5 s”.</p></div>
+    <div class="card"><b>KR2 · adding without friction</b><p>${m.adds.length} things added: ${pct(voice, m.adds.length)} by voice, ${pct(cal, m.adds.length)} from the calendar, ${goals} long-term goals.</p></div>
+    <div class="card"><b>KR4 · onboarding and when & where</b><p>Median onboarding <b>${secs(med(obMs))}</b> over ${obMs.length} people; ${pct(obMs.filter(x => x < 120000).length, obMs.length)} under 2 minutes. When & where filled on <b>${pct(ww, m.tasksOnly.length)}</b> of tasks.</p></div>
+    <div class="card"><b>KR5 · 8 core events</b><table>${CORE.map(k => `<tr><td><span class="${m.cnt[k] ? "ok" : "no"}">${m.cnt[k] ? "✓" : "○"}</span> ${k}</td><td style="text-align:right"><b>${m.cnt[k] || 0}</b></td></tr>`).join("")}</table></div></div>`;
+  h += `<h2>Last 14 days</h2><div class="grid g2"><div class="card"><b>Active people per day</b>${bars(m.days14.map(k => m.activeOn(k)), m.days14.map(fmtDay))}</div>
+    <div class="card"><b>Events per day</b>${bars(m.days14.map(k => m.evByDay[k] || 0), m.days14.map(fmtDay))}</div></div>`;
+  h += `<h2>Funnel and taps</h2><div class="grid g2"><div class="card"><b>From install to coming back</b>${hbars({"1 · installed":n, "2 · finished onboarding":m.onbDone.size, "3 · first thing done":m.firstWin.size, "4 · came back another day":m.cameBack}, 4, "funnel")}
+    <p class="small muted">Notifications allowed on ${notifOn} of ${n} devices.</p></div>
+    <div class="card"><b>Most tapped</b>${hbars(m.taps, 12)}</div></div>`;
+  h += `<h2>All event types</h2><div class="card">${hbars(m.cnt, 40)}</div>`;
+  $("#main").innerHTML = h;
+}
+const devName = d => d ? (d.name ? esc(d.name) : `Anonymous`) + ` <span class="muted small">${esc(d.id.slice(0, 6))}</span>` : "?";
+function viewUsers(m){
+  const rows = m.users.slice().sort((a,b) => new Date(b.d.last_seen) - new Date(a.d.last_seen));
+  $("#main").innerHTML = `<h2>${rows.length} people</h2><div class="card" style="overflow-x:auto"><table><tr><th>Person</th><th>Style</th><th>App</th><th>First seen</th><th>Last seen</th><th>Active days</th><th>Added</th><th>Done</th><th>Taps</th><th>Reminders</th></tr>
+    ${rows.map(u => `<tr class="click" data-dev="${esc(u.d.id)}"><td>${devName(u.d)}</td><td><span class="tag ${u.d.score > 60 ? "v" : u.d.score < 40 ? "g" : ""}">${style(u.d.score)}</span></td><td class="small">${esc(u.d.platform || "")} ${esc(u.d.version || "")}</td><td class="small">${fmtTime(u.d.first_seen)}</td><td class="small">${ago(u.d.last_seen)}</td><td>${u.days.size}</td><td>${u.added}</td><td>${u.done}</td><td>${u.taps}</td><td>${u.d.info && u.d.info.notif ? '<span class="ok">on</span>' : '<span class="no">off</span>'}</td></tr>`).join("")}</table>
+    ${rows.length ? "" : `<p class="muted">No one has synced yet. Install the MVP and open it once with internet.</p>`}</div>`;
+  document.querySelectorAll("[data-dev]").forEach(r => r.onclick = () => userDrawer(r.dataset.dev, m));
+}
+function userDrawer(id, m){
+  const u = m.users.find(x => x.d.id === id); if(!u) return;
+  const ev = D.events.filter(e => e.device_id === id), t = today(), days = [...Array(14)].map((_, i) => addDays(t, i - 13));
+  const perDay = {}; ev.forEach(e => { const k = dayOf(e.at); perDay[k] = (perDay[k] || 0) + 1; });
+  const ob = ev.find(e => e.t === "onboarding_done"), answers = ev.filter(e => e.t === "onboarding_answered").map(e => `${e.d.q}: ${e.d.a}`);
+  const msgs = D.messages.filter(x => x.device_id === id || x.device_id == null);
+  const dr = $("#drawer");
+  dr.innerHTML = `<button class="x" id="dx">Close</button><h3>${devName(u.d)}</h3><p class="muted small">${esc(u.d.id)} · ${esc(u.d.platform)} ${esc(u.d.version)} · level ${u.d.info && u.d.info.level || "–"} · ${esc(u.d.info && u.d.info.lang || "")}</p>
+    <div class="grid g4" style="grid-template-columns:repeat(4,1fr)"><div class="card kpi"><b>${u.days.size}</b><span>active days</span></div><div class="card kpi"><b>${u.added}</b><span>added</span></div><div class="card kpi"><b>${u.done}</b><span>done</span></div><div class="card kpi"><b>${u.taps}</b><span>taps</span></div></div>
+    <h2>Profile</h2><p><span class="tag ${u.d.score > 60 ? "v" : u.d.score < 40 ? "g" : ""}">${style(u.d.score)} · ${u.d.score ?? "–"}</span> ${answers.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</p>
+    ${ob ? `<p class="small muted">Onboarding took ${secs(ob.d.ms)}.</p>` : ""}
+    <h2>Activity, last 14 days</h2><div class="card">${bars(days.map(k => perDay[k] || 0), days.map(fmtDay))}</div>
+    <h2>Send a message to this person</h2><div class="card"><textarea id="dm" rows="2" maxlength="280" placeholder="Chip will show this in their app on its next sync"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="dms">Send</button><span class="small muted">${msgs.length} message${msgs.length === 1 ? "" : "s"} reached or waiting for them (incl. to everyone)</span></div></div>
+    <h2>Timeline (latest 300)</h2><div class="card"><table class="timeline">${ev.slice(-300).reverse().map(e => `<tr><td class="small muted" style="white-space:nowrap">${fmtTime(e.at)}</td><td><b>${esc(e.t)}</b></td><td class="mono">${esc(JSON.stringify(e.d))}</td></tr>`).join("") || "<tr><td>No events.</td></tr>"}</table></div>`;
+  dr.classList.add("show");
+  $("#dx").onclick = () => dr.classList.remove("show");
+  $("#dms").onclick = () => sendMsg($("#dm").value, id);
+}
+function filtered(){
+  const q = filt.q.toLowerCase();
+  return D.events.filter(e => (!filt.t || e.t === filt.t) && (!filt.dev || e.device_id === filt.dev) && (!q || JSON.stringify(e.d).toLowerCase().includes(q)));
+}
+function viewEvents(){
+  const types = [...new Set(D.events.map(e => e.t))].sort(), f = filtered(), byId = Object.fromEntries(D.devices.map(d => [d.id, d]));
+  $("#main").innerHTML = `<h2>Events</h2><div class="card"><div class="row">
+      <select id="ft"><option value="">All types</option>${types.map(t => `<option ${filt.t === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
+      <select id="fd"><option value="">Everyone</option>${D.devices.map(d => `<option value="${esc(d.id)}" ${filt.dev === d.id ? "selected" : ""}>${esc(d.name || "Anonymous")} · ${esc(d.id.slice(0,6))}</option>`).join("")}</select>
+      <input type="text" id="fq" placeholder="Search in details" value="${esc(filt.q)}"><span class="muted">${f.length} events</span><span class="sp" style="flex:1"></span><button class="btn soft" id="csv">Download CSV</button></div></div>
+    <div class="card" style="margin-top:12px;overflow-x:auto"><table class="timeline"><tr><th>Time</th><th>Person</th><th>Event</th><th>Details</th><th>Version</th></tr>
+    ${f.slice(-400).reverse().map(e => `<tr><td class="small muted" style="white-space:nowrap">${fmtTime(e.at)}</td><td class="small">${devName(byId[e.device_id])}</td><td><b>${esc(e.t)}</b></td><td class="mono">${esc(JSON.stringify(e.d))}</td><td class="small muted">${esc(e.v || "")}</td></tr>`).join("")}</table>${f.length > 400 ? `<p class="small muted">Showing the latest 400. The CSV has all ${f.length}.</p>` : ""}</div>`;
+  $("#ft").onchange = e => { filt.t = e.target.value; viewEvents(); };
+  $("#fd").onchange = e => { filt.dev = e.target.value; viewEvents(); };
+  $("#fq").onchange = e => { filt.q = e.target.value; viewEvents(); };
+  $("#csv").onclick = () => {
+    const rows = [["time","device","name","event","details","version"]].concat(filtered().map(e => [e.at, e.device_id, (byId[e.device_id] || {}).name || "", e.t, JSON.stringify(e.d), e.v || ""]));
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], {type:"text/csv"})); a.download = `chisel-events-${today()}.csv`; a.click();
+  };
+}
+function viewAct(){
+  const c = D.config, byId = Object.fromEntries(D.devices.map(d => [d.id, d]));
+  $("#main").innerHTML = `<h2>Message everyone</h2><div class="card"><textarea id="bm" rows="2" maxlength="280" placeholder="Chip shows this on Today in every app at its next sync (every 30 s while open)"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="bms">Send to everyone</button><span class="small muted">Max 280 characters.</span></div></div>
+    <h2>Sent messages</h2><div class="card"><table><tr><th>When</th><th>To</th><th>Message</th><th>Seen by</th><th></th></tr>${D.messages.map(x => { const seen = new Set(D.events.filter(e => e.t === "message_seen" && e.d && e.d.id === x.id).map(e => e.device_id)).size;
+      return `<tr><td class="small muted">${fmtTime(x.created_at)}</td><td>${x.device_id ? devName(byId[x.device_id]) : '<span class="tag b">Everyone</span>'}</td><td>${esc(x.text)}</td><td>${seen}</td><td><button class="btn red" data-del="${x.id}" style="padding:5px 10px">Delete</button></td></tr>`; }).join("") || `<tr><td colspan="5" class="muted">No messages yet.</td></tr>`}</table></div>
+    <h2>Remote settings</h2><div class="card"><div class="note">Apps pick these up on their next sync. Use them to test changes without a new APK, and note the date you changed them so you can compare before and after.</div>
+      <div class="row" style="gap:18px"><label>XP multiplier <input type="number" id="cx" min="0.5" max="5" step="0.5" value="${c.xp_mult ?? 1}" style="width:80px"></label>
+      <label>Coin multiplier <input type="number" id="cc" min="0.5" max="5" step="0.5" value="${c.coin_mult ?? 1}" style="width:80px"></label>
+      <label><input type="checkbox" id="cv" ${c.voice === false ? "" : "checked"}> Voice add on</label></div>
+      <p style="margin:14px 0 6px"><b>Chip’s tips</b> <span class="small muted">(one per line; shown when people tap Chip; empty = built-in tips)</span></p>
+      <textarea id="ct" rows="5">${esc((Array.isArray(c.tips) ? c.tips : []).join("\n"))}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="cs">Save settings</button></div></div>`;
+  $("#bms").onclick = () => sendMsg($("#bm").value, null);
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if(!confirm("Delete this message? Apps that already received it keep it.")) return; if(!DEMO){ const r = await sb.from("mvp_messages").delete().eq("id", +b.dataset.del); if(r.error){ toast(r.error.message); return; } } D.messages = D.messages.filter(x => x.id !== +b.dataset.del); viewAct(); });
+  $("#cs").onclick = async () => {
+    const rows = [{key:"xp_mult", value:Math.min(5, Math.max(.5, +$("#cx").value || 1))}, {key:"coin_mult", value:Math.min(5, Math.max(.5, +$("#cc").value || 1))}, {key:"voice", value:$("#cv").checked},
+      {key:"tips", value:$("#ct").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 30).map(s => s.slice(0, 200))}].map(r => Object.assign(r, {updated_at:new Date().toISOString()}));
+    if(!DEMO){ const r = await sb.from("mvp_config").upsert(rows); if(r.error){ toast(r.error.message); return; } }
+    rows.forEach(r => D.config[r.key] = r.value); toast("Settings saved");
+  };
+}
+async function sendMsg(text, deviceId){
+  text = (text || "").trim(); if(!text){ toast("Write a message first"); return; } if(text.length > 280){ toast("Max 280 characters"); return; }
+  let row = {id:Date.now(), device_id:deviceId, text, created_at:new Date().toISOString()};
+  if(!DEMO){ const r = await sb.from("mvp_messages").insert({device_id:deviceId, text}).select().single(); if(r.error){ toast(r.error.message); return; } row = r.data; }
+  D.messages.unshift(row); toast(deviceId ? "Sent. They’ll see it on their next sync." : "Sent to everyone."); if(tab === "act") viewAct(); else { const ta = $("#dm"); if(ta) ta.value = ""; }
+}
+
+/* ---------- start ---------- */
+(async () => {
+  if(DEMO){ await load(); return; }
+  if(!window.supabase){ $("#root").innerHTML = `<div class="login"><h1>Chisel Master</h1><p class="msg err">Couldn’t load the Supabase library. Check your connection and reload.</p></div>`; return; }
+  sb = window.supabase.createClient(CLOUD.url, CLOUD.key);
+  const s = await sb.auth.getSession();
+  if(s.data && s.data.session) afterLogin(); else loginView();
+})();
+</script>
+</body>
+</html>

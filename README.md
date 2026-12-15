@@ -6,6 +6,18 @@ This branch rebuilds Chisel as a lean MVP for the ID455 OKR 1 deliverable: *logg
 - **Build:** every push to `okr1-mvp` builds an APK. Actions tab > latest "Build Android APK (Chisel MVP)" run > artifact **Chisel-MVP-apk**.
 - **What's in it:** quick add (plain-language dates like "tomorrow", "until Friday", "for 2 weeks"), voice add, one-tap complete with instant XP and coins, add-as-already-done, tasks that roll over to today, long-term goals split into steps, a calendar with goal ranges (long-press a day, then tap another), a 5-screen onboarding (3 questions → Starter/Striver, plus a tiny habit tied to a routine), Chip with short prompts, a loading skeleton, empty states, and an admin view (Me > Admin view) that checks KR1, KR4 and the 8 KR5 events on the device.
 
+## Master app: see everyone's data and step in
+
+`master/index.html` is a web dashboard for the team. It shows every tester's events and taps, the OKR 1 key results across all users, day-1 and day-7 return, a funnel, each person's timeline, and lets you message one person or everyone (Chip shows it in their app) and change settings remotely (XP and coin multipliers, voice on/off, Chip's tips).
+
+**One-time setup**
+1. Supabase > SQL Editor > New query: paste all of `supabase-master.sql` and Run.
+2. Open the master app: https://barkink7.github.io/Chisel/master/ (or open `master/index.html` in a browser).
+3. Create an account and sign in. The first account that signs in becomes the only admin.
+4. Supabase > Authentication > Sign In / Providers: turn off "Allow new users to sign up", so nobody else can make an account.
+
+Testers' apps (0.1.1 and later) send data every 30 seconds while open. They send anonymous events, taps and screens, the first name if they typed one, and their Starter/Striver score. Task titles, the when & where text and what was said by voice never leave the phone. Each tester can turn sharing off in Me. Open the master app with `?demo` at the end of the address to see it with sample data.
+
 ## Working on the MVP (for teammates)
 
 1. **Get access.** Ask Barkın to add you as a collaborator (Settings > Collaborators). Don't fork: forks can't use the signing key, so their APKs won't install over Chisel MVP.

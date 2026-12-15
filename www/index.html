@@ -263,6 +263,7 @@ input[type=time]{border:1px solid var(--line);border-radius:10px;padding:6px 8px
 <div id="app" class="shell" hidden></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tbtn" hidden>Undo</button></div>
 <script src="capacitor.js"></script>
+<script src="cloud.js"></script>
 <script>
 /* If the app has not started after 6 seconds, say so and offer a retry */
 window.__slow = setTimeout(function(){ var m = document.getElementById("bootmsg"); if(m) m.innerHTML = 'Taking longer than usual… <button onclick="location.reload()" style="color:#1E7BD8;font-weight:700;border:0;background:none">Try again</button>'; }, 6000);
@@ -279,7 +280,7 @@ const T0 = performance.now();
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const KEY = "chisel-mvp-1", VERSION = "0.1.0";
+const KEY = "chisel-mvp-1", VERSION = "0.1.1";
 
 /* ---------- native bridges (installed app only) ---------- */
 const Cap = window.Capacitor, native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
@@ -306,8 +307,10 @@ const rel = k => { const t = today(); return k === t ? "Today" : k === addDays(t
 const weekStart = k => { const d = dparse(k), w = (d.getDay() + 6) % 7; return addDays(k, -w); };   /* weeks start on Monday */
 
 /* ---------- saved state ---------- */
+const rid = () => { let s = ""; const a = "abcdefghijklmnopqrstuvwxyz0123456789"; const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(24)) : Array.from({length:24}, () => Math.random()*256|0); for(const x of r) s += a[x % 36]; return s; };
 const fresh = () => ({v:1, profile:null, habits:[], tasks:[], goals:[], xp:0, coins:0, events:[], notifs:[],
-  settings:{remind:"20:00", notif:false, asked:false}, created:Date.now(), lastDay:null});
+  settings:{remind:"20:00", notif:false, asked:false, share:true}, created:Date.now(), lastDay:null,
+  device:rid(), q:[], msgSince:0, inbox:[], cfg:{}, lastSync:null});
 let S, loadNote = null;
 try{
   const raw = localStorage.getItem(KEY);
@@ -318,6 +321,7 @@ try{
   S = fresh(); loadNote = "Chisel couldn’t read your saved data, so it started fresh. A backup copy was kept.";
 }
 S = Object.assign(fresh(), S); S.settings = Object.assign(fresh().settings, S.settings || {});
+if(!/^[a-z0-9]{16,40}$/.test(S.device || "")) S.device = rid();
 let saveT = null;
 function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 60); }
 function saveNow(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Couldn’t save. Your phone may be out of space."); } }
@@ -325,7 +329,10 @@ window.addEventListener("pagehide", saveNow);
 
 /* ---------- events: what the admin view counts ---------- */
 const CORE = ["app_opened","task_added","task_completed","task_rolled_over","habit_checked","onboarding_answered","notification_sent","notification_opened"];
-function log(t, d, at){ S.events.push({t, at:at || Date.now(), d:d || {}}); if(S.events.length > 3000) S.events.splice(0, S.events.length - 3000); save(); }
+function log(t, d, at){ const e = {t, at:at || Date.now(), d:d || {}}; S.events.push(e); if(S.events.length > 3000) S.events.splice(0, S.events.length - 3000); queue(e); save(); }
+/* taps and screens go only to the team's dashboard, not to the on-device log */
+function track(t, d){ queue({t, at:Date.now(), d:d || {}}); }
+function queue(e){ if(!S.settings.share) return; S.q.push(e); if(S.q.length > 4000) S.q.splice(0, S.q.length - 4000); }
 /* session metrics: time and taps from opening the app to the first finished thing (KR1) */
 let sess = {start:Date.now(), taps:0, first:false};
 document.addEventListener("pointerdown", () => { sess.taps++; }, true);
@@ -337,13 +344,16 @@ const R_HABIT = {xp:10, c:5}, R_STEP = {xp:15, c:8}, R_GOAL = {xp:100, c:50};
 const lvlNeed = n => 25*n*(n+1);                       /* XP needed to pass level n */
 const level = xp => { let n = 1; while(xp >= lvlNeed(n)) n++; return n; };
 const lvlPct = xp => { const n = level(xp), a = n > 1 ? lvlNeed(n-1) : 0, b = lvlNeed(n); return (xp - a) / (b - a); };
-function give(r, el, sign){
+const cfgNum = (k, def) => { const v = Number(S.cfg && S.cfg[k]); return isFinite(v) && v > 0 && v <= 10 ? v : def; };
+function give(r0, el, sign){
   const k = sign || 1, before = level(S.xp);
+  const r = r0.fixed ? r0 : {xp:Math.round(r0.xp * cfgNum("xp_mult", 1)), c:Math.round(r0.c * cfgNum("coin_mult", 1)), fixed:true};
   S.xp = Math.max(0, S.xp + k*r.xp); S.coins = Math.max(0, S.coins + k*r.c);
   if(k > 0){ burst(el, `+${r.xp} XP  +${r.c}`); buzz(); }
   paintTop(true);
   const after = level(S.xp);
   if(after > before){ log("level_up", {level:after}); setTimeout(() => { setMood("wow"); say(`Level ${after}! You’re getting sharper.`); toast(`Level ${after} reached`); }, 450); }
+  return r;
 }
 function burst(el, text){
   if(!el) return;
@@ -506,8 +516,7 @@ let undoFn = null;
 function completeTask(t, el){
   if(t.done){ uncomplete(t); return; }
   t.done = true; t.doneAt = Date.now(); t.doneDay = today();
-  const r = t.goalId ? R_STEP : SIZES[t.size || "m"]; t.reward = r;
-  give(r, el); setMood("happy");
+  const r = give(t.goalId ? R_STEP : SIZES[t.size || "m"], el); t.reward = r; setMood("happy");
   log("task_completed", Object.assign({id:t.id, step:!!t.goalId, size:t.size, rolled:t.rolled || 0}, firstMetrics()));
   const lines = ["Nice! That counts.", "One down. Keep it light.", "Done. That’s how habits are carved.", `+${r.xp} XP. Well done!`];
   say(lines[Math.floor(Math.random()*lines.length)]);
@@ -594,12 +603,12 @@ function render(){
   if(keep != null && $("#qaIn")){ $("#qaIn").value = keep; }
   paintTop(false); save();
 }
-function go(tab){ ui.tab = tab; if(tab !== "cal"){ ui.rangeStart = ui.rangeEnd = null; } $("#view").scrollTop = 0; render(); setMood("idle"); say(lineFor(tab), true); }
+function go(tab){ if(tab !== ui.tab) track("screen", {tab}); ui.tab = tab; if(tab !== "cal"){ ui.rangeStart = ui.rangeEnd = null; } $("#view").scrollTop = 0; render(); setMood("idle"); say(lineFor(tab), true); }
 
 /* quick add bar (Today and Calendar) */
 function qaHTML(ph){
   return `<form class="qa" id="qa" autocomplete="off"><input id="qaIn" placeholder="${esc(ph)}" enterkeyhint="done" aria-label="Add a task">
-    <button type="button" class="ib mic${ui.listening ? " on" : ""}" data-act="mic" aria-label="Add by voice">${I.mic}</button>
+    ${S.cfg.voice === false ? "" : `<button type="button" class="ib mic${ui.listening ? " on" : ""}" data-act="mic" aria-label="Add by voice">${I.mic}</button>`}
     <button type="button" class="ib dn" data-act="adddone" aria-label="Add as already done" hidden>${I.checkc}</button>
     <button type="submit" class="ib add" aria-label="Add">${I.plus}</button></form>
     <input class="qaplan" id="qaPlan" form="qa" placeholder="When & where? (optional) · e.g. 8 pm at my desk" enterkeyhint="done" autocomplete="off" hidden aria-label="When and where, optional"><div class="hint" id="qaHint"></div>`;
@@ -642,7 +651,7 @@ function taskRow(t, showDate){
   if(t.src === "voice") meta.push(`<span class="tag">Voice</span>`);
   return `<div class="row${t.done ? " done" : ""}" data-id="${t.id}"><button class="ck" data-act="done" data-id="${t.id}" aria-label="Complete">${I.check}</button>
     <div class="rt" data-act="open" data-id="${t.id}"><div class="tt">${esc(t.title)}</div>${meta.length ? `<div class="meta">${meta.join("")}</div>` : ""}</div>
-    <span class="sz">+${(g ? R_STEP : SIZES[t.size || "m"]).xp}</span></div>`;
+    <span class="sz">+${Math.round((g ? R_STEP : SIZES[t.size || "m"]).xp * cfgNum("xp_mult", 1))}</span></div>`;
 }
 function habitRow(h, day){
   const d = day || today(), on = !!h.log[d], n = diffDays(h.start, d) + 1;
@@ -671,7 +680,10 @@ function renderToday(v){
   const open = items.filter(x => !x.done).sort((a,b) => (b.rolled ? 1 : 0) - (a.rolled ? 1 : 0) || (a.goalId ? 1 : 0) - (b.goalId ? 1 : 0) || a.created - b.created);
   const active = S.goals.filter(g => !g.done && g.start <= t);
   const upcoming = S.tasks.filter(x => !x.done && x.date > t && !x.goalId).sort((a,b) => a.date < b.date ? -1 : 1).slice(0, 3);
-  let h = `<div class="title">${fmtDay(t)}</div>` + qaHTML("Add a task… try “call mom tomorrow”");
+  let h = `<div class="title">${fmtDay(t)}</div>`;
+  const msg = S.inbox.filter(m => !m.dismissed).pop();
+  if(msg) h += `<div class="ask" style="margin:6px 0 4px;background:var(--goldL);border-color:#F5DFA0"><p><b>From the Chisel team</b><br>${esc(msg.text)}</p><button class="btn ghost" data-act="msgok" data-id="${msg.id}">OK</button></div>`;
+  h += qaHTML("Add a task… try “call mom tomorrow”");
   if(S.habits.length) h += `<h2 class="sec">Habit</h2><div class="list">${S.habits.map(x => habitRow(x)).join("")}</div>`;
   h += `<h2 class="sec">Today${open.length ? ` · ${open.length} open` : ""}</h2>`;
   if(!items.length) h += emptyHTML("Nothing planned for today", "Add one small thing. Small days you finish beat big days you skip.", ["Read 10 pages","10-minute walk","Tidy my desk","Review today’s notes"]);
@@ -769,6 +781,7 @@ function renderMe(v){
   h += `<h2 class="sec">Settings</h2><div class="card" style="padding:4px 14px">
     <div class="set"><label>Daily reminder<small>${native ? "One nudge for your habit" : "Works in the installed app"}</small></label><input type="checkbox" class="sw" id="nOn" ${S.settings.notif ? "checked" : ""} ${native ? "" : "disabled"}></div>
     <div class="set"><label>Reminder time</label><input type="time" id="nTime" value="${S.settings.remind}"></div>
+    <div class="set"><label>Share usage data<small>Anonymous taps and events, never your task texts</small></label><input type="checkbox" class="sw" id="shareOn" ${S.settings.share ? "checked" : ""}></div>
     <div class="set"><label>Admin view<small>Events and key-result checks for this device</small></label><button class="btn soft" data-act="admin">Open</button></div>
     <div class="set"><label>Replay onboarding<small>Your tasks stay</small></label><button class="btn soft" data-act="reob">Replay</button></div>
     <div class="set"><label>Erase everything<small>Can’t be undone</small></label><button class="btn red" data-act="wipe">Erase</button></div></div>
@@ -845,6 +858,7 @@ function adminSheet(){
     <div class="lab">Key-result checks</div>
     <div class="krbox"><b>KR1</b> Open → first finished thing: median ${secs(med(firsts.map(e => e.d.ms)))}, ${med(firsts.map(e => e.d.taps)) ?? "–"} taps (${firsts.length} session${firsts.length === 1 ? "" : "s"}). Last: ${firsts.length ? `${secs(firsts[firsts.length-1].d.ms)}, ${firsts[firsts.length-1].d.taps} taps` : "–"}</div>
     <div class="krbox"><b>KR4</b> Onboarding: ${ob ? `${secs(ob.d.ms)}, ${ob.d.screens} screens · profile ${ob.d.score} (${profLabel(ob.d.score)}) · habit saved: ${ob.d.habit ? "yes" : "no"}` : "not done on this device yet"}. When & where added on ${S.tasks.filter(t => t.plan).length + S.goals.filter(g => g.plan).length} of ${S.tasks.length + S.goals.length} tasks.</div>
+    <div class="krbox"><b>Cloud</b> ${!CLOUD.url ? "not set up in this build" : !S.settings.share ? "sharing is off" : `last sync ${S.lastSync ? ago(S.lastSync) : "not yet"} · ${S.q.length} waiting to send`} · device ${S.device.slice(0,8)}</div>
     <div class="krbox"><b>Load</b> App ready in median ${opens.length ? Math.round(med(opens)) + " ms" : "–"} after the page started (${opens.length} opens)</div>
     <div class="lab">KR5 · 8 core events</div>
     <table class="atable">${CORE.map(k => `<tr><td><span class="${cnt[k] ? "okd" : "nod"}">${cnt[k] ? "✓" : "○"}</span> ${k}</td><td style="text-align:right;font-weight:700">${cnt[k] || 0}</td><td>${ago(lastAt[k])}</td></tr>`).join("")}</table>
@@ -877,7 +891,8 @@ function obRender(){
       <p class="obs" style="text-align:center">Chisel helps you build habits one small task at a time. Five quick taps and you’re in.</p>
       <input class="field" id="obName" placeholder="Your name (optional)" value="${esc(ob.name)}" autocomplete="off">
       <div class="colors">${Object.keys(CHIP).map(c => `<button data-ob="color" data-c="${c}" class="${ob.color === c ? "on" : ""}" style="background:linear-gradient(${CHIP[c][0]},${CHIP[c][1]})" aria-label="${c}"></button>`).join("")}</div>
-      <button class="btn wide" data-ob="next">Let’s go</button>`;
+      <button class="btn wide" data-ob="next">Let’s go</button>
+      <p class="sub" style="text-align:center;margin-top:12px;font-size:12px">This test version shares anonymous usage (taps, screens, what gets done) with the Chisel team to improve it. Your task texts stay on your phone. You can turn it off in Me.</p>`;
   } else if(st <= 3){
     const q = OBQ[st - 1];
     h += `<div class="obq">${q.q}</div><p class="obs">${q.s}</p>` + q.o.map(([id, lab]) => `<button class="opt${ob.ans[q.k] === id ? " on" : ""}" data-ob="ans" data-k="${q.k}" data-v="${id}">${lab}</button>`).join("");
@@ -988,13 +1003,15 @@ function notifListeners(){
 /* ---------- one listener for every tap ---------- */
 let pressT = null, pressed = false;
 document.addEventListener("click", e => {
+  const tg = e.target.closest("[data-ob],[data-act],[data-tab],.day");
+  if(tg) track("tap", {a:tg.dataset.ob ? "ob:" + tg.dataset.ob : tg.dataset.act || (tg.dataset.tab ? "tab:" + tg.dataset.tab : "day"), tab:ob ? "onboarding:" + ob.step : sheetOpen && sheetCtx ? "sheet:" + sheetCtx.kind : ui.tab});
   const ob1 = e.target.closest("[data-ob]"); if(ob1){ obClick(ob1); return; }
   const tab = e.target.closest(".tabbar [data-tab]"); if(tab){ go(tab.dataset.tab); return; }
   const day = e.target.closest(".day"); if(day && !e.target.closest("[data-act]")){ if(pressed){ pressed = false; return; } dayTap(day.dataset.day); return; }
   const b = e.target.closest("[data-act]"); if(!b) return;
   const a = b.dataset.act, id = b.dataset.id;
   switch(a){
-    case "chip": setMood("happy"); say(TIPS[tipI++ % TIPS.length]); break;
+    case "chip": { const tl = Array.isArray(S.cfg.tips) && S.cfg.tips.length ? S.cfg.tips : TIPS; setMood("happy"); say(String(tl[tipI++ % tl.length]).slice(0, 200)); break; }
     case "done": { const t = byId(S.tasks, id); if(t){ completeTask(t, b); if(sheetOpen && sheetCtx && sheetCtx.kind === "goal"){ const g = byId(S.goals, sheetCtx.id); if(g) goalSheet(g); } } break; }
     case "open": { const t = byId(S.tasks, id); if(t) taskSheet(t); break; }
     case "habit": { const h = byId(S.habits, id); if(h) toggleHabit(h, b, b.dataset.day); break; }
@@ -1004,6 +1021,7 @@ document.addEventListener("click", e => {
     case "adddone": qaSubmit(true); break;
     case "sugg": { if(ui.tab === "goals"){ $("#ngIn").value = b.dataset.t; $("#ngIn").focus(); } else { const t = addTask(b.dataset.t, {date:today(), src:"suggestion"}); render(); say("Added. Tap the circle when it’s done."); toast(`Added: ${t.title}`); } break; }
     case "toggledone": ui.showDone = !ui.showDone; render(); break;
+    case "msgok": { const m = S.inbox.find(x => String(x.id) === String(id)); if(m){ m.dismissed = true; log("message_dismissed", {id:m.id}); } render(); break; }
     case "tab": go(b.dataset.tab); break;
     case "notifyes": notifSync(true).then(render); break;
     case "notifno": S.settings.asked = true; render(); break;
@@ -1046,6 +1064,7 @@ document.addEventListener("change", e => {
   if(e.target.id === "nOn"){ if(e.target.checked) notifSync(true).then(render); else { S.settings.notif = false; notifSync(false); save(); } }
   if(e.target.id === "nTime" && e.target.value){ S.settings.remind = e.target.value; save(); notifSync(false); }
   if(e.target.id === "prof") log("profile_changed", {score:+e.target.value});
+  if(e.target.id === "shareOn"){ if(!e.target.checked){ log("sharing_off"); sync(); setTimeout(() => { S.settings.share = false; S.q = []; save(); }, 1500); } else { S.settings.share = true; log("sharing_on"); save(); } }
 });
 /* calendar: tap a day, or long-press it to start a goal range */
 function dayTap(d){
@@ -1064,12 +1083,48 @@ document.addEventListener("pointerdown", e => {
 ["pointerup","pointercancel","pointermove"].forEach(ev => document.addEventListener(ev, e => { if(ev !== "pointermove" || Math.abs(e.movementY) > 6 || Math.abs(e.movementX) > 6) clearTimeout(pressT); }));
 document.addEventListener("contextmenu", e => { if(e.target.closest(".day")) e.preventDefault(); });
 
+/* ---------- team dashboard sync: send events, get messages and settings ---------- */
+const CLOUD = window.CHISEL_CLOUD || {};
+let syncing = false, syncT = null;
+function deviceInfo(){
+  const p = S.profile || {};
+  return {name:(p.name || "").slice(0, 40), score:p.score == null ? null : p.score, color:p.color || "", version:VERSION, platform:native ? "android" : "web",
+    extra:{notif:!!S.settings.notif, habits:S.habits.length, lang:navigator.language || "", level:level(S.xp)}};
+}
+async function sync(keepalive){
+  if(!CLOUD.url || !CLOUD.key || syncing) return;
+  if(!S.settings.share && !S.q.length) return;
+  syncing = true;
+  const batch = S.q.slice(0, 500);
+  try{
+    const h = {apikey:CLOUD.key, "Content-Type":"application/json"}; if(CLOUD.key.startsWith("eyJ")) h.Authorization = "Bearer " + CLOUD.key;
+    const r = await fetch(CLOUD.url.replace(/\/+$/, "") + "/rest/v1/rpc/mvp_sync", {method:"POST", headers:h, keepalive:!!keepalive,
+      body:JSON.stringify({p_device:S.device, p_info:deviceInfo(), p_events:batch, p_since:S.msgSince || 0})});
+    if(!r.ok) throw new Error("sync " + r.status);
+    const j = await r.json();
+    if(j && j.ok){
+      S.q.splice(0, batch.length); S.lastSync = Date.now();
+      if(j.config && typeof j.config === "object") S.cfg = j.config;
+      const fresh = (j.messages || []).filter(m => m.id > (S.msgSince || 0));
+      if(fresh.length){
+        fresh.forEach(m => { S.inbox.push({id:m.id, text:m.text, at:m.at}); S.msgSince = Math.max(S.msgSince || 0, m.id); log("message_seen", {id:m.id, all:!!m.all}); });
+        if(S.inbox.length > 30) S.inbox.splice(0, S.inbox.length - 30);
+        const last = fresh[fresh.length - 1]; if(!ob && $("#view")){ setMood("wow"); say(String(last.text).slice(0, 160), true); render(); }
+      }
+      save();
+      if(S.q.length) setTimeout(() => sync(), 1500);
+    }
+  }catch(e){ /* offline or not set up yet: try again later */ }
+  syncing = false;
+}
+function syncLoop(){ clearInterval(syncT); syncT = setInterval(() => { if(!document.hidden) sync(); }, 30000); setTimeout(() => sync(), 2500); }
+
 /* ---------- app life: open, come back, new day ---------- */
 function opened(){ const n = rollover(); log("app_opened", {cold:false, rolled:n}); S.lastDay = today(); return n; }
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
-  if(document.hidden){ hiddenAt = Date.now(); saveNow(); return; }
-  if(hiddenAt && Date.now() - hiddenAt > 30000){ sess = {start:Date.now(), taps:0, first:false}; opened(false); notifSync(false); if(!ob){ render(); say(lineFor(ui.tab), true); } }
+  if(document.hidden){ hiddenAt = Date.now(); saveNow(); sync(true); return; }
+  if(hiddenAt && Date.now() - hiddenAt > 30000){ sess = {start:Date.now(), taps:0, first:false}; opened(false); notifSync(false); sync(); if(!ob){ render(); say(lineFor(ui.tab), true); } }
 });
 if(AppP){ try{ AppP.addListener("backButton", () => { if(ob && ob.step){ ob.step--; obRender(); } else if(sheetOpen) closeSheet(); else if(ui.tab !== "today") go("today"); else AppP.exitApp(); }); }catch(e){} }
 
@@ -1084,7 +1139,8 @@ $("#app").hidden = false; $("#boot").remove(); clearTimeout(window.__slow);
 log("app_opened", {cold:true, loadMs:Math.round(performance.now()), scriptMs:Math.round(performance.now() - T0), rolled:rolledNow}); S.lastDay = today();
 if(loadNote) setTimeout(() => toast(loadNote), 800);
 notifSync(false);
-window.__chisel = {S, parseQuick, render};
+syncLoop();
+window.__chisel = {S, parseQuick, render, sync};
 }catch(err){ clearTimeout(window.__slow); window.__fail("Something went wrong while loading (" + (err && err.message ? err.message : err) + ")."); }
 </script>
 </body>

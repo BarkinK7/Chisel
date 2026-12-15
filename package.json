@@ -1,6 +1,6 @@
 {
   "name": "chisel-mvp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Chisel MVP (OKR 1 demo): a task loop faster than the feed, goals, calendar, voice add, with Chip the mascot.",
   "dependencies": {
