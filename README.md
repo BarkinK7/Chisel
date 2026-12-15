@@ -6,6 +6,23 @@ This branch rebuilds Chisel as a lean MVP for the ID455 OKR 1 deliverable: *logg
 - **Build:** every push to `okr1-mvp` builds an APK. Actions tab > latest "Build Android APK (Chisel MVP)" run > artifact **Chisel-MVP-apk**.
 - **What's in it:** quick add (plain-language dates like "tomorrow", "until Friday", "for 2 weeks"), voice add, one-tap complete with instant XP and coins, add-as-already-done, tasks that roll over to today, long-term goals split into steps, a calendar with goal ranges (long-press a day, then tap another), a 5-screen onboarding (3 questions → Starter/Striver, plus a tiny habit tied to a routine), Chip with short prompts, a loading skeleton, empty states, and an admin view (Me > Admin view) that checks KR1, KR4 and the 8 KR5 events on the device.
 
+## Working on the MVP (for teammates)
+
+1. **Get access.** Ask Barkın to add you as a collaborator (Settings > Collaborators). Don't fork: forks can't use the signing key, so their APKs won't install over Chisel MVP.
+2. **Start a branch from the MVP:**
+   ```bash
+   git clone https://github.com/BarkinK7/Chisel.git
+   cd Chisel
+   git checkout okr1-mvp
+   git checkout -b mvp-1.1
+   ```
+   Name it `mvp-something`: every push to a `mvp-*` branch builds an APK on its own.
+3. **Edit `www/index.html`.** The whole app is that one file. Open it in Chrome with the phone view in DevTools to try changes. Voice and notifications only work in the installed app. Me > Admin view shows the KR checks and every recorded event.
+4. **Raise the version in two places, the same number:** `"version"` in `package.json` and `const VERSION` in `www/index.html`.
+5. **Get the APK.** Actions tab > latest "Build Android APK (Chisel MVP)" run on your branch > artifact **Chisel-MVP-apk**. It installs over Chisel MVP and keeps its data.
+6. **Merge back.** Push your branch and open a Pull Request into `okr1-mvp` (never into `main`, which is the old Chisel).
+7. **Never commit keys.** No keystore file, no Supabase secret or service_role key. Only the publishable key may appear in code.
+
 ---
 
 # Chisel
