@@ -67,6 +67,8 @@ h2.sec button{font-size:12.5px;color:var(--blue);text-transform:none;letter-spac
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(217,67,74,.18)}}
 .ib.add{background:var(--blue);color:#fff}
 .ib.dn{background:var(--greenL);color:var(--green)}
+.qaplan{display:block;width:100%;margin-top:6px;border:1.5px dashed #C9D6EA;border-radius:12px;padding:7px 12px;font-size:14px;outline:0;background:#FBFCFE}
+.qaplan:focus{border-color:var(--blue);border-style:solid;background:#fff}
 .hint{display:flex;gap:6px;flex-wrap:wrap;margin:7px 2px 0;min-height:0}
 .tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:#EEF1F6;color:#4A5468;display:inline-flex;align-items:center;gap:4px}
 .tag.b{background:var(--blueL);color:var(--blue2)}
@@ -446,17 +448,19 @@ function addTask(text, o){
   o = o || {};
   const p = parseQuick(text, o.date || today());
   if(!p.title) return null;
-  if(o.end || p.end) return addGoal(p.title, p.date, o.end || p.end, {src:o.src || "type", split:!!o.split});
+  if(o.end || p.end) return addGoal(p.title, p.date, o.end || p.end, {src:o.src || "type", split:!!o.split, plan:o.plan});
   const t = {id:uid(), title:p.title, size:"m", date:p.date, done:false, created:Date.now(), src:o.src || "type"};
+  if(o.plan) t.plan = o.plan;
   S.tasks.push(t);
-  log("task_added", {id:t.id, kind:"task", src:t.src, date:t.date, sinceOpenMs:Date.now() - sess.start, tapsSinceOpen:sess.taps});
+  log("task_added", {id:t.id, kind:"task", src:t.src, date:t.date, whenWhere:!!t.plan, sinceOpenMs:Date.now() - sess.start, tapsSinceOpen:sess.taps});
   return t;
 }
 function addGoal(title, start, end, o){
   o = o || {};
   const g = {id:uid(), title, start, end, done:false, created:Date.now(), src:o.src || "type"};
+  if(o.plan) g.plan = o.plan;
   S.goals.push(g);
-  log("task_added", {id:g.id, kind:"goal", src:g.src, start, end, sinceOpenMs:Date.now() - sess.start, tapsSinceOpen:sess.taps});
+  log("task_added", {id:g.id, kind:"goal", src:g.src, start, end, whenWhere:!!g.plan, sinceOpenMs:Date.now() - sess.start, tapsSinceOpen:sess.taps});
   if(o.split) splitGoal(g);
   return g;
 }
@@ -597,12 +601,14 @@ function qaHTML(ph){
   return `<form class="qa" id="qa" autocomplete="off"><input id="qaIn" placeholder="${esc(ph)}" enterkeyhint="done" aria-label="Add a task">
     <button type="button" class="ib mic${ui.listening ? " on" : ""}" data-act="mic" aria-label="Add by voice">${I.mic}</button>
     <button type="button" class="ib dn" data-act="adddone" aria-label="Add as already done" hidden>${I.checkc}</button>
-    <button type="submit" class="ib add" aria-label="Add">${I.plus}</button></form><div class="hint" id="qaHint"></div>`;
+    <button type="submit" class="ib add" aria-label="Add">${I.plus}</button></form>
+    <input class="qaplan" id="qaPlan" form="qa" placeholder="When & where? (optional) · e.g. 8 pm at my desk" enterkeyhint="done" autocomplete="off" hidden aria-label="When and where, optional"><div class="hint" id="qaHint"></div>`;
 }
 function qaTarget(){ if(ui.tab !== "cal") return {date:today()}; if(ui.rangeStart && ui.rangeEnd) return {date:ui.rangeStart, end:ui.rangeEnd, split:ui.goalSplit}; return {date:ui.sel || today()}; }
 function qaPreview(){
   const inp = $("#qaIn"), h = $("#qaHint"); if(!inp || !h) return;
   const dn = document.querySelector('[data-act="adddone"]'); if(dn) dn.hidden = !inp.value.trim() || !!qaTarget().end;
+  const pl = $("#qaPlan"); if(pl) pl.hidden = !inp.value.trim() && !pl.value.trim();
   if(!inp.value.trim()){ h.innerHTML = ""; return; }
   const tg = qaTarget(), p = parseQuick(inp.value, tg.date), end = tg.end || p.end;
   h.innerHTML = end ? `<span class="tag v">Goal · ${rel(p.date)} → ${fmtShort(end)}</span>${tg.split || !tg.end ? '<span class="tag">You can split it into steps</span>' : ""}`
@@ -610,8 +616,9 @@ function qaPreview(){
 }
 function qaSubmit(done, src){
   const inp = $("#qaIn"); if(!inp || !inp.value.trim()) return;
-  const tg = qaTarget(), item = addTask(inp.value, {date:tg.date, end:tg.end, split:tg.split, src:src || (ui.tab === "cal" ? "calendar" : "type")});
-  inp.value = ""; qaPreview();
+  const pl = $("#qaPlan"), plan = pl ? pl.value.trim() : "";
+  const tg = qaTarget(), item = addTask(inp.value, {date:tg.date, end:tg.end, split:tg.split, plan, src:src || (ui.tab === "cal" ? "calendar" : "type")});
+  inp.value = ""; if(pl) pl.value = ""; qaPreview();
   if(!item) return;
   if(item.start){   /* became a goal */
     ui.rangeStart = ui.rangeEnd = null;
@@ -629,6 +636,7 @@ function qaSubmit(done, src){
 function taskRow(t, showDate){
   const g = goalOf(t), meta = [];
   if(g){ const st = goalSteps(g), i = st.indexOf(t); meta.push(`<span class="tag v">Step ${i + 1}/${st.length} · ${esc(g.title.length > 22 ? g.title.slice(0,22) + "…" : g.title)}</span>`); }
+  if(t.plan) meta.push(`<span class="tag g">${esc(t.plan.length > 30 ? t.plan.slice(0,30) + "…" : t.plan)}</span>`);
   if(t.rolledFrom && !t.done) meta.push(`<span class="tag o">Moved from ${rel(t.rolledFrom).toLowerCase() === "yesterday" ? "yesterday" : fmtShort(t.rolledFrom)}${t.rolled > 1 ? " · " + t.rolled + "×" : ""}</span>`);
   if(showDate && t.date !== today()) meta.push(`<span class="tag b">${rel(t.date)}</span>`);
   if(t.src === "voice") meta.push(`<span class="tag">Voice</span>`);
@@ -788,11 +796,13 @@ function taskSheet(t){
   const g = goalOf(t);
   openSheet(`<h3>${g ? "Step" : "Task"}</h3><input class="field" id="sTitle" value="${esc(t.title)}">
     ${g ? `<p class="sub" style="margin-top:8px">Part of <b>${esc(g.title)}</b></p>` : `<div class="seg">${Object.entries(SIZES).map(([k,z]) => `<button data-act="size" data-k="${k}" class="${(t.size || "m") === k ? "on" : ""}">${z.n}<small>+${z.xp} XP · +${z.c}</small></button>`).join("")}</div>`}
+    <div class="lab">When & where</div><input class="field" id="sPlan" value="${esc(t.plan || "")}" placeholder="e.g. 8 pm at my desk (optional)" style="font-size:15px">
     <div class="lab">Day</div><div class="chips" style="margin-top:0"><button data-act="sday" data-d="${today()}" class="${t.date === today() ? "on" : ""}">Today</button><button data-act="sday" data-d="${addDays(today(),1)}" class="${t.date === addDays(today(),1) ? "on" : ""}">Tomorrow</button><button data-act="sday" data-d="${addDays(weekStart(today()),7)}">Next week</button><input type="date" id="sDate" value="${t.date}" class="field" style="width:auto;padding:6px 8px;font-size:14px"></div>
     ${g ? "" : `<div class="lab">Too big?</div><div class="chips" style="margin-top:0"><button data-act="split" data-n="0">Split · all today</button><button data-act="split" data-n="3">Split · over 3 days</button><button data-act="split" data-n="7">Split · over a week</button></div>`}
     <div class="acts"><button class="btn wide" data-act="sdone">${t.done ? "Mark as not done" : "Mark as done"}</button><button class="btn red" data-act="sdel">Delete</button><button class="btn ghost" data-act="sclose">Close</button></div>`);
   sheetCtx = {kind:"task", id:t.id};
   $("#sTitle").addEventListener("change", e => { const v = e.target.value.trim(); if(v){ t.title = v; save(); } });
+  $("#sPlan").addEventListener("change", e => { const v = e.target.value.trim(); if(v) t.plan = v; else delete t.plan; log("when_where_set", {id:t.id, has:!!v}); save(); });
   $("#sDate").addEventListener("change", e => { if(e.target.value){ t.date = e.target.value; delete t.rolledFrom; save(); taskSheet(t); } });
 }
 function goalSheet(g){
@@ -834,7 +844,7 @@ function adminSheet(){
   openSheet(`<h3>Admin view · this device</h3>
     <div class="lab">Key-result checks</div>
     <div class="krbox"><b>KR1</b> Open → first finished thing: median ${secs(med(firsts.map(e => e.d.ms)))}, ${med(firsts.map(e => e.d.taps)) ?? "–"} taps (${firsts.length} session${firsts.length === 1 ? "" : "s"}). Last: ${firsts.length ? `${secs(firsts[firsts.length-1].d.ms)}, ${firsts[firsts.length-1].d.taps} taps` : "–"}</div>
-    <div class="krbox"><b>KR4</b> Onboarding: ${ob ? `${secs(ob.d.ms)}, ${ob.d.screens} screens · profile ${ob.d.score} (${profLabel(ob.d.score)}) · habit saved: ${ob.d.habit ? "yes" : "no"}` : "not done on this device yet"}</div>
+    <div class="krbox"><b>KR4</b> Onboarding: ${ob ? `${secs(ob.d.ms)}, ${ob.d.screens} screens · profile ${ob.d.score} (${profLabel(ob.d.score)}) · habit saved: ${ob.d.habit ? "yes" : "no"}` : "not done on this device yet"}. When & where added on ${S.tasks.filter(t => t.plan).length + S.goals.filter(g => g.plan).length} of ${S.tasks.length + S.goals.length} tasks.</div>
     <div class="krbox"><b>Load</b> App ready in median ${opens.length ? Math.round(med(opens)) + " ms" : "–"} after the page started (${opens.length} opens)</div>
     <div class="lab">KR5 · 8 core events</div>
     <table class="atable">${CORE.map(k => `<tr><td><span class="${cnt[k] ? "okd" : "nod"}">${cnt[k] ? "✓" : "○"}</span> ${k}</td><td style="text-align:right;font-weight:700">${cnt[k] || 0}</td><td>${ago(lastAt[k])}</td></tr>`).join("")}</table>
