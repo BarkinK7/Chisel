@@ -1,3 +1,13 @@
+# Chisel MVP · OKR 1 demo (branch `okr1-mvp`)
+
+This branch rebuilds Chisel as a lean MVP for the ID455 OKR 1 deliverable: *logging a task and getting rewarded is faster than opening the feed.* The old app on `main` is untouched.
+
+- **Installs next to the old Chisel.** App id `com.barkin.chisel.mvp`, name "Chisel MVP", so your current Chisel and its data stay as they are.
+- **Build:** every push to `okr1-mvp` builds an APK. Actions tab > latest "Build Android APK (Chisel MVP)" run > artifact **Chisel-MVP-apk**.
+- **What's in it:** quick add (plain-language dates like "tomorrow", "until Friday", "for 2 weeks"), voice add, one-tap complete with instant XP and coins, add-as-already-done, tasks that roll over to today, long-term goals split into steps, a calendar with goal ranges (long-press a day, then tap another), a 5-screen onboarding (3 questions → Starter/Striver, plus a tiny habit tied to a routine), Chip with short prompts, a loading skeleton, empty states, and an admin view (Me > Admin view) that checks KR1, KR4 and the 8 KR5 events on the device.
+
+---
+
 # Chisel
 
 Carve your best self. A habit and goal app where Chip, a little marble mascot, climbs from Merchant to God as you finish tasks, keep streaks and reach big goals with friends.

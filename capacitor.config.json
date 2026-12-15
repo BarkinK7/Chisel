@@ -1,9 +1,9 @@
 {
-  "appId": "com.barkin.chisel",
-  "appName": "Chisel",
+  "appId": "com.barkin.chisel.mvp",
+  "appName": "Chisel MVP",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#1760C2",
+    "backgroundColor": "#F4F6FB",
     "webContentsDebuggingEnabled": true
   },
   "plugins": {

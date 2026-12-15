@@ -1,9 +1,10 @@
 {
-  "name": "chisel",
-  "version": "1.2.2",
+  "name": "chisel-mvp",
+  "version": "0.1.0",
   "private": true,
-  "description": "Chisel: carve your best self. Habits, big goals and friends, with Chip the marble mascot.",
+  "description": "Chisel MVP (OKR 1 demo): a task loop faster than the feed, goals, calendar, voice add, with Chip the mascot.",
   "dependencies": {
+    "@capacitor-community/speech-recognition": "8.0.0",
     "@capacitor/android": "8.5.2",
     "@capacitor/app": "8.1.2",
     "@capacitor/cli": "8.5.2",

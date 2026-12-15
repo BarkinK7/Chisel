@@ -1,8 +1,8 @@
-name: Build Android APK
+name: Build Android APK (Chisel MVP)
 
 on:
   push:
-    branches: [main]
+    branches: [main, okr1-mvp]
   release:
     types: [published]
   workflow_dispatch:
@@ -64,13 +64,13 @@ jobs:
       - name: Name the APK after its version
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          cp android/app/build/outputs/apk/debug/app-debug.apk "Chisel-$VERSION.apk"
-          echo "APK=Chisel-$VERSION.apk" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "Chisel-MVP-$VERSION.apk"
+          echo "APK=Chisel-MVP-$VERSION.apk" >> "$GITHUB_ENV"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Chisel-apk
+          name: Chisel-MVP-apk
           path: ${{ env.APK }}
 
       - name: Attach the APK to the release
