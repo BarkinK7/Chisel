@@ -236,6 +236,39 @@ input[type=time]{border:1px solid var(--line);border-radius:10px;padding:6px 8px
 .preview{background:var(--card);border:1.5px dashed #BFD6F3;border-radius:16px;padding:14px;margin:14px 0;font-size:15.5px}
 .preview b{color:var(--blue2)}
 
+/* OKR 2: size chips, day card, style metrics, wardrobe, nudges */
+.qsz{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.qsz button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}
+.qsz button small{font-weight:600;color:var(--faint)}
+.qsz button.on{border-color:var(--blue);background:var(--blueL);color:var(--blue2)}
+.qsz button.g.on{border-color:var(--violet);background:var(--violetL);color:var(--violet)}
+.daycard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;min-height:84px}
+.dc span{font-size:11.5px;color:var(--mute);font-weight:600;text-align:center}
+.dc .big{font-size:24px;line-height:1.1}
+.ring{width:50px;height:50px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*360deg),#E3E8F1 0);display:grid;place-items:center}
+.ring b{background:#fff;width:39px;height:39px;border-radius:50%;display:grid;place-items:center;font-size:13.5px}
+.mrow{display:grid;grid-template-columns:1fr 80px auto;gap:8px;align-items:center;font-size:13.5px;margin:7px 0}
+.mrow b{font-size:12.5px;text-align:right;white-space:nowrap}
+.mrow small{grid-column:1/-1;color:var(--mute)}
+.mbar{height:7px;background:#ECEFF5;border-radius:9px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.adapt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.adapt span{background:#F7F9FC;border-radius:10px;padding:7px 9px;font-size:13px}
+.adapt b{display:block;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wi{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.wi .wsvg{width:56px;height:56px}
+.wi b{font-size:12.5px}
+.wi small{font-size:10.5px;color:var(--mute);text-align:center;line-height:1.2}
+.wi.on{border-color:var(--green);background:var(--greenL)}
+.wi.arm{border-color:var(--gold);background:var(--goldL)}
+.wi.poor{opacity:.55}
+.nrow{padding:8px 0;border-top:1px solid #F0F2F6;font-size:13px}
+.nrow b{display:block}
+.nrow small{color:var(--faint);display:block}
+.nrow span{color:var(--mute)}
+
 /* feedback */
 .burst{position:fixed;z-index:60;pointer-events:none;font-weight:800;font-size:15px;color:var(--green);white-space:nowrap;animation:burst .95s ease-out forwards;text-shadow:0 1px 0 #fff}
 @keyframes burst{0%{transform:translate(-50%,0) scale(.7);opacity:0}15%{transform:translate(-50%,-8px) scale(1.1);opacity:1}100%{transform:translate(-50%,-48px) scale(1);opacity:0}}
@@ -280,7 +313,7 @@ const T0 = performance.now();
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const KEY = "chisel-mvp-1", VERSION = "0.1.1";
+const KEY = "chisel-mvp-1", VERSION = "0.2.0";
 
 /* ---------- native bridges (installed app only) ---------- */
 const Cap = window.Capacitor, native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
@@ -310,7 +343,8 @@ const weekStart = k => { const d = dparse(k), w = (d.getDay() + 6) % 7; return a
 const rid = () => { let s = ""; const a = "abcdefghijklmnopqrstuvwxyz0123456789"; const r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(24)) : Array.from({length:24}, () => Math.random()*256|0); for(const x of r) s += a[x % 36]; return s; };
 const fresh = () => ({v:1, profile:null, habits:[], tasks:[], goals:[], xp:0, coins:0, events:[], notifs:[],
   settings:{remind:"20:00", notif:false, asked:false, share:true}, created:Date.now(), lastDay:null,
-  device:rid(), q:[], msgSince:0, inbox:[], cfg:{}, lastSync:null});
+  device:rid(), q:[], msgSince:0, inbox:[], cfg:{}, lastSync:null,
+  nlog:[], ward:{owned:[], hat:null, face:null}, lvlDone:1, model:null, repaired:[], restDays:[], makeup:null, missedSeen:null, restCard:null, bestDay:null});
 let S, loadNote = null;
 try{
   const raw = localStorage.getItem(KEY);
@@ -322,6 +356,7 @@ try{
 }
 S = Object.assign(fresh(), S); S.settings = Object.assign(fresh().settings, S.settings || {});
 if(!/^[a-z0-9]{16,40}$/.test(S.device || "")) S.device = rid();
+S.ward = Object.assign({owned:[], hat:null, face:null}, S.ward || {}); if(!S.lvlDone){ let n = 1; while(S.xp >= 25*n*(n+1)) n++; S.lvlDone = n; }
 let saveT = null;
 function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 60); }
 function saveNow(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Couldn’t save. Your phone may be out of space."); } }
@@ -350,9 +385,9 @@ function give(r0, el, sign){
   const r = r0.fixed ? r0 : {xp:Math.round(r0.xp * cfgNum("xp_mult", 1)), c:Math.round(r0.c * cfgNum("coin_mult", 1)), fixed:true};
   S.xp = Math.max(0, S.xp + k*r.xp); S.coins = Math.max(0, S.coins + k*r.c);
   if(k > 0){ burst(el, `+${r.xp} XP  +${r.c}`); buzz(); }
-  paintTop(true);
   const after = level(S.xp);
-  if(after > before){ log("level_up", {level:after}); setTimeout(() => { setMood("wow"); say(`Level ${after}! You’re getting sharper.`); toast(`Level ${after} reached`); }, 450); }
+  if(after > before){ log("level_up", {level:after}); setMood("wow"); say(`Level ${after}! You’re getting sharper.`); if(after > (S.lvlDone || 1)) levelRewards(S.lvlDone || 1, after, el); }
+  paintTop(true);
   return r;
 }
 function burst(el, text){
@@ -365,23 +400,24 @@ function burst(el, text){
 const buzz = () => { try{ navigator.vibrate && navigator.vibrate(18); }catch(e){} };
 
 /* ---------- the mascot, Chip ---------- */
-const CHIP = {clay:["#F0B48A","#CF7E50","#99502C"], marble:["#FFFFFF","#DDE3EE","#7D88A6"], sky:["#C7E6FF","#72B5F2","#2F6FB0"], mint:["#CFF7E3","#5FD3A0","#22875A"]};
+const CHIP = {clay:["#F0B48A","#CF7E50","#99502C"], marble:["#FFFFFF","#DDE3EE","#7D88A6"], sky:["#C7E6FF","#72B5F2","#2F6FB0"], mint:["#CFF7E3","#5FD3A0","#22875A"],
+  rose:["#FFD3DF","#F28AA8","#B84870"], night:["#B9C2FF","#5B67D8","#2E3591"], gold:["#FFE9A6","#F4C542","#B8860B"]};
 let gid = 0, mood = "idle";
-function chipSVG(color, m){
-  const [a,b,l] = CHIP[color] || CHIP.clay, u = "cg" + (++gid), ink = "#1B2340";
+function chipSVG(color, m, look){
+  const [a,b,l] = CHIP[color] || CHIP.clay, u = "cg" + (++gid), ink = "#1B2340", lk = look || (typeof S !== "undefined" && S.ward) || {};
   let e, mo;
   if(m === "happy"){ e = `<path d="M38 69q8-11 16 0M66 69q8-11 16 0" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`; mo = `<path d="M49 79q11 16 22 0z" fill="${ink}"/><path d="M54 85q6 5 12 0" fill="#FF7A8A"/>`; }
   else if(m === "wow"){ e = `<circle cx="45" cy="67" r="9" fill="#fff" stroke="${ink}" stroke-width="2.5"/><circle cx="75" cy="67" r="9" fill="#fff" stroke="${ink}" stroke-width="2.5"/><circle cx="46" cy="68" r="5" fill="${ink}"/><circle cx="76" cy="68" r="5" fill="${ink}"/>`; mo = `<ellipse cx="60" cy="87" rx="5.5" ry="6.5" fill="${ink}"/>`; }
   else if(m === "listen"){ e = `<g class="blink"><ellipse cx="45" cy="67" rx="6" ry="8" fill="${ink}"/><circle cx="47.5" cy="63.5" r="2.4" fill="#fff"/><ellipse cx="75" cy="67" rx="6" ry="8" fill="${ink}"/><circle cx="77.5" cy="63.5" r="2.4" fill="#fff"/></g>`; mo = `<circle cx="60" cy="86" r="4" fill="${ink}"/><path d="M98 50q6 8 0 16M104 44q10 14 0 28" fill="none" stroke="${l}" stroke-width="3" stroke-linecap="round"/>`; }
   else { e = `<g class="blink"><ellipse cx="45" cy="68" rx="6" ry="8" fill="${ink}"/><circle cx="47.5" cy="64.5" r="2.4" fill="#fff"/><ellipse cx="75" cy="68" rx="6" ry="8" fill="${ink}"/><circle cx="77.5" cy="64.5" r="2.4" fill="#fff"/></g>`; mo = `<path d="M51 82q9 8 18 0" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`; }
-  return `<svg viewBox="6 20 108 104" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`
+  return `<svg viewBox="6 ${lk.hat ? -2 : 20} 108 ${lk.hat ? 126 : 104}" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`
     + `<ellipse cx="60" cy="119" rx="34" ry="5" fill="#1B2340" opacity=".14"/>`
     + `<rect x="34" y="100" width="17" height="14" rx="7" fill="${l}"/><rect x="69" y="100" width="17" height="14" rx="7" fill="${l}"/>`
     + `<rect x="16" y="28" width="88" height="80" rx="18" fill="url(#${u})" stroke="${l}" stroke-width="3.5"/>`
     + `<rect x="25" y="34" width="70" height="13" rx="6.5" fill="#fff" opacity=".38"/>`
     + `<path d="M22 84l7-3-2 7 6-1" fill="none" stroke="${l}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`
     + `<ellipse cx="33" cy="80" rx="6.5" ry="4" fill="#FF8FA3" opacity=".6"/><ellipse cx="87" cy="80" rx="6.5" ry="4" fill="#FF8FA3" opacity=".6"/>`
-    + e + mo + `</svg>`;
+    + e + mo + accSVG(lk) + `</svg>`;
 }
 const myColor = () => (S.profile && S.profile.color) || "clay";
 let sayT = null;
@@ -459,10 +495,10 @@ function addTask(text, o){
   const p = parseQuick(text, o.date || today());
   if(!p.title) return null;
   if(o.end || p.end) return addGoal(p.title, p.date, o.end || p.end, {src:o.src || "type", split:!!o.split, plan:o.plan});
-  const t = {id:uid(), title:p.title, size:"m", date:p.date, done:false, created:Date.now(), src:o.src || "type"};
+  const t = {id:uid(), title:p.title, size:SIZES[o.size] ? o.size : "m", date:p.date, done:false, created:Date.now(), src:o.src || "type"};
   if(o.plan) t.plan = o.plan;
   S.tasks.push(t);
-  log("task_added", {id:t.id, kind:"task", src:t.src, date:t.date, whenWhere:!!t.plan, sinceOpenMs:Date.now() - sess.start, tapsSinceOpen:sess.taps});
+  log("task_added", {id:t.id, kind:"task", size:t.size, src:t.src, date:t.date, whenWhere:!!t.plan, sinceOpenMs:Date.now() - sess.start, tapsSinceOpen:sess.taps});
   return t;
 }
 function addGoal(title, start, end, o){
@@ -524,14 +560,14 @@ function completeTask(t, el){
   if(g && !g.done && goalSteps(g).every(s => s.done)){ g.done = true; g.doneAt = Date.now(); goalDone = true; setTimeout(() => { give(R_GOAL, el); setMood("wow"); say(`Goal finished: ${g.title}!`); log("goal_completed", {id:g.id}); render(); }, 650); }
   undoFn = () => { uncomplete(t); if(goalDone && g.done){ g.done = false; give(R_GOAL, null, -1); } };
   toast(`Done: ${t.title}`, true);
-  render(); maybeAskNotif();
+  afterDone(el); render();
 }
 function uncomplete(t){
   if(!t.done) return;
   t.done = false; const r = t.reward || (t.goalId ? R_STEP : SIZES[t.size || "m"]);
   give(r, null, -1); delete t.doneAt; delete t.doneDay; log("task_undone", {id:t.id});
   const g = goalOf(t); if(g && g.done){ g.done = false; give(R_GOAL, null, -1); }
-  render();
+  computeModel(); notifSoon(); render();
 }
 function toggleHabit(h, el, day){
   const d = day || today();
@@ -541,7 +577,7 @@ function toggleHabit(h, el, day){
   say(`Habit done. Day ${diffDays(h.start, d) + 1} of building it.`);
   undoFn = () => { delete h.log[d]; give(R_HABIT, null, -1); render(); };
   toast(`${h.title} ✓`, true);
-  render(); maybeAskNotif();
+  afterDone(el); render();
 }
 function completeGoal(g, el){
   if(g.done){ g.done = false; give(R_GOAL, null, -1); render(); return; }
@@ -551,15 +587,142 @@ function completeGoal(g, el){
   toast(`Goal done: ${g.title}`, true); render();
 }
 
+/* ---------- the brain: user model, Starter/Striver from behaviour, adaptation ---------- */
+const DONE_T = ["task_completed","habit_checked"];
+const medN = a => { if(!a.length) return null; const s = a.slice().sort((x,y) => x - y), m = Math.floor(s.length/2); return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2; };
+function dayCounts(types){ const m = {}; for(const e of S.events) if(types.includes(e.t)){ const k = dkey(new Date(e.at)); m[k] = (m[k] || 0) + 1; } return m; }
+/* what is actually done on a day, from the current state (undo-safe) */
+const doneOnDay = k => S.tasks.filter(x => x.done && x.doneDay === k).length + S.habits.filter(h => h.log[k]).length;
+function computeModel(){
+  const t = today(), d7 = [...Array(7)].map((_, i) => addDays(t, -i)), d14 = [...Array(14)].map((_, i) => addDays(t, -i));
+  const opens = dayCounts(["app_opened"]), adds = dayCounts(["task_added"]), rolled = dayCounts(["task_rolled_over"]);
+  const sum = (m, ks) => ks.reduce((a, k) => a + (m[k] || 0), 0), done = {}; d14.forEach(k => done[k] = doneOnDay(k));
+  const openDays = d7.filter(k => opens[k]).length;                                   /* 1. how often they open the app */
+  const doneN = sum(done, d7), rolledN = sum(rolled, d7);
+  const completion = doneN + rolledN ? doneN / (doneN + rolledN) : null;               /* 2. share of tasks finished vs. left to roll over */
+  const activeD = d7.filter(k => done[k] || adds[k]).length;
+  const addsPerDay = activeD ? sum(adds, d7) / activeD : 0;                            /* 3. do they keep adding new tasks, per day */
+  const recent = sum(done, d7.slice(0, 3)) / 3, before = sum(done, d7.slice(3)) / 4;
+  const trend = recent + before === 0 ? 0 : Math.max(-1, Math.min(1, (recent - before) / Math.max(recent, before)));   /* 4. performance going up or down */
+  const goalsActive = S.goals.filter(g => !g.done).length;                            /* 5. big goals and how often their steps get done */
+  const from7 = Date.now() - 7*864e5; let stepDone = 0, stepMiss = 0;
+  for(const e of S.events){ if(e.at < from7) continue; if(e.t === "task_completed" && e.d && e.d.step) stepDone++; if(e.t === "task_rolled_over" && e.d && e.d.step) stepMiss++; }
+  const goalRate = stepDone + stepMiss ? stepDone / (stepDone + stepMiss) : null;
+  const parts = [[openDays / 7 * 100, .2], [completion == null ? null : completion * 100, .3], [Math.min(1, addsPerDay / 3) * 100, .15], [50 + 50 * trend, .15],
+    [goalsActive ? Math.min(goalsActive, 2) / 2 * 40 + (goalRate == null ? .5 : goalRate) * 60 : null, .2]];
+  let ws = 0, acc = 0; parts.forEach(([v, w]) => { if(v != null){ acc += v * w; ws += w; } });
+  const beh = ws ? Math.round(acc / ws) : null, activeDays14 = d14.filter(k => done[k]).length;
+  const w = beh == null ? 0 : .7 * Math.min(1, activeDays14 / 7);                     /* behaviour counts more as days add up */
+  const p = S.profile || {}, onb = p.onbScore != null ? p.onbScore : (p.score != null ? p.score : 50);
+  const auto = Math.round(onb * (1 - w) + (beh == null ? onb : beh) * w), manual = p.manual != null ? p.manual : null, score = manual != null ? manual : auto;
+  const hrs = S.events.filter(e => DONE_T.includes(e.t) && e.at > Date.now() - 14*864e5).map(e => { const d = new Date(e.at); return d.getHours() + d.getMinutes() / 60; });
+  const hour = hrs.length >= 3 ? medN(hrs) : null;                                     /* usual time of finishing things */
+  const sent = S.nlog.filter(n => n.logged && n.at > Date.now() - 14*864e5).sort((a, b) => a.at - b.at);
+  let inRow = 0; for(let i = sent.length - 1; i >= 0; i--){ if(sent[i].opened) break; inRow++; }
+  const prev = d7.slice(1).map(k => done[k]), activePrev = prev.filter(x => x > 0);
+  S.model = {score, auto, onb, beh, w:+w.toFixed(2), manual, style:score < 50 ? "starter" : "striver",
+    m:{openDays, completion:completion == null ? null : Math.round(completion * 100), addsPerDay:+addsPerDay.toFixed(1), trend:trend > .15 ? "up" : trend < -.15 ? "down" : "steady", goalsActive, goalRate:goalRate == null ? null : Math.round(goalRate * 100), activeDays14},
+    hour:hour == null ? null : +hour.toFixed(1), ignoreRate:sent.length ? Math.round(sent.filter(n => !n.opened).length / sent.length * 100) : null, ignoredInRow:inRow,
+    best7:Math.max(0, ...prev), avg7:activePrev.length ? +(activePrev.reduce((a, b) => a + b, 0) / activePrev.length).toFixed(1) : null,
+    archetype:(S.model && S.model.archetype) || {}, at:Date.now()};
+  if(S.profile) S.profile.score = score;
+  return S.model;
+}
+const isStriver = () => (S.model ? S.model.score : 50) >= 50;
+const styleName = n => n < 40 ? "Starter" : n > 60 ? "Striver" : "In between";
+/* 1. daily load: Starter gets a small target, Striver a stretch just above their recent best */
+function dailyTarget(){ const M = S.model || {}; return isStriver() ? Math.max(3, Math.min(8, (M.best7 || 2) + 1)) : Math.max(1, Math.min(3, Math.round(M.avg7 || 2))); }
+/* 2. streak rule: Striver keeps a daily streak (with make-up), Starter aims for 4 of 7 days */
+const WEEK_GOAL = 4;
+const activeDay = k => doneOnDay(k) > 0 || (S.repaired || []).includes(k);
+function streakFrom(k){ let n = 0; while(activeDay(k) && n < 400){ n++; k = addDays(k, -1); } return n; }
+function streak(){ const t = today(); return activeDay(t) ? streakFrom(t) : streakFrom(addDays(t, -1)); }
+function weekDays(){ const ws = weekStart(today()), t = today(); let n = 0; for(let i = 0; i < 7; i++){ const k = addDays(ws, i); if(k > t) break; if(activeDay(k) || (S.restDays || []).includes(k)) n++; } return n; }
+/* 3. missed-day flow: Starter gets an automatic rest day, Striver a make-up challenge */
+function checkMissed(){
+  if(!S.profile) return;
+  const t = today(), y = addDays(t, -1); if(S.missedSeen === y || activeDay(y)) return;
+  let before = false; for(let i = 2; i <= 8; i++) if(activeDay(addDays(t, -i))){ before = true; break; }
+  if(!before) return;
+  S.missedSeen = y;
+  if(isStriver()){ const st = streakFrom(addDays(t, -2)); S.makeup = {day:t, forDay:y, need:Math.max(2, Math.min(6, dailyTarget())), streak:st, done:false}; log("makeup_offered", {need:S.makeup.need, streak:st}); }
+  else { S.restDays = (S.restDays || []).concat(y).slice(-40); S.restCard = t; log("rest_day_used", {day:y}); }
+}
+/* 4. rewards: Starter gets small surprises, Striver a bonus for beating their best day; plus the make-up payoff */
+function afterDone(el){
+  const t = today(), n = doneOnDay(t), M = S.model || {};
+  if(S.makeup && S.makeup.day === t && !S.makeup.done && n >= S.makeup.need){
+    S.makeup.done = true; S.repaired = (S.repaired || []).concat(S.makeup.forDay).slice(-40);
+    setTimeout(() => { give({xp:20, c:20}, el); setMood("wow"); say(`Make-up done! Your ${streak()}-day streak is safe.`); toast("Streak saved +20"); }, 700);
+    log("makeup_done", {streak:S.makeup.streak});
+  } else if(!isStriver() && Math.random() < .25){
+    const b = 3 + Math.floor(Math.random() * 6);
+    setTimeout(() => { S.coins += b; paintTop(true); toast(`Surprise from Chip: +${b} coins`); }, 900); log("bonus", {kind:"surprise", coins:b});
+  } else if(isStriver() && n >= 2 && n > (M.best7 || 0) && S.bestDay !== t){
+    S.bestDay = t; setTimeout(() => { S.coins += 15; paintTop(true); setMood("wow"); say(`New best day: ${n} done! +15 coins.`); }, 900); log("bonus", {kind:"best_day", count:n});
+  }
+  computeModel(); notifSoon();
+}
+
+/* ---------- Chip's wardrobe: coins buy looks, levels give gifts ---------- */
+const ITEMS = [
+  {id:"cap", n:"Cap", k:"hat", p:40}, {id:"flower", n:"Flower", k:"hat", p:50}, {id:"beanie", n:"Beanie", k:"hat", p:60}, {id:"party", n:"Party hat", k:"hat", p:80},
+  {id:"headphones", n:"Headphones", k:"hat", p:120}, {id:"gradcap", n:"Grad cap", k:"hat", p:150}, {id:"crown", n:"Crown", k:"hat", p:400},
+  {id:"glasses", n:"Glasses", k:"face", p:70}, {id:"shades", n:"Sunglasses", k:"face", p:100},
+  {id:"c_rose", n:"Rose", k:"color", c:"rose", p:90}, {id:"c_night", n:"Night", k:"color", c:"night", p:150}, {id:"c_gold", n:"Gold", k:"color", c:"gold", p:250}
+];
+const LEVEL_GIFTS = {2:"cap", 3:"glasses", 4:"c_rose", 5:"headphones", 7:"gradcap", 10:"crown"};
+const lvlCoins = n => 20 * n;
+const item = id => ITEMS.find(x => x.id === id);
+const owns = id => (S.ward.owned || []).includes(id);
+function accSVG(look){
+  let s = "";
+  if(look.face === "glasses") s += `<g fill="none" stroke="#1B2340" stroke-width="3"><circle cx="45" cy="68" r="11"/><circle cx="75" cy="68" r="11"/><path d="M56 67h8"/></g>`;
+  if(look.face === "shades") s += `<rect x="31" y="59" width="27" height="17" rx="8" fill="#1B2340"/><rect x="62" y="59" width="27" height="17" rx="8" fill="#1B2340"/><rect x="56" y="63" width="8" height="3" fill="#1B2340"/><path d="M36 63l6 0" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+  const h = look.hat;
+  if(h === "cap") s += `<path d="M31 33Q60 2 89 33Z" fill="#2F6FB0"/><path d="M84 31L110 36Q106 40 84 37Z" fill="#1E4F86"/><circle cx="60" cy="13" r="3" fill="#1E4F86"/>`;
+  if(h === "beanie") s += `<path d="M30 34Q60 -2 90 34Z" fill="#E5484D"/><rect x="28" y="28" width="64" height="9" rx="4.5" fill="#B8323A"/><circle cx="60" cy="8" r="6.5" fill="#fff"/>`;
+  if(h === "party") s += `<path d="M47 31L60 0L73 31Z" fill="#7C5CFF"/><path d="M51 22h18M55 13h10" stroke="#FFD86B" stroke-width="3"/><circle cx="60" cy="1" r="4.5" fill="#FFD86B"/>`;
+  if(h === "flower") s += `<g transform="translate(88 30)"><circle r="5" cx="0" cy="-7" fill="#FF8FA3"/><circle r="5" cx="7" cy="0" fill="#FF8FA3"/><circle r="5" cx="0" cy="7" fill="#FF8FA3"/><circle r="5" cx="-7" cy="0" fill="#FF8FA3"/><circle r="4" fill="#FFD86B"/></g>`;
+  if(h === "headphones") s += `<path d="M19 62Q19 17 60 17Q101 17 101 62" fill="none" stroke="#1B2340" stroke-width="6" stroke-linecap="round"/><rect x="9" y="52" width="15" height="25" rx="6" fill="#E5484D"/><rect x="96" y="52" width="15" height="25" rx="6" fill="#E5484D"/>`;
+  if(h === "gradcap") s += `<rect x="43" y="22" width="34" height="11" fill="#1B2340"/><path d="M22 21L60 7L98 21L60 33Z" fill="#273150"/><path d="M92 23v15" stroke="#FFD86B" stroke-width="2.5"/><circle cx="92" cy="40" r="3.5" fill="#FFD86B"/>`;
+  if(h === "crown") s += `<path d="M33 33L37 9L49 22L60 5L71 22L83 9L87 33Z" fill="#F4B400" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="21" r="3.2" fill="#E5484D"/><circle cx="43" cy="27" r="2.2" fill="#4FA3F7"/><circle cx="77" cy="27" r="2.2" fill="#4FA3F7"/>`;
+  return s;
+}
+function levelRewards(from, to, el){
+  let coins = 0; const gifts = [];
+  for(let L = from + 1; L <= to; L++){ coins += lvlCoins(L); const g = LEVEL_GIFTS[L]; if(g && !owns(g)){ S.ward.owned.push(g); gifts.push(g); } }
+  S.coins += coins; S.lvlDone = to; log("level_reward", {level:to, coins, gifts});
+  setTimeout(() => levelSheet(to, coins, gifts), 650);
+}
+function levelSheet(L, coins, gifts){
+  const g = gifts.length ? item(gifts[gifts.length - 1]) : null;
+  const look = g ? Object.assign({}, S.ward, g.k === "color" ? {} : {[g.k]:g.id}) : S.ward;
+  openSheet(`<div style="text-align:center"><div style="width:130px;height:130px;margin:0 auto">${chipSVG(g && g.k === "color" ? g.c : myColor(), "wow", look)}</div>
+    <h3 style="font-size:24px;margin:6px 0 2px">Level ${L}!</h3><p class="sub" style="margin:0 0 12px">Chip got sharper. Here’s your reward:</p>
+    <div class="chips" style="justify-content:center"><span class="tag g" style="font-size:14px;padding:6px 12px">+${coins} coins</span>${g ? `<span class="tag v" style="font-size:14px;padding:6px 12px">New: ${g.n}</span>` : ""}</div>
+    <div class="acts" style="justify-content:center">${g ? `<button class="btn" data-act="wear" data-i="${g.id}">Wear it</button>` : ""}<button class="btn ghost" data-act="sclose">Nice</button></div>
+    <p class="sub" style="margin-top:10px">Next: level ${L + 1} gives +${lvlCoins(L + 1)} coins${LEVEL_GIFTS[L + 1] ? ` and ${item(LEVEL_GIFTS[L + 1]).n}` : ""}.</p></div>`);
+  sheetCtx = {kind:"level"};
+}
+function wear(id){
+  const it = item(id); if(!it || !owns(id)) return;
+  if(it.k === "color"){ S.profile = S.profile || {}; S.profile.color = it.c; }
+  else S.ward[it.k] = S.ward[it.k] === id ? null : id;
+  log("item_worn", {item:id, on:it.k === "color" ? true : S.ward[it.k] === id}); setMood("happy"); save();
+}
+
 /* ---------- toast with undo ---------- */
 let toastT = null;
+let toastFn = null;
+function toastAct(msg, label, fn){ toast(msg, true); toastFn = fn; $("#tbtn").textContent = label; }
 function toast(msg, undo){
-  const el = $("#toast"); $("#tmsg").textContent = msg;
-  const b = $("#tbtn"); b.hidden = !undo;
+  const el = $("#toast"); $("#tmsg").textContent = msg; toastFn = null;
+  const b = $("#tbtn"); b.hidden = !undo; b.textContent = "Undo";
   el.classList.add("show"); clearTimeout(toastT);
   toastT = setTimeout(() => { el.classList.remove("show"); if(undo) undoFn = null; }, undo ? 4000 : 2600);
 }
-$("#tbtn").addEventListener("click", () => { if(undoFn){ const f = undoFn; undoFn = null; f(); log("undo"); } $("#toast").classList.remove("show"); });
+$("#tbtn").addEventListener("click", () => { if(toastFn){ const f = toastFn; toastFn = null; f(); $("#toast").classList.remove("show"); return; } if(undoFn){ const f = undoFn; undoFn = null; f(); log("undo"); } $("#toast").classList.remove("show"); });
 
 /* ---------- icons ---------- */
 const I = {
@@ -577,11 +740,11 @@ const I = {
 };
 
 /* ---------- app shell ---------- */
-const ui = {tab:"today", calMonth:null, sel:null, rangeStart:null, rangeEnd:null, showDone:false, goalLen:14, goalEnd:null, goalSplit:true, listening:false};
+const ui = {tab:"today", calMonth:null, sel:null, rangeStart:null, rangeEnd:null, showDone:false, goalLen:14, goalEnd:null, goalSplit:true, listening:false, qaSize:"m", qaGoal:0, buyArm:null};
 function shell(){
   $("#app").innerHTML = `
     <div class="top"><div class="chipmini" id="chipmini" data-act="chip"></div><div class="say" id="say"></div>
-      <div class="pills"><span class="pill lv" id="plv"></span><span class="pill cn" id="pcn"></span></div></div>
+      <div class="pills"><span class="pill lv" id="plv" data-act="lvl"></span><span class="pill cn" id="pcn"></span></div></div>
     <div class="xp"><i id="xpbar"></i></div>
     <main class="view" id="view"></main>
     <nav class="tabbar">
@@ -607,37 +770,54 @@ function go(tab){ if(tab !== ui.tab) track("screen", {tab}); ui.tab = tab; if(ta
 
 /* quick add bar (Today and Calendar) */
 function qaHTML(ph){
+  const inRange = ui.tab === "cal" && ui.rangeEnd;
   return `<form class="qa" id="qa" autocomplete="off"><input id="qaIn" placeholder="${esc(ph)}" enterkeyhint="done" aria-label="Add a task">
     ${S.cfg.voice === false ? "" : `<button type="button" class="ib mic${ui.listening ? " on" : ""}" data-act="mic" aria-label="Add by voice">${I.mic}</button>`}
     <button type="button" class="ib dn" data-act="adddone" aria-label="Add as already done" hidden>${I.checkc}</button>
     <button type="submit" class="ib add" aria-label="Add">${I.plus}</button></form>
+    <div class="qsz" id="qaSz" hidden>${inRange ? "" : Object.entries(SIZES).map(([k, z]) => `<button type="button" data-act="qsize" data-k="${k}" class="${ui.qaSize === k ? "on" : ""}">${z.n} <small>+${Math.round(z.xp * cfgNum("xp_mult", 1))}</small></button>`).join("") + `<button type="button" data-act="qgoal" class="g${ui.qaGoal ? " on" : ""}">${goalChipText()}</button>`}</div>
     <input class="qaplan" id="qaPlan" form="qa" placeholder="When & where? (optional) · e.g. 8 pm at my desk" enterkeyhint="done" autocomplete="off" hidden aria-label="When and where, optional"><div class="hint" id="qaHint"></div>`;
 }
-function qaTarget(){ if(ui.tab !== "cal") return {date:today()}; if(ui.rangeStart && ui.rangeEnd) return {date:ui.rangeStart, end:ui.rangeEnd, split:ui.goalSplit}; return {date:ui.sel || today()}; }
+const GOAL_STEPS = [0, 7, 14, 30];
+const goalChipText = () => ui.qaGoal ? `Goal · ${ui.qaGoal === 7 ? "1 week" : ui.qaGoal === 14 ? "2 weeks" : "1 month"}` : "Make it a goal";
+function qaTarget(){
+  if(ui.tab === "cal" && ui.rangeStart && ui.rangeEnd) return {date:ui.rangeStart, end:ui.rangeEnd, split:ui.goalSplit};
+  const date = ui.tab === "cal" ? (ui.sel || today()) : today();
+  return ui.qaGoal ? {date, end:addDays(date, ui.qaGoal - 1), split:true} : {date};
+}
 function qaPreview(){
   const inp = $("#qaIn"), h = $("#qaHint"); if(!inp || !h) return;
-  const dn = document.querySelector('[data-act="adddone"]'); if(dn) dn.hidden = !inp.value.trim() || !!qaTarget().end;
-  const pl = $("#qaPlan"); if(pl) pl.hidden = !inp.value.trim() && !pl.value.trim();
-  if(!inp.value.trim()){ h.innerHTML = ""; return; }
-  const tg = qaTarget(), p = parseQuick(inp.value, tg.date), end = tg.end || p.end;
-  h.innerHTML = end ? `<span class="tag v">Goal · ${rel(p.date)} → ${fmtShort(end)}</span>${tg.split || !tg.end ? '<span class="tag">You can split it into steps</span>' : ""}`
+  const has = !!inp.value.trim(), tg0 = qaTarget();
+  const dn = document.querySelector('[data-act="adddone"]'); if(dn) dn.hidden = !has || !!tg0.end;
+  const pl = $("#qaPlan"); if(pl) pl.hidden = !has && !pl.value.trim();
+  const sz = $("#qaSz"); if(sz) sz.hidden = !has;
+  if(!has){ h.innerHTML = ""; return; }
+  const p = parseQuick(inp.value, tg0.date), end = tg0.end || p.end;
+  h.innerHTML = end ? `<span class="tag v">Goal · ${rel(p.date)} → ${fmtShort(end)}</span>${tg0.split || !tg0.end ? '<span class="tag">Split into small steps</span>' : ""}`
     : `<span class="tag b">${rel(p.date)}</span>${p.title ? `<span class="tag">${esc(p.title.length > 34 ? p.title.slice(0,34) + "…" : p.title)}</span>` : ""}`;
 }
 function qaSubmit(done, src){
   const inp = $("#qaIn"); if(!inp || !inp.value.trim()) return;
   const pl = $("#qaPlan"), plan = pl ? pl.value.trim() : "";
-  const tg = qaTarget(), item = addTask(inp.value, {date:tg.date, end:tg.end, split:tg.split, plan, src:src || (ui.tab === "cal" ? "calendar" : "type")});
-  inp.value = ""; if(pl) pl.value = ""; qaPreview();
+  const tg = qaTarget(), item = addTask(inp.value, {date:tg.date, end:tg.end, split:tg.split, plan, size:ui.qaSize, src:src || (ui.tab === "cal" ? "calendar" : "type")});
+  inp.value = ""; if(pl) pl.value = ""; const size = ui.qaSize; ui.qaSize = "m"; ui.qaGoal = 0; qaPreview();
   if(!item) return;
+  notifSoon();
   if(item.start){   /* became a goal */
     ui.rangeStart = ui.rangeEnd = null;
-    toast(`Goal added: ${item.title}`); setMood("happy"); say(goalSteps(item).length ? `Split into ${goalSteps(item).length} steps. Find them on their days.` : "Goal added. Open it to split it into steps.");
+    toast(`Goal added: ${item.title}`); setMood("happy"); say(goalSteps(item).length ? `Split into ${goalSteps(item).length} steps. Find them on their days and in Goals.` : "Goal added. Open it to split it into steps.");
     render(); return;
   }
   if(done){ render(); const el = document.querySelector(`[data-id="${item.id}"] .ck`); completeTask(item, el || $("#qaIn")); return; }
-  undoFn = () => { S.tasks = S.tasks.filter(x => x !== item); log("task_deleted", {id:item.id, undo:true}); render(); };
-  toast(item.date === today() ? `Added: ${item.title}` : `Added for ${rel(item.date)}`, true);
-  setMood("happy"); say(item.date === today() ? "Got it. Tap the circle when you’re done." : `Saved for ${rel(item.date).toLowerCase() === "tomorrow" ? "tomorrow" : fmtDay(item.date)}.`);
+  const t = today(), openToday = S.tasks.filter(x => !x.done && x.date === t).length;
+  if(item.date === t && !isStriver() && openToday > dailyTarget() + 1){
+    toastAct(`That’s a lot for one day. Move “${item.title}” to tomorrow?`, "Move", () => { item.date = addDays(t, 1); log("task_moved", {id:item.id, reason:"overload"}); render(); toast("Moved to tomorrow"); notifSoon(); });
+    setMood("listen"); say(`Your target is ${dailyTarget()} today. Small days you finish beat big days you skip.`);
+  } else {
+    undoFn = () => { S.tasks = S.tasks.filter(x => x !== item); log("task_deleted", {id:item.id, undo:true}); render(); };
+    toast(item.date === t ? `Added: ${item.title}` : `Added for ${rel(item.date)}`, true);
+    setMood("happy"); say(size === "l" ? "Big one! Tap it if you want me to split it into steps." : item.date === t ? "Got it. Tap the circle when you’re done." : `Saved for ${rel(item.date).toLowerCase() === "tomorrow" ? "tomorrow" : fmtDay(item.date)}.`);
+  }
   render(); const ni = $("#qaIn"); if(ni) ni.focus({preventScroll:true});
 }
 
@@ -675,14 +855,23 @@ function emptyHTML(title, text, sugg){
 }
 
 /* ---------- Today ---------- */
+function dayCard(){
+  const t = today(), tgt = dailyTarget(), dn = doneOnDay(t), str = isStriver();
+  return `<div class="daycard"><div class="dc" data-act="explain" data-k="target"><div class="ring" style="--p:${Math.min(1, dn / tgt)}"><b>${dn}/${tgt}</b></div><span>today’s target</span></div>
+    ${str ? `<div class="dc" data-act="explain" data-k="streak"><b class="big">${streak()}</b><span>day streak</span></div>` : `<div class="dc" data-act="explain" data-k="week"><b class="big">${weekDays()}/${WEEK_GOAL}</b><span>days this week</span></div>`}
+    <div class="dc" data-act="lvl"><b class="big">${level(S.xp)}</b><span>level · next gift</span></div></div>`;
+}
 function renderToday(v){
   const t = today(), items = todayItems(), done = items.filter(x => x.done);
-  const open = items.filter(x => !x.done).sort((a,b) => (b.rolled ? 1 : 0) - (a.rolled ? 1 : 0) || (a.goalId ? 1 : 0) - (b.goalId ? 1 : 0) || a.created - b.created);
+  const open = items.filter(x => !x.done).sort((a,b) => (b.rolled ? 1 : 0) - (a.rolled ? 1 : 0) || ({l:0, m:1, s:2}[a.size || "m"] - {l:0, m:1, s:2}[b.size || "m"]) || (a.goalId ? 1 : 0) - (b.goalId ? 1 : 0) || a.created - b.created);
   const active = S.goals.filter(g => !g.done && g.start <= t);
   const upcoming = S.tasks.filter(x => !x.done && x.date > t && !x.goalId).sort((a,b) => a.date < b.date ? -1 : 1).slice(0, 3);
   let h = `<div class="title">${fmtDay(t)}</div>`;
+  if(S.profile) h += dayCard();
   const msg = S.inbox.filter(m => !m.dismissed).pop();
   if(msg) h += `<div class="ask" style="margin:6px 0 4px;background:var(--goldL);border-color:#F5DFA0"><p><b>From the Chisel team</b><br>${esc(msg.text)}</p><button class="btn ghost" data-act="msgok" data-id="${msg.id}">OK</button></div>`;
+  if(S.restCard === t) h += `<div class="ask" style="background:var(--greenL);border-color:#BDE8D4"><p><b>Rest day used</b><br>Nothing got done yesterday, and that’s fine. Your week still counts.</p><button class="btn ghost" data-act="restok">OK</button></div>`;
+  if(S.makeup && S.makeup.day === t && !S.makeup.done) h += `<div class="ask" style="background:#FFF0E0;border-color:#F8D3A8"><p><b>Make-up challenge</b><br>You missed yesterday. Finish ${S.makeup.need} today to keep your ${S.makeup.streak}-day streak.</p><span class="tag o" style="font-size:14px">${doneOnDay(t)}/${S.makeup.need}</span></div>`;
   h += qaHTML("Add a task… try “call mom tomorrow”");
   if(S.habits.length) h += `<h2 class="sec">Habit</h2><div class="list">${S.habits.map(x => habitRow(x)).join("")}</div>`;
   h += `<h2 class="sec">Today${open.length ? ` · ${open.length} open` : ""}</h2>`;
@@ -690,7 +879,7 @@ function renderToday(v){
   else if(!open.length) h += `<div class="card" style="text-align:center;color:var(--mute)"><b style="color:var(--ink)">All done for today</b><br>Add more above, or enjoy the rest of your day.</div>`;
   else h += `<div class="list">${open.map(x => taskRow(x)).join("")}</div>`;
   if(done.length) h += `<button class="more" data-act="toggledone">${ui.showDone ? "Hide" : "Show"} ${done.length} done today</button>${ui.showDone ? `<div class="list">${done.map(x => taskRow(x)).join("")}</div>` : ""}`;
-  if(native && !S.settings.asked && sess.first) h += `<div class="ask"><p><b>Want a daily nudge?</b><br>One reminder for your habit at ${fmtTime(S.settings.remind)}.</p><button class="btn" data-act="notifyes">Yes</button><button class="btn ghost" data-act="notifno">Not now</button></div>`;
+  if(native && !S.settings.asked && sess.first) h += `<div class="ask"><p><b>Want Chip’s nudges?</b><br>Up to 3 a day, at the times you usually get things done. Fewer if you ignore them.</p><button class="btn" data-act="notifyes">Yes</button><button class="btn ghost" data-act="notifno">Not now</button></div>`;
   if(active.length) h += `<h2 class="sec">Ongoing goals <button data-act="tab" data-tab="goals">All goals</button></h2><div class="list">${active.map(g => goalRow(g, true)).join("")}</div>`;
   if(upcoming.length) h += `<h2 class="sec">Coming up</h2><div class="list">${upcoming.map(x => taskRow(x, true)).join("")}</div>`;
   v.innerHTML = h; qaPreview();
@@ -753,6 +942,8 @@ function renderGoals(v){
     <button class="btn wide" style="margin-top:12px;background:var(--violet)">Add goal · ends ${fmtShort(end)}</button></form>`;
   if(!act.length && !dn.length) h += emptyHTML("No goals yet", "What do you want to finish in the next weeks?", ["Prepare for finals","Read a book","Finish my project","Run 5 km"]);
   if(act.length) h += `<h2 class="sec">Active · ${act.length}</h2><div class="list">${act.map(g => goalRow(g)).join("")}</div>`;
+  const planned = S.tasks.filter(x => !x.done && !x.goalId && x.date > today()).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.created - b.created);
+  if(planned.length) h += `<h2 class="sec">Planned tasks · ${planned.length} <button data-act="tab" data-tab="cal">Calendar</button></h2><div class="list">${planned.slice(0, 30).map(x => taskRow(x, true)).join("")}</div>`;
   if(dn.length) h += `<h2 class="sec">Finished · ${dn.length}</h2><div class="list">${dn.map(g => goalRow(g, true)).join("")}</div>`;
   v.innerHTML = h;
 }
@@ -768,24 +959,53 @@ function goalSubmit(){
 
 /* ---------- Me ---------- */
 const fmtTime = s => { const [hh, mm] = s.split(":").map(Number); return `${(hh % 12) || 12}:${pad(mm)} ${hh < 12 ? "AM" : "PM"}`; };
-const profLabel = n => n < 40 ? "Starter" : n > 60 ? "Striver" : "In between";
+const profLabel = styleName;
+const fmtHour = h => h == null ? "not enough data yet" : fmtTime(`${Math.floor(h)}:${pad(Math.round((h % 1) * 60) % 60)}`);
+function metricRow(label, val, pct, note){ return `<div class="mrow"><span>${label}</span><div class="mbar"><i style="width:${pct == null ? 0 : Math.max(4, Math.min(100, pct))}%"></i></div><b>${val}</b>${note ? `<small>${note}</small>` : ""}</div>`; }
+function wardrobeHTML(){
+  const base = [["clay","Clay"],["marble","Marble"],["sky","Sky"],["mint","Mint"]];
+  const card = (id, name, preview, status, on, cls) => `<button class="wi${on ? " on" : ""}${cls ? " " + cls : ""}" data-act="item" data-i="${id}"><div class="wsvg">${preview}</div><b>${name}</b><small>${status}</small></button>`;
+  let h = `<div class="wgrid">` + base.map(([c, n]) => card("base_" + c, n, chipSVG(c, "idle", {}), myColor() === c ? "Wearing" : "Free", myColor() === c)).join("");
+  for(const it of ITEMS){
+    const own = owns(it.id), wearing = it.k === "color" ? myColor() === it.c : S.ward[it.k] === it.id;
+    const gift = Object.entries(LEVEL_GIFTS).find(([, g]) => g === it.id);
+    const look = it.k === "color" ? {} : {[it.k]:it.id};
+    const status = wearing ? "Wearing" : own ? "Owned · tap to wear" : ui.buyArm === it.id ? `Tap again: ${it.p} coins` : `${it.p} coins${gift ? ` · free at Lv ${gift[0]}` : ""}`;
+    h += card(it.id, it.n, chipSVG(it.k === "color" ? it.c : myColor(), "idle", look), status, wearing, !own && S.coins < it.p ? "poor" : ui.buyArm === it.id ? "arm" : "");
+  }
+  return h + `</div>`;
+}
 function renderMe(v){
-  const p = S.profile || {}, doneN = S.tasks.filter(t => t.done).length + S.habits.reduce((a,h) => a + Object.keys(h.log).length, 0);
-  const days = new Set(S.events.filter(e => e.t === "task_completed" || e.t === "habit_checked").map(e => dkey(new Date(e.at)))).size;
-  let h = `<div class="me"><div class="chipbig">${chipSVG(myColor(), "happy")}</div><h3>${esc(p.name || "You")}</h3><div class="sub">Level ${level(S.xp)} · ${S.xp} XP</div></div>
-    <div class="stats"><div><b>${doneN}</b><span>things done</span></div><div><b>${days}</b><span>active days</span></div><div><b>${S.coins}</b><span>coins</span></div></div>
-    <h2 class="sec">Your style</h2><div class="card"><div style="font-weight:700;margin-bottom:6px">${profLabel(p.score || 0)}</div>
-    <input type="range" class="slider" id="prof" min="0" max="100" value="${p.score || 0}"><div class="ends"><span>Starter</span><span>Striver</span></div>
-    <p class="sub" style="margin:8px 0 0">From your answers at the start. Chisel will use this to tune pace, rewards and reminders. Move it if it feels off.</p></div>`;
+  computeModel();
+  const p = S.profile || {}, M = S.model || {}, m = M.m || {}, str = isStriver(), doneN = S.tasks.filter(t => t.done).length + S.habits.reduce((a,h) => a + Object.keys(h.log).length, 0);
+  const days = new Set(S.events.filter(e => DONE_T.includes(e.t)).map(e => dkey(new Date(e.at)))).size, L = level(S.xp);
+  let h = `<div class="me"><div class="chipbig">${chipSVG(myColor(), "happy")}</div><h3>${esc(p.name || "You")}</h3><div class="sub">Level ${L} · ${S.xp} XP · next: +${lvlCoins(L + 1)} coins${LEVEL_GIFTS[L + 1] ? ` and ${item(LEVEL_GIFTS[L + 1]).n}` : ""}</div></div>
+    <div class="stats"><div><b>${doneN}</b><span>things done</span></div><div><b>${days}</b><span>active days</span></div><div><b>${S.coins}</b><span>coins</span></div></div>`;
+  h += `<h2 class="sec">Your style</h2><div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px">${styleName(M.score)}</b><span class="tag ${M.manual != null ? "o" : "b"}">${M.manual != null ? "Set by you" : M.w ? `Auto · ${Math.round(M.w * 100)}% from what you do, ${100 - Math.round(M.w * 100)}% from your answers` : "From your answers"}</span></div>
+    <input type="range" class="slider" id="prof" min="0" max="100" value="${M.score}"><div class="ends"><span>Starter</span><span>Striver</span></div>
+    <div class="lab" style="margin-top:12px">What Chisel looks at (last 7 days)</div>
+    ${metricRow("Opens the app", `${m.openDays}/7 days`, m.openDays / 7 * 100)}
+    ${metricRow("Finishes what’s planned", m.completion == null ? "–" : m.completion + "%", m.completion)}
+    ${metricRow("Adds new tasks", `${m.addsPerDay}/day`, Math.min(1, m.addsPerDay / 3) * 100)}
+    ${metricRow("Doing more or less", m.trend === "up" ? "More" : m.trend === "down" ? "Less" : "Steady", m.trend === "up" ? 90 : m.trend === "down" ? 25 : 55)}
+    ${metricRow("Big goals and their steps", m.goalsActive ? `${m.goalsActive} · ${m.goalRate == null ? "–" : m.goalRate + "% steps"}` : "none", m.goalsActive ? (m.goalRate == null ? 50 : m.goalRate) : null)}
+    <div class="lab">So Chisel gives you</div>
+    <div class="adapt"><span><b>Daily target</b>${dailyTarget()} ${str ? "(your best + 1)" : "(kept small)"}</span><span><b>Streak rule</b>${str ? "Daily streak" : `${WEEK_GOAL} of 7 days`}</span>
+      <span><b>Missed a day</b>${str ? "Make-up challenge" : "Automatic rest day"}</span><span><b>Rewards</b>${str ? "Best-day bonus" : "Small surprises"}</span><span><b>Nudge tone</b>${str ? "Straight, a challenge" : "Encouraging"}</span><span><b>Usual time</b>${fmtHour(M.hour)}</span></div>
+    ${M.manual != null ? `<button class="btn soft" data-act="profauto" style="margin-top:10px">Let Chisel decide again</button>` : ""}</div>`;
+  h += `<h2 class="sec">Chip’s wardrobe <span style="text-transform:none;letter-spacing:0;color:#9A6A00"><i class="coin"></i> ${S.coins}</span></h2>${wardrobeHTML()}`;
   h += `<h2 class="sec">Habit</h2>${S.habits.length ? `<div class="list">${S.habits.map(x => habitRow(x)).join("")}</div>` : `<div class="card">No habit yet.</div>`}`;
+  const recent = S.nlog.filter(n => n.logged).slice(-5).reverse();
+  h += `<h2 class="sec">Nudges</h2><div class="card" style="padding:4px 14px">
+    <div class="set"><label>Smart nudges<small>${native ? `Up to ${nudgeCap()} a day${M.ignoredInRow >= 3 ? " (cut to 1: the last few were ignored)" : ""}, at your usual times` : "Works in the installed app"}</small></label><input type="checkbox" class="sw" id="nOn" ${S.settings.notif ? "checked" : ""} ${native ? "" : "disabled"}></div>
+    <div class="set"><label>Habit reminder time</label><input type="time" id="nTime" value="${S.settings.remind}"></div>
+    ${recent.length ? `<div class="lab">Recent nudges and why</div>${recent.map(n => `<div class="nrow"><b>${esc(n.title)}</b><small>${new Date(n.at).toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"})} · ${n.opened ? "opened" : "not opened"}</small><span>Why: ${esc(n.why)}.</span></div>`).join("")}` : ""}</div>`;
   h += `<h2 class="sec">Settings</h2><div class="card" style="padding:4px 14px">
-    <div class="set"><label>Daily reminder<small>${native ? "One nudge for your habit" : "Works in the installed app"}</small></label><input type="checkbox" class="sw" id="nOn" ${S.settings.notif ? "checked" : ""} ${native ? "" : "disabled"}></div>
-    <div class="set"><label>Reminder time</label><input type="time" id="nTime" value="${S.settings.remind}"></div>
     <div class="set"><label>Share usage data<small>Anonymous taps and events, never your task texts</small></label><input type="checkbox" class="sw" id="shareOn" ${S.settings.share ? "checked" : ""}></div>
     <div class="set"><label>Admin view<small>Events and key-result checks for this device</small></label><button class="btn soft" data-act="admin">Open</button></div>
     <div class="set"><label>Replay onboarding<small>Your tasks stay</small></label><button class="btn soft" data-act="reob">Replay</button></div>
     <div class="set"><label>Erase everything<small>Can’t be undone</small></label><button class="btn red" data-act="wipe">Erase</button></div></div>
-    <p class="sub" style="text-align:center;margin-top:14px">Chisel MVP ${VERSION} · OKR 1 build</p>`;
+    <p class="sub" style="text-align:center;margin-top:14px">Chisel MVP ${VERSION} · OKR 2 build</p>`;
   v.innerHTML = h;
 }
 
@@ -855,7 +1075,12 @@ function adminSheet(){
   const extra = Object.keys(cnt).filter(k => !CORE.includes(k)).sort();
   const ago = at => { if(!at) return "never"; const s = (Date.now() - at)/1000; return s < 60 ? "just now" : s < 3600 ? Math.round(s/60) + " min ago" : s < 86400 ? Math.round(s/3600) + " h ago" : Math.round(s/86400) + " d ago"; };
   openSheet(`<h3>Admin view · this device</h3>
-    <div class="lab">Key-result checks</div>
+    <div class="lab">OKR 2 checks</div>
+    <div class="krbox"><b>KR1</b> User model: ${styleName(S.model.score)} (${S.model.score}; answers ${S.model.onb}, behaviour ${S.model.beh ?? "–"}, weight ${Math.round(S.model.w * 100)}%${S.model.manual != null ? ", set by hand" : ""}) · usual time ${fmtHour(S.model.hour)} · nudges ignored ${S.model.ignoreRate == null ? "none sent yet" : S.model.ignoreRate + "% (" + S.model.ignoredInRow + " in a row)"} · archetype slot ${Object.keys(S.model.archetype || {}).length ? "filled" : "empty, filled by OKR 3"}</div>
+    <div class="krbox"><b>KR2</b> Cap ${nudgeCap()} a day. Planned: ${S.nlog.filter(n => !n.logged).map(n => `${new Date(n.at).toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"})} ${n.sit}`).join(", ") || (native ? (S.settings.notif ? "none" : "nudges are off") : "only in the installed app")}</div>
+    <div class="krbox"><b>KR3</b> ${isStriver() ? "Striver" : "Starter"} set-up: target ${dailyTarget()}, ${isStriver() ? `daily streak ${streak()}` : `${weekDays()}/${WEEK_GOAL} days this week`}, missed day → ${isStriver() ? "make-up challenge" : "rest day"}, rewards → ${isStriver() ? "best-day bonus" : "surprises"}, tone → ${isStriver() ? "challenge" : "encouraging"}</div>
+    <div class="krbox"><b>KR4</b> ${Object.keys(NOTE).length} situations × 2 tones = ${Object.keys(NOTE).length * 2} messages, each with a “Why this”: ${Object.keys(NOTE).join(", ")}</div>
+    <div class="lab">OKR 1 checks</div>
     <div class="krbox"><b>KR1</b> Open → first finished thing: median ${secs(med(firsts.map(e => e.d.ms)))}, ${med(firsts.map(e => e.d.taps)) ?? "–"} taps (${firsts.length} session${firsts.length === 1 ? "" : "s"}). Last: ${firsts.length ? `${secs(firsts[firsts.length-1].d.ms)}, ${firsts[firsts.length-1].d.taps} taps` : "–"}</div>
     <div class="krbox"><b>KR4</b> Onboarding: ${ob ? `${secs(ob.d.ms)}, ${ob.d.screens} screens · profile ${ob.d.score} (${profLabel(ob.d.score)}) · habit saved: ${ob.d.habit ? "yes" : "no"}` : "not done on this device yet"}. When & where added on ${S.tasks.filter(t => t.plan).length + S.goals.filter(g => g.plan).length} of ${S.tasks.length + S.goals.length} tasks.</div>
     <div class="krbox"><b>Cloud</b> ${!CLOUD.url ? "not set up in this build" : !S.settings.share ? "sharing is off" : `last sync ${S.lastSync ? ago(S.lastSync) : "not yet"} · ${S.q.length} waiting to send`} · device ${S.device.slice(0,8)}</div>
@@ -921,12 +1146,12 @@ function obClick(b){
   if(a === "anc"){ ob.anchor = b.dataset.a; obRender(); return; }
   if(a === "finish"){
     const score = obScore(), title = ob.custom || ob.habit, replay = !!S.profile;
-    S.profile = {name:ob.name.trim(), color:ob.color, answers:ob.ans, score, onboardedAt:Date.now()};
+    S.profile = {name:ob.name.trim(), color:ob.color, answers:ob.ans, score, onbScore:score, manual:null, onboardedAt:Date.now()};
     if(!S.habits.length) S.habits.push({id:uid(), title, anchor:ob.anchor, start:today(), log:{}});
     else { S.habits[0].title = title; S.habits[0].anchor = ob.anchor; }
     log("onboarding_done", {ms:Date.now() - ob.t0, screens:5, score, habit:true, replay});
     $("#ob").remove(); ob = null; sess.start = Date.now(); sess.taps = 0; sess.first = false;
-    shell(); go("today"); say(`Welcome${S.profile.name ? ", " + S.profile.name : ""}! Check off your habit to get your first win.`, true);
+    computeModel(); notifSoon(); shell(); go("today"); say(`Welcome${S.profile.name ? ", " + S.profile.name : ""}! Check off your habit to get your first win.`, true);
   }
 }
 
@@ -961,41 +1186,100 @@ function voiceAdd(txt, tg){
   setMood("happy"); say(`Heard you: “${txt}”.`); render();
 }
 
-/* ---------- notifications: one daily nudge for the habit, with a Done button ---------- */
-function maybeAskNotif(){ /* the ask card appears on Today after the first win */ }
+/* ---------- smart nudges: 10 situations x 2 tones, learned time, a daily cap, fewer when ignored ---------- */
+/* Each situation: title/body for a Starter (s) and a Striver (v), and why it was sent. */
+const NOTE = {
+  habit:   {s:["{habit}", "{anchor}. Small and easy: one tap on Done and it counts."], v:["{habit}", "{anchor}. Day {hday}, don’t break the chain."], why:"your habit isn’t checked yet today"},
+  morning: {s:["Good morning", "{n} thing{ns} today. Start with “{first}”, it’s a small one."], v:["Today’s plan", "{n} on the list, target {target}. First up: “{first}”."], why:"you have tasks planned for today"},
+  evening: {s:["Still time today", "{left} thing{ls} left. Even one counts."], v:["{left} to go", "You’re at {done}/{target}. Close the gap tonight."], why:"today’s tasks are still open around the time you usually finish things"},
+  rolled:  {s:["Moved to today", "“{first}” moved over from yesterday. Try just 2 minutes of it?"], v:["Carried over", "“{first}” slipped yesterday. Knock it out first."], why:"a task moved over from yesterday"},
+  step:    {s:["A small step for {goal}", "Today’s step: “{step}”."], v:["{goal}", "Step {si}/{sn} is due today: “{step}”."], why:"a step of one of your goals is planned for today"},
+  deadline:{s:["{goal} ends {when}", "{sleft} step{sls} left. One today keeps it easy."], v:["{goal}: deadline {when}", "{sleft} step{sls} to go. Finish strong."], why:"one of your goals ends within 2 days"},
+  missed:  {s:["Fresh start", "Yesterday was a rest day, no problem. One small thing today?"], v:["Make-up challenge", "Finish {need} today to keep your {streak}-day streak."], why:"nothing got done yesterday"},
+  week:    {s:["Almost there", "{week}/{wgoal} days this week. One thing today gets you closer."], v:["{streak}-day streak", "Finish one thing today to keep it alive."], why:"your weekly goal or streak needs one thing today"},
+  comeback:{s:["Whenever you’re ready", "One tiny task is enough to start again."], v:["Back to it?", "Your best day was {best} things. Start with one."], why:"you haven’t opened Chisel for 2 days"},
+  level:   {s:["So close", "One more task and Chip reaches level {lv}."], v:["Level {lv} in reach", "{xpleft} XP to go. One Medium task does it."], why:"you’re close to the next level"}
+};
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] != null ? v[k] : "");
+const at = (day, h) => { const d = dparse(day); d.setHours(Math.floor(h), Math.round((h % 1) * 60), 0, 0); return d; };
+function nudgeCap(){ const c = Math.round(cfgNum("notif_cap", 3)); return (S.model && S.model.ignoredInRow >= 3) ? 1 : Math.max(1, Math.min(5, c)); }
+function candidates(day){
+  const t = today(), M = S.model || {}, str = isStriver(), tone = str ? "v" : "s", out = [];
+  const hourL = Math.max(10, Math.min(22, M.hour != null ? M.hour : 19)), [rh, rm] = S.settings.remind.split(":").map(Number);
+  const open = S.tasks.filter(x => !x.done && (x.date === day || (day > t && x.date === t && !x.goalId))), plain = open.filter(x => !x.goalId);
+  const add = (sit, hour, vals, extra) => { const N = NOTE[sit], [ti, bo] = N[tone]; out.push({sit, at:at(day, hour), title:fill(ti, vals).slice(0, 60), body:fill(bo, vals).slice(0, 160), why:N.why, extra:extra || {}}); };
+  const h = S.habits[0];
+  if(h && !h.log[day]) add("habit", rh + rm / 60, {habit:h.title, anchor:h.anchor, hday:diffDays(h.start, day) + 1}, {hid:h.id});
+  if(day > t && doneOnDay(t) === 0 && S.profile){ const st = streakFrom(addDays(t, -1)); add("missed", 9, {need:Math.max(2, Math.min(6, dailyTarget())), streak:st}); }
+  if(open.length) add("morning", 9, {n:open.length, ns:open.length > 1 ? "s" : "", first:(plain[0] || open[0]).title, target:dailyTarget()}, open.length === 1 ? {task:open[0].id} : {});
+  const rolledT = open.filter(x => x.rolledFrom && !x.goalId)[0];
+  if(day === t && rolledT) add("rolled", 11, {first:rolledT.title}, {task:rolledT.id});
+  const st = S.tasks.find(x => !x.done && x.goalId && x.date === day);
+  if(st){ const g = goalOf(st), sts = g ? goalSteps(g) : []; if(g) add("step", 12.5, {goal:g.title, step:st.title, si:sts.indexOf(st) + 1, sn:sts.length}, {task:st.id}); }
+  const dg = S.goals.find(g => !g.done && diffDays(day, g.end) >= 0 && diffDays(day, g.end) <= 2);
+  if(dg){ const left = goalSteps(dg).filter(x => !x.done).length; if(left) add("deadline", 17.5, {goal:dg.title, when:dg.end === day ? "today" : rel(dg.end).toLowerCase() === "tomorrow" ? "tomorrow" : fmtDay(dg.end), sleft:left, sls:left > 1 ? "s" : ""}); }
+  if(open.length) add("evening", hourL, {left:open.length, ls:open.length > 1 ? "s" : "", done:day === t ? doneOnDay(t) : 0, target:dailyTarget()}, open.length === 1 ? {task:open[0].id} : {});
+  const wk = weekDays(), sk = streak();
+  if(str ? sk >= 2 : (wk < WEEK_GOAL && wk >= 1)) if(day === t ? doneOnDay(t) === 0 : true) add("week", Math.min(21.5, hourL + 1.5), {week:wk, wgoal:WEEK_GOAL, streak:sk});
+  const need = lvlNeed(level(S.xp)) - S.xp;
+  if(need <= 20 && day === t) add("level", Math.max(hourL - 1, 12), {lv:level(S.xp) + 1, xpleft:need});
+  return out;
+}
+function planNudges(){
+  const now = Date.now(), t = today(), cap = nudgeCap(), plan = [];
+  for(const day of [t, addDays(t, 1)]){
+    const c = candidates(day).filter(n => n.at.getTime() > now + 5*60000).sort((a, b) => a.at - b.at), chosen = [];
+    const prio = ["missed","habit","rolled","step","deadline","evening","morning","week","level"];
+    c.sort((a, b) => prio.indexOf(a.sit) - prio.indexOf(b.sit));
+    for(const n of c){ if(chosen.length >= cap) break; if(chosen.some(x => Math.abs(x.at - n.at) < 90*60000)) continue; chosen.push(n); }
+    plan.push(...chosen.sort((a, b) => a.at - b.at));
+  }
+  /* nobody opened the app for 2 days: one gentle comeback nudge */
+  const cb = NOTE.comeback[isStriver() ? "v" : "s"], hourL = Math.max(10, Math.min(22, (S.model && S.model.hour) || 19));
+  plan.push({sit:"comeback", at:at(addDays(t, 2), hourL), title:cb[0], body:fill(cb[1], {best:Math.max(1, (S.model && S.model.best7) || 1)}), why:NOTE.comeback.why, extra:{}});
+  return plan;
+}
+let notifT = null;
+function notifSoon(){ clearTimeout(notifT); notifT = setTimeout(() => notifSync(false), 1500); }
+function reconcileSent(){
+  const now = Date.now();
+  for(const n of S.nlog) if(!n.logged && n.at <= now){ n.logged = true; log("notification_sent", {id:n.id, sit:n.sit}, n.at); }
+  S.nlog = S.nlog.filter(n => n.logged).slice(-60);
+}
 async function notifSync(ask){
   if(!LN) return;
   try{
     if(ask){ const p = await LN.requestPermissions(); S.settings.notif = p.display === "granted"; S.settings.asked = true; save();
       if(!S.settings.notif){ toast("Notifications are off. You can allow them in Android settings."); render(); return; } }
-    const now = Date.now();
-    for(const n of S.notifs) if(!n.logged && n.at <= now){ n.logged = true; log("notification_sent", {id:n.id, kind:n.kind}, n.at); }
+    reconcileSent(); computeModel();
     const pend = await LN.getPending(); if(pend && pend.notifications && pend.notifications.length) await LN.cancel({notifications:pend.notifications.map(n => ({id:n.id}))});
-    S.notifs = [];
-    if(!S.settings.notif || !S.habits.length) { save(); return; }
-    const h = S.habits[0], [hh, mm] = S.settings.remind.split(":").map(Number), list = [];
-    for(let k = 0; k < 7; k++){
-      const day = addDays(today(), k); if(h.log[day]) continue;
-      const at = dparse(day); at.setHours(hh, mm, 0, 0); if(at.getTime() <= now) continue;
-      const id = 700 + k;
-      list.push({id, title:h.title, body:`${h.anchor}. One tap on Done and it counts.`, schedule:{at, allowWhileIdle:true}, actionTypeId:"habit", extra:{kind:"habit", hid:h.id, day}, smallIcon:"ic_stat_chip", iconColor:"#1E7BD8", largeIcon:"chip_large"});
-      S.notifs.push({id, at:at.getTime(), kind:"habit", logged:false});
-    }
+    if(!S.settings.notif){ save(); return; }
+    const plan = planNudges(), list = [];
+    plan.forEach((n, i) => {
+      const id = 900 + i, act = n.extra.hid ? "habit" : n.extra.task ? "task" : undefined;
+      list.push({id, title:n.title, body:n.body, largeBody:n.body + "\n\nWhy this: " + n.why + ".", schedule:{at:n.at, allowWhileIdle:true}, actionTypeId:act,
+        extra:Object.assign({sit:n.sit, why:n.why, day:dkey(n.at)}, n.extra), smallIcon:"ic_stat_chip", iconColor:"#1E7BD8", largeIcon:"chip_large"});
+      S.nlog.push({id, at:n.at.getTime(), sit:n.sit, title:n.title, why:n.why, logged:false, opened:false});
+    });
     if(list.length) await LN.schedule({notifications:list});
+    track("nudges_planned", {n:list.length, cap:nudgeCap(), sits:plan.map(n => n.sit)});
     save();
   }catch(e){}
 }
 function notifListeners(){
   if(!LN) return;
   try{
-    LN.registerActionTypes({types:[{id:"habit", actions:[{id:"done", title:"Done ✓"}]}]});
-    LN.addListener("localNotificationReceived", n => { const s = S.notifs.find(x => x.id === n.id && !x.logged); if(s){ s.logged = true; log("notification_sent", {id:n.id, kind:"habit"}); } });
+    LN.registerActionTypes({types:[{id:"habit", actions:[{id:"done", title:"Done ✓"}]}, {id:"task", actions:[{id:"done", title:"Done ✓"}]}]});
+    LN.addListener("localNotificationReceived", n => { const s = S.nlog.find(x => x.id === n.id && !x.logged); if(s){ s.logged = true; log("notification_sent", {id:n.id, sit:s.sit}); } });
     LN.addListener("localNotificationActionPerformed", ev => {
       const n = ev.notification || {}, ex = n.extra || {};
-      const s = S.notifs.find(x => x.id === n.id && !x.logged); if(s){ s.logged = true; log("notification_sent", {id:n.id, kind:ex.kind}, s.at); }
-      log("notification_opened", {id:n.id, action:ev.actionId, kind:ex.kind});
+      const s = S.nlog.slice().reverse().find(x => x.id === n.id); if(s){ if(!s.logged){ s.logged = true; log("notification_sent", {id:n.id, sit:s.sit}, s.at); } s.opened = true; }
+      log("notification_opened", {id:n.id, action:ev.actionId, sit:ex.sit});
       if(ev.actionId === "done" && ex.hid){ const h = byId(S.habits, ex.hid); if(h && !h.log[ex.day]){ h.log[ex.day] = Date.now(); S.xp += R_HABIT.xp; S.coins += R_HABIT.c; log("habit_checked", {id:h.id, day:diffDays(h.start, ex.day) + 1, from:"notification"}); toast(`${h.title} ✓ from the notification`); } }
-      if(document.querySelector("#view")) render();
+      if(ev.actionId === "done" && ex.task){ const t = byId(S.tasks, ex.task); if(t && !t.done){ t.done = true; t.doneAt = Date.now(); t.doneDay = today(); const r = SIZES[t.size || "m"]; S.xp += r.xp; S.coins += r.c; t.reward = Object.assign({fixed:true}, r); log("task_completed", {id:t.id, step:!!t.goalId, size:t.size, from:"notification"}); toast(`Done: ${t.title}`); } }
+      computeModel();
+      if(document.querySelector("#view")){ render(); if(ex.why){ setMood("happy"); say(`I nudged you because ${ex.why}.`); } }
+      notifSoon();
     });
   }catch(e){}
 }
@@ -1021,6 +1305,21 @@ document.addEventListener("click", e => {
     case "adddone": qaSubmit(true); break;
     case "sugg": { if(ui.tab === "goals"){ $("#ngIn").value = b.dataset.t; $("#ngIn").focus(); } else { const t = addTask(b.dataset.t, {date:today(), src:"suggestion"}); render(); say("Added. Tap the circle when it’s done."); toast(`Added: ${t.title}`); } break; }
     case "toggledone": ui.showDone = !ui.showDone; render(); break;
+    case "qsize": ui.qaSize = b.dataset.k; document.querySelectorAll('[data-act="qsize"]').forEach(x => x.classList.toggle("on", x === b)); log("size_picked", {size:ui.qaSize}); break;
+    case "qgoal": ui.qaGoal = GOAL_STEPS[(GOAL_STEPS.indexOf(ui.qaGoal) + 1) % GOAL_STEPS.length]; b.classList.toggle("on", !!ui.qaGoal); b.textContent = goalChipText(); qaPreview(); break;
+    case "item": {
+      const iid = b.dataset.i;
+      if(iid.startsWith("base_")){ S.profile = S.profile || {}; S.profile.color = iid.slice(5); log("item_worn", {item:iid, on:true}); setMood("happy"); render(); break; }
+      const it = item(iid); if(!it) break;
+      if(owns(iid)){ wear(iid); ui.buyArm = null; render(); break; }
+      if(S.coins < it.p){ toast(`${it.n} costs ${it.p} coins. You have ${S.coins}. Finish tasks to earn more.`); break; }
+      if(ui.buyArm !== iid){ ui.buyArm = iid; render(); break; }
+      S.coins -= it.p; S.ward.owned.push(iid); ui.buyArm = null; log("item_bought", {item:iid, price:it.p}); wear(iid); toast(`${it.n} is yours!`); setMood("wow"); say(`Look at me! Thanks for the ${it.n.toLowerCase()}.`); render(); break; }
+    case "wear": wear(b.dataset.i); closeSheet(); break;
+    case "lvl": { const L = level(S.xp); toast(`Level ${L} · ${lvlNeed(L) - S.xp} XP to level ${L + 1}: +${lvlCoins(L + 1)} coins${LEVEL_GIFTS[L + 1] ? " and " + item(LEVEL_GIFTS[L + 1]).n : ""}`); break; }
+    case "explain": { const k = b.dataset.k; toast(k === "target" ? (isStriver() ? `Target ${dailyTarget()}: your best recent day + 1.` : `Target ${dailyTarget()}: kept small on purpose. Finishing beats overloading.`) : k === "streak" ? "Days in a row with at least one thing done. Miss one? A make-up challenge can save it." : `Days this week with at least one thing done. ${WEEK_GOAL} of 7 is the goal; a missed day becomes a rest day.`); break; }
+    case "restok": S.restCard = null; render(); break;
+    case "profauto": S.profile.manual = null; computeModel(); log("profile_auto"); render(); notifSoon(); break;
     case "msgok": { const m = S.inbox.find(x => String(x.id) === String(id)); if(m){ m.dismissed = true; log("message_dismissed", {id:m.id}); } render(); break; }
     case "tab": go(b.dataset.tab); break;
     case "notifyes": notifSync(true).then(render); break;
@@ -1056,14 +1355,14 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("input", e => {
   if(e.target.id === "qaIn") qaPreview();
-  if(e.target.id === "prof"){ S.profile = S.profile || {}; S.profile.score = +e.target.value; e.target.previousElementSibling.textContent = profLabel(+e.target.value); save(); }
+  if(e.target.id === "prof"){ S.profile = S.profile || {}; S.profile.manual = +e.target.value; computeModel(); const lb = e.target.parentElement.querySelector("b"); if(lb) lb.textContent = styleName(+e.target.value); save(); }
 });
 document.addEventListener("change", e => {
   if(e.target.id === "ngEnd"){ ui.goalEnd = e.target.value; render(); }
   if(e.target.id === "ngSplit" || e.target.id === "rsplit"){ ui.goalSplit = e.target.checked; qaPreview(); }
   if(e.target.id === "nOn"){ if(e.target.checked) notifSync(true).then(render); else { S.settings.notif = false; notifSync(false); save(); } }
   if(e.target.id === "nTime" && e.target.value){ S.settings.remind = e.target.value; save(); notifSync(false); }
-  if(e.target.id === "prof") log("profile_changed", {score:+e.target.value});
+  if(e.target.id === "prof"){ log("profile_changed", {score:+e.target.value}); render(); notifSoon(); }
   if(e.target.id === "shareOn"){ if(!e.target.checked){ log("sharing_off"); sync(); setTimeout(() => { S.settings.share = false; S.q = []; save(); }, 1500); } else { S.settings.share = true; log("sharing_on"); save(); } }
 });
 /* calendar: tap a day, or long-press it to start a goal range */
@@ -1076,6 +1375,7 @@ function dayTap(d){
   ui.sel = d; if(d.slice(0,7) !== ui.calMonth) ui.calMonth = d.slice(0,7); render();
 }
 document.addEventListener("pointerdown", e => {
+  if(e.target.closest(".qsz button")) e.preventDefault();
   const day = e.target.closest(".day"); if(!day || ui.tab !== "cal") return;
   clearTimeout(pressT); pressed = false;
   pressT = setTimeout(() => { pressed = true; buzz(); ui.rangeStart = day.dataset.day; ui.rangeEnd = null; ui.sel = day.dataset.day; render(); say(lineFor("cal"), true); }, 450);
@@ -1088,8 +1388,10 @@ const CLOUD = window.CHISEL_CLOUD || {};
 let syncing = false, syncT = null;
 function deviceInfo(){
   const p = S.profile || {};
-  return {name:(p.name || "").slice(0, 40), score:p.score == null ? null : p.score, color:p.color || "", version:VERSION, platform:native ? "android" : "web",
-    extra:{notif:!!S.settings.notif, habits:S.habits.length, lang:navigator.language || "", level:level(S.xp)}};
+  return {name:(p.name || "").slice(0, 40), score:S.model ? Math.round(S.model.score) : (p.score == null ? null : p.score), color:p.color || "", version:VERSION, platform:native ? "android" : "web",
+    extra:{notif:!!S.settings.notif, habits:S.habits.length, lang:navigator.language || "", level:level(S.xp), coins:S.coins,
+      model:S.model ? {score:S.model.score, auto:S.model.auto, onb:S.model.onb, beh:S.model.beh, w:S.model.w, manual:S.model.manual, style:S.model.style, m:S.model.m, hour:S.model.hour, ignoreRate:S.model.ignoreRate, ignoredInRow:S.model.ignoredInRow} : null,
+      target:dailyTarget(), streak:streak(), week:weekDays(), look:{color:myColor(), hat:S.ward.hat, face:S.ward.face, owned:S.ward.owned.length}}};
 }
 async function sync(keepalive){
   if(!CLOUD.url || !CLOUD.key || syncing) return;
@@ -1120,7 +1422,8 @@ async function sync(keepalive){
 function syncLoop(){ clearInterval(syncT); syncT = setInterval(() => { if(!document.hidden) sync(); }, 30000); setTimeout(() => sync(), 2500); }
 
 /* ---------- app life: open, come back, new day ---------- */
-function opened(){ const n = rollover(); log("app_opened", {cold:false, rolled:n}); S.lastDay = today(); return n; }
+function dailyModelLog(){ computeModel(); if(S.modelDay !== today() && S.profile){ S.modelDay = today(); const M = S.model; log("model_daily", {score:M.score, auto:M.auto, beh:M.beh, w:M.w, style:M.style, m:M.m, hour:M.hour, ignoreRate:M.ignoreRate, target:dailyTarget(), streak:streak(), week:weekDays()}); } }
+function opened(){ const n = rollover(); log("app_opened", {cold:false, rolled:n}); S.lastDay = today(); reconcileSent(); dailyModelLog(); checkMissed(); return n; }
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
   if(document.hidden){ hiddenAt = Date.now(); saveNow(); sync(true); return; }
@@ -1131,6 +1434,7 @@ if(AppP){ try{ AppP.addListener("backButton", () => { if(ob && ob.step){ ob.step
 /* ---------- start ---------- */
 shell();
 const rolledNow = rollover();
+reconcileSent(); dailyModelLog(); checkMissed();
 notifListeners();
 if(!S.profile) startOnboarding();
 render(); say(lineFor("today"), true);
@@ -1140,7 +1444,7 @@ log("app_opened", {cold:true, loadMs:Math.round(performance.now()), scriptMs:Mat
 if(loadNote) setTimeout(() => toast(loadNote), 800);
 notifSync(false);
 syncLoop();
-window.__chisel = {S, parseQuick, render, sync};
+window.__chisel = {S, parseQuick, render, sync, computeModel, planNudges, candidates, checkMissed, dailyTarget, streak, weekDays};
 }catch(err){ clearTimeout(window.__slow); window.__fail("Something went wrong while loading (" + (err && err.message ? err.message : err) + ")."); }
 </script>
 </body>

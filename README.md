@@ -1,10 +1,18 @@
-# Chisel MVP · OKR 1 demo (branch `okr1-mvp`)
+# Chisel MVP · OKR 1 + OKR 2 demo (branch `okr1-mvp`)
 
 This branch rebuilds Chisel as a lean MVP for the ID455 OKR 1 deliverable: *logging a task and getting rewarded is faster than opening the feed.* The old app on `main` is untouched.
 
 - **Installs next to the old Chisel.** App id `com.barkin.chisel.mvp`, name "Chisel MVP", so your current Chisel and its data stay as they are.
 - **Build:** every push to `okr1-mvp` builds an APK. Actions tab > latest "Build Android APK (Chisel MVP)" run > artifact **Chisel-MVP-apk**.
 - **What's in it:** quick add (plain-language dates like "tomorrow", "until Friday", "for 2 weeks"), voice add, one-tap complete with instant XP and coins, add-as-already-done, tasks that roll over to today, long-term goals split into steps, a calendar with goal ranges (long-press a day, then tap another), a 5-screen onboarding (3 questions → Starter/Striver, plus a tiny habit tied to a routine), Chip with short prompts, a loading skeleton, empty states, and an admin view (Me > Admin view) that checks KR1, KR4 and the 8 KR5 events on the device.
+
+### 0.2.0 · OKR 2: no two users get the same Chisel
+
+- **User model (KR1).** Starter–Striver starts from the 3 onboarding answers and shifts toward what the person actually does over the last 7 days: how often they open the app, how much of what's planned they finish, whether and how many tasks they add per day, whether they are doing more or less than the week before, and how many steps of their big goals they finish. Behaviour counts for up to 70% after 7 active days. Shown under Me > Your style, with a slider to override and "Let Chisel decide again".
+- **Nudges (KR2).** Up to 3 a day (remote `notif_cap`), at least 90 minutes apart, timed to the person's usual hour, dropping to 1 a day after 3 ignored in a row.
+- **Adaptation (KR3).** Starter: daily target 1–3, 4-of-7-days week instead of a streak, a missed day becomes a rest day, surprise coins, overload warning with a "Move" button. Striver: target = best day + 1, daily streak, a missed day becomes a make-up challenge, best-day bonus.
+- **Situations (KR4).** 10 situations × 2 tones = 20 messages, each with a "Why this": habit, morning, evening, rolled, step, deadline, missed, week, comeback, level.
+- **Also:** task size (Small/Medium/Big) and "Make it a goal" while adding; calendar tasks listed under Goals > Planned tasks; level-ups now give coins and items; Chip's wardrobe (hats, glasses, colors) to spend coins on.
 
 ## Master app: see everyone's data and step in
 

@@ -157,8 +157,12 @@ function demoData(){
   let id = 1; const R = n => Math.floor(Math.random() * n);
   names.forEach((nm, i) => {
     const did = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12), start = now - (R(12) + 1) * 864e5;
-    dev.push({id:did, name:nm, score:R(101), color:"clay", version:"0.1.0", platform:i % 4 ? "android" : "web", info:{notif:i % 3 !== 0, habits:1, lang:"tr-TR", level:1 + R(4)}, first_seen:new Date(start).toISOString(), last_seen:new Date(now - R(3) * 864e5 - R(36e5)).toISOString()});
-    const push = (t, at, d) => ev.push({id:id++, device_id:did, t, at:new Date(at).toISOString(), d:d || {}, v:"0.1.0"});
+    const sc = R(101), st = sc >= 50 ? "striver" : "starter";
+    dev.push({id:did, name:nm, score:sc, color:"clay", version:"0.2.0", platform:i % 4 ? "android" : "web", info:{notif:i % 3 !== 0, habits:1, lang:"tr-TR", level:1 + R(4), coins:R(300), target:st === "striver" ? 3 + R(4) : 1 + R(3), streak:R(9), week:R(5),
+      model:{score:sc, auto:sc, onb:R(101), beh:R(101), w:.7 * Math.min(1, (R(10) + 1) / 7), manual:null, style:st, hour:8 + R(14), ignoreRate:R(70), ignoredInRow:R(3), m:{openDays:1 + R(7), completion:30 + R(70), addsPerDay:+(R(50) / 10).toFixed(1), trend:["up","flat","down"][R(3)], goalsActive:R(3), goalRate:R(2) ? R(101) : null, activeDays14:1 + R(13)}},
+      look:{color:"clay", hat:["cap","beanie",null][R(3)], face:null, owned:R(4)}}, first_seen:new Date(start).toISOString(), last_seen:new Date(now - R(3) * 864e5 - R(36e5)).toISOString()});
+    const push = (t, at, d) => ev.push({id:id++, device_id:did, t, at:new Date(at).toISOString(), d:d || {}, v:"0.2.0"});
+    const SITS = ["habit","morning","evening","rolled","step","deadline","missed","week","comeback","level"];
     ["regular","miss","drive"].forEach((q, k) => push("onboarding_answered", start + 5000 + k*4000, {q, a:["start","onoff","steady"][R(3)]}));
     push("onboarding_done", start + 20000 + R(60000), {ms:40000 + R(90000), screens:5, score:R(101), habit:true});
     for(let d = 0; d < 12; d++){
@@ -169,12 +173,15 @@ function demoData(){
       for(let k = 0; k < n; k++){
         const src = ["type","type","voice","calendar"][R(4)];
         push("tap", day + 3601e3 + k*9000, {a:["mic","done","open","sugg","tab:cal","day"][R(6)], tab:"today"});
-        push("task_added", day + 3602e3 + k*9000, {kind:R(6) ? "task" : "goal", src, whenWhere:R(3) === 0, sinceOpenMs:3000 + R(9000), tapsSinceOpen:1 + R(4)});
+        push("task_added", day + 3602e3 + k*9000, {kind:R(6) ? "task" : "goal", size:["s","m","m","l"][R(4)], src, whenWhere:R(3) === 0, sinceOpenMs:3000 + R(9000), tapsSinceOpen:1 + R(4)});
         if(R(4)) push("task_completed", day + 3700e3 + k*9000, k ? {} : {first:true, ms:2500 + R(9000), taps:1 + R(4)});
       }
       if(R(2)) push("habit_checked", day + 4000e3, {day:d + 1});
       if(R(3) === 0) push("task_rolled_over", day + 3600e3, {times:1});
-      if(R(2)){ push("notification_sent", day + 72000e3, {kind:"habit"}); if(R(2)) push("notification_opened", day + 72100e3, {action:R(2) ? "done" : "tap"}); }
+      for(let k = 0, nn = R(4); k < nn; k++){ const sit = SITS[R(SITS.length)]; push("notification_sent", day + (30000 + k * 9000) * 1e3, {sit}); if(R(5) < 2) push("notification_opened", day + (30000 + k * 9000 + 100) * 1e3, {sit, action:R(2) ? "done" : "tap"}); }
+      if(R(4) === 0) push("bonus", day + 3800e3, st === "striver" ? {kind:"best_day", count:3 + R(4)} : {kind:"surprise", coins:3 + R(6)});
+      if(R(7) === 0) push(st === "striver" ? "makeup_offered" : "rest_day_used", day + 3500e3, {});
+      if(R(8) === 0) push("item_bought", day + 3900e3, {item:["cap","beanie","glasses","party","rose","headphones"][R(6)], price:40 + R(100)});
       if(R(3) === 0) push("voice_used", day + 3605e3, {chars:12 + R(20)});
     }
   });
@@ -205,7 +212,15 @@ function metrics(){
   const taps = {}; ev.filter(e => e.t === "tap").forEach(e => { const k = (e.d && e.d.a) || "?"; taps[k] = (taps[k] || 0) + 1; });
   const onbDone = new Set(obs.map(e => e.device_id)), firstWin = new Set(ev.filter(e => e.t === "task_completed" || e.t === "habit_checked").map(e => e.device_id));
   const cameBack = users.filter(u => [...u.days].some(k => k > dayOf(u.d.first_seen))).length;
-  return {users, dau:activeOn(t), wau, firsts, kr1, obs, cnt, adds, tasksOnly, ret, days14, activeOn, evByDay, taps, onbDone, firstWin, cameBack};
+  const sitSent = {}, sitOpen = {}, perDevDay = {};
+  ev.forEach(e => { if(e.t === "notification_sent"){ const k = (e.d && (e.d.sit || e.d.kind)) || "?"; sitSent[k] = (sitSent[k] || 0) + 1; const dk = e.device_id + dayOf(e.at); perDevDay[dk] = (perDevDay[dk] || 0) + 1; }
+    if(e.t === "notification_opened"){ const k = (e.d && (e.d.sit || e.d.kind)) || "?"; sitOpen[k] = (sitOpen[k] || 0) + 1; } });
+  const nDays = Object.values(perDevDay), overCap = nDays.filter(x => x > (D.config.notif_cap || 3)).length;
+  const styles = {Starter:0, "In between":0, Striver:0}; devs.forEach(d => { const sc = d.info && d.info.model ? d.info.model.score : d.score; if(sc != null) styles[style(sc)] = (styles[style(sc)] || 0) + 1; });
+  const items = {}; ev.filter(e => e.t === "item_bought").forEach(e => { const k = (e.d && e.d.item) || "?"; items[k] = (items[k] || 0) + 1; });
+  const sizes = {}; ev.filter(e => e.t === "task_added" && e.d && e.d.size).forEach(e => { const k = {s:"Small", m:"Medium", l:"Big"}[e.d.size] || e.d.size; sizes[k] = (sizes[k] || 0) + 1; });
+  const bonus = {}; ev.filter(e => e.t === "bonus").forEach(e => { const k = (e.d && e.d.kind) || "?"; bonus[k] = (bonus[k] || 0) + 1; });
+  return {sitSent, sitOpen, nDays, overCap, styles, items, sizes, bonus, users, dau:activeOn(t), wau, firsts, kr1, obs, cnt, adds, tasksOnly, ret, days14, activeOn, evByDay, taps, onbDone, firstWin, cameBack};
 }
 
 /* ---------- views ---------- */
@@ -246,6 +261,16 @@ function viewOverview(m){
     <div class="card kpi"><b>${pct(r1, e1)}</b><span>day-1 return</span> <i>${r1}/${e1}</i></div>
     <div class="card kpi"><b>${pct(r7, e7)}</b><span>day-7 return</span> <i>${r7}/${e7}</i></div>
     <div class="card kpi"><b>${(m.cnt.task_completed || 0) + (m.cnt.habit_checked || 0)}</b><span>things done</span></div></div>`;
+  const sits = [...new Set(Object.keys(m.sitSent).concat(Object.keys(m.sitOpen)))].sort((a, b) => (m.sitSent[b] || 0) - (m.sitSent[a] || 0));
+  const sentAll = Object.values(m.sitSent).reduce((a, b) => a + b, 0), openAll = Object.values(m.sitOpen).reduce((a, b) => a + b, 0);
+  const models = D.devices.map(d => d.info && d.info.model).filter(Boolean), avg = f => { const v = models.map(f).filter(x => x != null && !isNaN(x)); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  h += `<h2>OKR 2 key results, all users</h2><div class="grid g2">
+    <div class="card"><b>KR1 · user model</b>${hbars(m.styles, 3)}<p class="small">Average over ${models.length} people: opens ${avg(x => x.m && x.m.openDays) ?? "–"}/7 days, finishes ${avg(x => x.m && x.m.completion) ?? "–"}% of what's planned, behaviour weight ${avg(x => x.w * 100) ?? "–"}%. ${models.filter(x => x.manual != null).length} set their style by hand.</p></div>
+    <div class="card"><b>KR2 · nudge cap and throttling</b><p>${sentAll} nudges sent, <b>${pct(openAll, sentAll)}</b> opened. Most in one day for one person: <b>${m.nDays.length ? Math.max(...m.nDays) : 0}</b> (cap ${D.config.notif_cap || 3}). Days over the cap: <b>${m.overCap}</b>. Average ignore rate ${avg(x => x.ignoreRate) ?? "–"}%.</p></div>
+    <div class="card"><b>KR3 · Starter vs Striver adaptation</b>${hbars({"Rest days used (Starter)":m.cnt.rest_day_used || 0, "Make-up offered (Striver)":m.cnt.makeup_offered || 0, "Make-up won (Striver)":m.cnt.makeup_done || 0, "Surprise coins (Starter)":m.bonus.surprise || 0, "Best-day bonus (Striver)":m.bonus.best_day || 0, "Moved for overload":m.cnt.task_moved || 0}, 6)}</div>
+    <div class="card"><b>KR4 · situations</b><table><tr><th>Situation</th><th>Sent</th><th>Opened</th><th>Rate</th></tr>${sits.map(k => `<tr><td>${esc(k)}</td><td>${m.sitSent[k] || 0}</td><td>${m.sitOpen[k] || 0}</td><td>${pct(m.sitOpen[k] || 0, m.sitSent[k] || 0)}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No nudges yet</td></tr>`}</table></div>
+    <div class="card"><b>Task size picked</b>${hbars(m.sizes, 3)}</div>
+    <div class="card"><b>Coins spent on Chip</b>${Object.keys(m.items).length ? hbars(m.items, 12) : `<p class="muted">Nothing bought yet.</p>`}<p class="small muted">${m.cnt.level_reward || 0} level rewards given.</p></div></div>`;
   h += `<h2>OKR 1 key results, all users</h2><div class="grid g2">
     <div class="card"><b>KR1 · open → first finished thing</b><p>Median <b>${secs(med(fMs))}</b> and <b>${med(fT) ?? "–"}</b> taps over ${m.firsts.length} sessions. <b>${pct(m.kr1, m.firsts.length)}</b> of sessions met “≤ 3 taps and under 5 s”.</p></div>
     <div class="card"><b>KR2 · adding without friction</b><p>${m.adds.length} things added: ${pct(voice, m.adds.length)} by voice, ${pct(cal, m.adds.length)} from the calendar, ${goals} long-term goals.</p></div>
@@ -278,6 +303,9 @@ function userDrawer(id, m){
     <div class="grid g4" style="grid-template-columns:repeat(4,1fr)"><div class="card kpi"><b>${u.days.size}</b><span>active days</span></div><div class="card kpi"><b>${u.added}</b><span>added</span></div><div class="card kpi"><b>${u.done}</b><span>done</span></div><div class="card kpi"><b>${u.taps}</b><span>taps</span></div></div>
     <h2>Profile</h2><p><span class="tag ${u.d.score > 60 ? "v" : u.d.score < 40 ? "g" : ""}">${style(u.d.score)} · ${u.d.score ?? "–"}</span> ${answers.map(a => `<span class="tag">${esc(a)}</span>`).join("")}</p>
     ${ob ? `<p class="small muted">Onboarding took ${secs(ob.d.ms)}.</p>` : ""}
+    ${(() => { const i = u.d.info || {}, M = i.model; if(!M) return ""; const mm = M.m || {}; return `<h2>What Chisel learned</h2><div class="card"><p><b>${style(M.score)}</b> · score ${M.score} ${M.manual != null ? "(set by hand)" : `(answers ${M.onb ?? "–"}, behaviour ${M.beh ?? "–"}, ${Math.round((M.w || 0) * 100)}% weight on behaviour)`}</p>
+      <table><tr><td>Opens the app</td><td><b>${mm.openDays ?? "–"}/7 days</b></td></tr><tr><td>Finishes what's planned</td><td><b>${mm.completion ?? "–"}%</b></td></tr><tr><td>Adds new tasks</td><td><b>${mm.addsPerDay ?? "–"}/day</b></td></tr><tr><td>Doing more or less</td><td><b>${esc(mm.trend || "–")}</b></td></tr><tr><td>Big goals and steps</td><td><b>${mm.goalsActive ?? 0} goals${mm.goalRate != null ? `, ${mm.goalRate}% of steps done` : ""}</b></td></tr>
+      <tr><td>Usual time</td><td><b>${M.hour != null ? M.hour + ":00" : "–"}</b></td></tr><tr><td>Nudges ignored</td><td><b>${M.ignoreRate != null ? M.ignoreRate + "%" : "–"}</b></td></tr><tr><td>Daily target · streak · week</td><td><b>${i.target ?? "–"} · ${i.streak ?? "–"} · ${i.week ?? "–"}/7</b></td></tr><tr><td>Coins · Chip's look</td><td><b>${i.coins ?? "–"} · ${esc([i.look && i.look.color, i.look && i.look.hat, i.look && i.look.face].filter(Boolean).join(", ") || "–")}</b></td></tr></table></div>`; })()}
     <h2>Activity, last 14 days</h2><div class="card">${bars(days.map(k => perDay[k] || 0), days.map(fmtDay))}</div>
     <h2>Send a message to this person</h2><div class="card"><textarea id="dm" rows="2" maxlength="280" placeholder="Chip will show this in their app on its next sync"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="dms">Send</button><span class="small muted">${msgs.length} message${msgs.length === 1 ? "" : "s"} reached or waiting for them (incl. to everyone)</span></div></div>
     <h2>Timeline (latest 300)</h2><div class="card"><table class="timeline">${ev.slice(-300).reverse().map(e => `<tr><td class="small muted" style="white-space:nowrap">${fmtTime(e.at)}</td><td><b>${esc(e.t)}</b></td><td class="mono">${esc(JSON.stringify(e.d))}</td></tr>`).join("") || "<tr><td>No events.</td></tr>"}</table></div>`;
@@ -314,6 +342,7 @@ function viewAct(){
     <h2>Remote settings</h2><div class="card"><div class="note">Apps pick these up on their next sync. Use them to test changes without a new APK, and note the date you changed them so you can compare before and after.</div>
       <div class="row" style="gap:18px"><label>XP multiplier <input type="number" id="cx" min="0.5" max="5" step="0.5" value="${c.xp_mult ?? 1}" style="width:80px"></label>
       <label>Coin multiplier <input type="number" id="cc" min="0.5" max="5" step="0.5" value="${c.coin_mult ?? 1}" style="width:80px"></label>
+      <label>Nudges per day <input type="number" id="cn" min="1" max="5" step="1" value="${c.notif_cap ?? 3}" style="width:70px"></label>
       <label><input type="checkbox" id="cv" ${c.voice === false ? "" : "checked"}> Voice add on</label></div>
       <p style="margin:14px 0 6px"><b>Chip’s tips</b> <span class="small muted">(one per line; shown when people tap Chip; empty = built-in tips)</span></p>
       <textarea id="ct" rows="5">${esc((Array.isArray(c.tips) ? c.tips : []).join("\n"))}</textarea>
@@ -321,7 +350,7 @@ function viewAct(){
   $("#bms").onclick = () => sendMsg($("#bm").value, null);
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if(!confirm("Delete this message? Apps that already received it keep it.")) return; if(!DEMO){ const r = await sb.from("mvp_messages").delete().eq("id", +b.dataset.del); if(r.error){ toast(r.error.message); return; } } D.messages = D.messages.filter(x => x.id !== +b.dataset.del); viewAct(); });
   $("#cs").onclick = async () => {
-    const rows = [{key:"xp_mult", value:Math.min(5, Math.max(.5, +$("#cx").value || 1))}, {key:"coin_mult", value:Math.min(5, Math.max(.5, +$("#cc").value || 1))}, {key:"voice", value:$("#cv").checked},
+    const rows = [{key:"xp_mult", value:Math.min(5, Math.max(.5, +$("#cx").value || 1))}, {key:"coin_mult", value:Math.min(5, Math.max(.5, +$("#cc").value || 1))}, {key:"voice", value:$("#cv").checked}, {key:"notif_cap", value:Math.min(5, Math.max(1, Math.round(+$("#cn").value) || 3))},
       {key:"tips", value:$("#ct").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 30).map(s => s.slice(0, 200))}].map(r => Object.assign(r, {updated_at:new Date().toISOString()}));
     if(!DEMO){ const r = await sb.from("mvp_config").upsert(rows); if(r.error){ toast(r.error.message); return; } }
     rows.forEach(r => D.config[r.key] = r.value); toast("Settings saved");
