@@ -1,8 +1,8 @@
 {
   "name": "chisel-mvp",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
-  "description": "Chisel MVP (OKR 1 demo): a task loop faster than the feed, goals, calendar, voice add, with Chip the mascot.",
+  "description": "Chisel MVP: a task loop faster than the feed, and a 60-day camp in which you carve yourself out of the stone.",
   "dependencies": {
     "@capacitor-community/speech-recognition": "8.0.0",
     "@capacitor/android": "8.5.2",

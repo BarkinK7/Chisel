@@ -351,6 +351,61 @@ input[type=time]{border:1px solid var(--line);border-radius:10px;padding:6px 8px
 .me .avatar{margin:0 auto}.me .av-l{width:150px}
 .slwrap{position:relative;padding-top:18px}.slmark{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:var(--blue);white-space:nowrap;pointer-events:none}
 .slmark:after{content:"";display:block;width:2px;height:10px;background:var(--blue);margin:1px auto 0;border-radius:2px}
+
+/* 0.3: the stone, carving, partial progress, workshop, treats */
+.tabbar{grid-template-columns:repeat(5,1fr)}
+.hero{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;background:linear-gradient(135deg,#FFFFFF,#EEF5FE);border:1px solid #D6E6FA;border-radius:20px;padding:10px 14px 12px 10px;margin:6px 0 4px}
+.hst svg{display:block;width:118px;height:auto}
+.hb{min-width:0}.hb small{font-size:12px;font-weight:700;color:var(--blue2)}
+.hb b{display:block;font-size:16.5px;line-height:1.25;margin:2px 0;overflow-wrap:anywhere}.hb p{margin:0 0 8px;font-size:13px;color:var(--mute);line-height:1.35}
+.hb .btn{padding:9px 14px;font-size:14.5px}
+.htags{display:flex;gap:6px;margin:8px 2px 2px}.tag.big{font-size:14px;padding:6px 12px}
+.chz{width:17px;height:17px;vertical-align:-3px;margin-right:3px}
+.wkd{display:flex;gap:5px;margin:0 0 10px}.wkd i{width:24px;height:24px;border-radius:8px;background:#E8EDF5;display:grid;place-items:center;font-style:normal}
+.wkd b{display:block;font-size:11px;font-weight:800;color:#8A94A8;margin:0}.wkd .a{background:var(--blue)}.wkd .a b{color:#fff}.wkd .s{background:var(--goldL)}.wkd .s b{color:#9A6A00}.wkd .t{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}.wkd .t b{color:var(--blue)}
+.cvb{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--blue2);background:var(--blueL);border-radius:12px;padding:6px 9px 5px;font-size:11px;font-weight:800;line-height:1.1}
+.cvb .chz{margin:0;width:18px;height:18px}
+.ck.half{background:conic-gradient(var(--green) calc(var(--p)*1turn),transparent 0);border-color:var(--green)}
+.ck.hab.half{background:linear-gradient(0deg,#9ADFC2 50%,transparent 0)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px}
+.parts button{border:1.5px solid var(--line);border-radius:16px;padding:14px 6px 12px;font-weight:700;display:grid;justify-items:center;gap:8px;font-size:14.5px}
+.parts button i{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--green);background:conic-gradient(var(--green) calc(var(--p)*1turn),#fff 0)}
+.parts button.on{border-color:var(--green);background:var(--greenL)}
+/* carving screen: calm, nothing blinks */
+#carve{position:fixed;inset:0;z-index:46;background:linear-gradient(180deg,#EAF2FC,#F4F6FB 55%);overflow-y:auto;padding:calc(var(--sat) + 18px) 22px calc(22px + var(--sab))}
+#carve.dark{background:#05070D}#carve.dark .cvin{visibility:hidden}
+.cvin{max-width:420px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cvt{font-size:21px;font-weight:800;line-height:1.25;margin-top:6px;overflow-wrap:anywhere}
+.cvsw{min-height:34px;color:var(--blue);font-weight:700;font-size:14px;padding:6px 10px}
+.cvs{position:relative;width:min(56vw,230px);flex:none;margin:4px auto 8px}.cvs svg{width:100%;height:auto;display:block}
+.cvm b{display:block;font-size:30px;font-weight:800;line-height:1.15}.cvm span{color:var(--mute);font-weight:600;font-size:14.5px}.cvm .cvc{color:#9A6A00;font-size:16px}
+.cvh{color:var(--mute);font-size:14px;max-width:300px;margin:12px auto 16px}
+.cvin .btn.wide{margin-top:10px}.cvin .cvm{margin-bottom:8px}.btn.grn{background:var(--green)}
+.dust{position:absolute;left:0;right:0;bottom:-3px;height:12px}.dust i{position:absolute;bottom:0;background:#A3AFC4;border:1.5px solid #65718C;border-radius:3px}
+/* the stone tab */
+.plinth{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);height:330px}.plinth .av-bg{position:absolute;inset:0}.plinth .av-bg svg{width:100%;height:100%;display:block}
+.pst{position:absolute;left:0;right:0;bottom:6px;display:grid;justify-items:center}.pst svg{height:300px;width:auto;display:block}
+.mz{touch-action:none;cursor:grab}.mossp{transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center}.mossp.gone{opacity:0;transform:scale(1.4)}
+.chg{margin-top:12px}.chh{display:flex;justify-content:space-between;margin-bottom:6px}.chh span{font-weight:700;color:var(--blue2);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:12px 0}.three b{display:block;font-size:21px;font-weight:800}.three span{font-size:12px;color:var(--mute)}
+.own{margin:0 0 10px;font-size:14px;background:var(--goldL);border-radius:12px;padding:9px 12px;color:#6E4B00}
+.rw .rwi{width:50px;flex:none}.rw .rwi svg{width:100%;display:block}.rw small{color:var(--mute);font-size:12.5px;display:block;line-height:1.3}.rw.lk .rwi{filter:grayscale(1);opacity:.45}.rw .btn{padding:8px 12px;font-size:13.5px}
+.kp{max-width:70px!important;height:92px!important}.kp svg{width:100%;height:100%}
+.bal{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;color:#9A6A00}
+.how{margin:8px 0 14px;padding-left:18px;color:#3A4358;font-size:14px}.how li{margin:5px 0}
+.trb{display:flex;align-items:center;gap:4px}.trb .btn{padding:7px 12px;font-size:14px;display:inline-flex;align-items:center;gap:5px}.trb .x{color:var(--faint);width:30px;height:34px;display:grid;place-items:center}.trb .x svg{width:12px;height:12px}
+.trf{display:flex;gap:8px;margin-top:12px}.trf .field{font-size:15px;padding:9px 11px}.trf select{width:74px;flex:none}
+.tks{display:grid;gap:8px;margin:4px 0 8px}.tk{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--goldL);border:1.5px dashed #E3BE58;border-radius:14px;padding:10px 12px}.tk .btn{background:#C98A00;padding:8px 13px;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.gal div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}.gal svg{width:100%;display:block}.gal b{display:block;font-size:13px}.gal span{font-size:12px;color:var(--mute)}
+/* a piece breaks free: under 3 seconds */
+.pfree{text-align:center}.pfree h3{font-size:23px;margin:8px 0 2px}.stage{position:relative;width:170px;margin:0 auto}.stage.tall{width:200px}.stage svg{width:100%;height:auto;display:block}
+.pop{animation:popout 1.1s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes popout{0%{opacity:0;transform:scale(.7)}45%{opacity:1;transform:scale(1.16)}100%{transform:none}}
+.sh{position:absolute;left:50%;top:50%;width:13px;height:11px;background:#B4BFD2;border:2px solid #65718C;border-radius:4px;opacity:0;animation:shard 1.3s ease-out .1s both}
+.s1{--x:-86px;--y:-58px}.s2{--x:82px;--y:-66px;width:9px;height:9px}.s3{--x:-94px;--y:20px;width:10px}.s4{--x:92px;--y:26px}.s5{--x:-52px;--y:88px;width:8px;height:8px}.s6{--x:58px;--y:90px}
+@keyframes shard{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(160deg)}}
+.demo{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.demo .btn{padding:7px 12px;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.pop,.sh{animation-duration:.01s}}
 </style>
 </head>
 <body>
@@ -385,7 +440,7 @@ const T0 = performance.now();
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const KEY = "chisel-mvp-1", VERSION = "0.2.1";
+const KEY = "chisel-mvp-1", VERSION = "0.3.0";
 
 /* ---------- native bridges (installed app only) ---------- */
 const Cap = window.Capacitor, native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
@@ -416,7 +471,8 @@ const rid = () => { let s = ""; const a = "abcdefghijklmnopqrstuvwxyz0123456789"
 const fresh = () => ({v:1, profile:null, habits:[], tasks:[], goals:[], xp:0, coins:0, events:[], notifs:[],
   settings:{remind:"20:00", notif:false, asked:false, share:true}, created:Date.now(), lastDay:null,
   device:rid(), q:[], msgSince:0, inbox:[], cfg:{}, lastSync:null,
-  nlog:[], ward:{owned:[], hat:null, face:null}, lvlDone:1, model:null, repaired:[], restDays:[], makeup:null, missedSeen:null, restCard:null, bestDay:null});
+  nlog:[], ward:{owned:[], hat:null, face:null}, lvlDone:1, model:null, repaired:[], restDays:[], missedSeen:null, restCard:null,
+  camp:null, eff:{}, carves:[], carving:null, claimed:{}, kit:null, skips:[], tickets:[], gallery:[]});
 let S, loadNote = null;
 try{
   const raw = localStorage.getItem(KEY);
@@ -461,12 +517,14 @@ function give(r0, el, sign){
   const k = sign || 1, before = level(S.xp);
   const r = r0.fixed ? r0 : {xp:Math.round(r0.xp * cfgNum("xp_mult", 1)), c:Math.round(r0.c * cfgNum("coin_mult", 1)), fixed:true};
   S.xp = Math.max(0, S.xp + k*r.xp); S.coins = Math.max(0, S.coins + k*r.c);
-  if(k > 0){ burst(el, `+${r.xp} XP  +${r.c}`); buzz(); }
+  if(k > 0){ burst(el, r.xp ? `+${r.xp} XP  +${r.c}` : `+${r.c}`); buzz(); }
   const after = level(S.xp);
   if(after > before){ log("level_up", {level:after}); setMood("wow"); say(`Level ${after}! You’re getting sharper.`); if(after > (S.lvlDone || 1)) levelRewards(S.lvlDone || 1, after, el); }
   paintTop(true);
   return r;
 }
+const mulR = r => ({xp:Math.round(r.xp * cfgNum("xp_mult", 1)), c:Math.round(r.c * cfgNum("coin_mult", 1)), fixed:true});
+const restOf = (full, paid) => { const f = mulR(full); return paid ? {xp:Math.max(0, f.xp - paid.xp), c:Math.max(0, f.c - paid.c), fixed:true} : f; };
 function burst(el, text){
   if(!el) return;
   const r = el.getBoundingClientRect(), b = document.createElement("div");
@@ -1028,6 +1086,65 @@ function chipOld(o){
   return s + `</svg>`;
 }
 
+/* ---------- the figure in the stone: your own Chip, carved piece by piece ---------- */
+const MATS = [
+  {id:"marble",  name:"Marble",      price:0,   raw:["#D3DBE8","#A3AFC4"], line:"#65718C", fig:["#FFFFFF","#DDE3EE"], fl:"#7D88A6"},
+  {id:"clay",    name:"Terracotta",  price:40,  raw:["#D89A72","#A9623A"], line:"#6E3A1E", fig:["#FFD9BF","#EFA77F"], fl:"#99502C"},
+  {id:"sand",    name:"Sandstone",   price:60,  raw:["#E3D0A6","#BFA36C"], line:"#7D6434", fig:["#FFF6DF","#F0DDB2"], fl:"#A5874B"},
+  {id:"jade",    name:"Jade",        price:120, raw:["#8FCFB4","#4C9A7C"], line:"#1F5E48", fig:["#E3FBF0","#A9E5CB"], fl:"#2E8465"},
+  {id:"basalt",  name:"Night basalt",price:160, raw:["#5C678C","#343D5E"], line:"#1B2340", fig:["#DCE4FB","#A7B5DD"], fl:"#46527F"},
+  {id:"goldvein",name:"Golden vein", camp:4,    raw:["#EFE6D2","#C9B78F"], line:"#8A6A1E", fig:["#FFFDF6","#F3E7CB"], fl:"#B08A34", vein:"#E9A100"},
+  {id:"bronze",  name:"Bronze",      camp:8,    raw:["#C08B55","#7D4F24"], line:"#4F2E10", fig:["#F2C48D","#C0803F"], fl:"#7A4A1C"}
+];
+const TOOLS = [
+  {id:"blue",   name:"Blue chisel",   price:0,  c:["#4DA0F2","#1E7BD8","#123E7A"]},
+  {id:"mint",   name:"Mint chisel",   price:30, c:["#7FE0B8","#22A874","#0F5F41"]},
+  {id:"rose",   name:"Rose chisel",   price:50, c:["#FF9FC0","#E0527F","#8E2349"]},
+  {id:"violet", name:"Violet chisel", price:80, c:["#B7A9FF","#6C4CE0","#3E2FA8"]},
+  {id:"copper", name:"Master’s chisel", camp:0, c:["#FFD9A0","#E08A3C","#8A4A14"], spark:true}
+];
+const ROBES = [
+  {id:"aegean", name:"Aegean robe",  price:0,   c:"#1E7BD8"},
+  {id:"crimson",name:"Crimson robe", price:40,  c:"#D7313C"},
+  {id:"olive",  name:"Olive robe",   price:40,  c:"#6F9A3E"},
+  {id:"royal",  name:"Royal robe",   price:90,  c:"#7A2E8E"},
+  {id:"golden", name:"Golden robe",  price:150, c:"#E9A100"}
+];
+const STONE_PATH = "M38 60L50 27Q54 17 65 15L110 6Q121 4 129 12L160 33Q169 40 171 52L185 112Q187 124 183 136L178 190L186 230Q187 254 166 256L40 259Q17 258 17 236L25 188L14 142Q12 130 16 120Z";
+function statueSVG(o){
+  const M = MATS.find(x => x.id === o.mat) || MATS[0], T = (TOOLS.find(x => x.id === o.tool) || TOOLS[0]).c, R = (ROBES.find(x => x.id === o.robe) || ROBES[0]).c;
+  const look = Object.assign({}, DEFAULT_LOOK, o.look || {}), u = "st" + (++gid), F = o.freed || [], off = !!o.off, L = M.fl, W = 3;
+  const has = i => off || F[i], fill = `url(#${u}f)`;
+  const hole = d => off ? "" : `<path d="${d}" fill="none" stroke="${M.line}" stroke-opacity=".32" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const box = d => hole(d) + `<path d="${d}" fill="${fill}" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`;
+  const limb = (d, w) => (off ? "" : `<path d="${d}" fill="none" stroke="${M.line}" stroke-opacity=".32" stroke-width="${w + 9}" stroke-linecap="round" stroke-linejoin="round"/>`) + `<path d="${d}" fill="none" stroke="${L}" stroke-width="${w + W}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${M.fig[1]}" stroke-width="${w - W}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${M.fig[0]}" stroke-width="${(w - W) * .55}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.500 -1)"/>`;
+  const hand = x => `<circle cx="${x}" cy="172" r="9" fill="${fill}" stroke="${L}" stroke-width="${W}"/>`;
+  const hairC = M.fig[1] === "#DDE3EE" ? "#C3CCDC" : M.raw[0];
+  const P = {
+    7:() => box("M104 184H124Q125 184 125 186L123 230H105Q103 230 103 228Z") + `<rect x="100" y="226" width="28" height="15" rx="7" fill="${L}"/><path d="M108 206q6 4 12 0" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`,
+    6:() => box("M76 184H96Q97 184 97 186V228Q97 230 95 230H77Z") + `<rect x="72" y="226" width="28" height="15" rx="7" fill="${L}"/><path d="M80 206q6 4 12 0" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`,
+    4:() => box("M71 122H129L126 156H74Z") + `<path d="M100 134v14M84 134q8 6 15 0M101 134q8 6 15 0" fill="none" stroke="${L}" stroke-width="2.200" stroke-linecap="round" opacity=".65"/>`,
+    5:() => box("M72 152H128L134 186Q134 191 129 191H71Q66 191 66 186Z") + `<path d="M71 155.500H129" stroke="${R}" stroke-width="6" stroke-linecap="round"/><path d="M68 186.500H132" stroke="${R}" stroke-width="3.200" stroke-linecap="round"/><path d="M84 163l-3 19M100 163v19M116 163l3 19" stroke="${L}" stroke-width="2" stroke-linecap="round" opacity=".5"/>`,
+    3:() => limb("M70 113Q56 118 51 142", 17) + limb("M130 113Q144 118 149 142", 17) + box("M68 114Q70 101 84 101H116Q130 101 132 114L131 127H69Z") + `<path d="M72 126L112 102" stroke="${R}" stroke-width="7"/><path d="M72 126L112 102" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`,
+    0:() => limb("M51 144L48 164", 15) + `<rect x="44" y="176" width="8" height="25" rx="2.500" fill="${T[1]}" stroke="${T[2]}" stroke-width="2.400"/><path d="M44.500 200H51.500L48 212Z" fill="${T[0]}" stroke="${T[2]}" stroke-width="2.400" stroke-linejoin="round"/><path d="M46.500 180v15" stroke="#fff" stroke-opacity=".6" stroke-width="1.800" stroke-linecap="round"/>` + hand(48),
+    1:() => limb("M149 144L152 164", 15) + `<rect x="149" y="172" width="6" height="30" rx="2.500" fill="#B98A5A" stroke="#6E4A26" stroke-width="2.200"/><rect x="138" y="198" width="28" height="15" rx="5" fill="#C9925C" stroke="#6E4A26" stroke-width="2.600"/><path d="M143 202h14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>` + hand(152),
+    2:() => `<g transform="translate(52 18) scale(.8)">${off ? "" : `<rect x="16" y="28" width="88" height="80" rx="24" fill="none" stroke="${M.line}" stroke-opacity=".32" stroke-width="13"/>`}<rect x="16" y="28" width="88" height="80" rx="24" fill="${fill}" stroke="${L}" stroke-width="3.700"/><rect x="25" y="34" width="70" height="13" rx="6.500" fill="#fff" opacity=".6"/>${beardSVG(look.beard, hairC)}${o.eyes || off ? face2(o.mood || "idle", Object.assign({}, look, {mouth:"classic"}), "#1B2340") : `<path d="M38 68q7 6 14 0M68 68q7 6 14 0" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/><path d="M53 83q7 5 14 0" fill="none" stroke="${L}" stroke-width="3.600" stroke-linecap="round"/>`}${hairSVG(HAT_COVER.has(look.hat) && TALL_HAIR.has(look.hair) ? "short" : look.hair, hairC)}${off ? hatSVG("laurel") : ""}</g>`
+  };
+  let s = `<svg viewBox="0 0 200 272" aria-hidden="true"><defs><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M.fig[0]}"/><stop offset="1" stop-color="${M.fig[1]}"/></linearGradient><linearGradient id="${u}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M.raw[0]}"/><stop offset="1" stop-color="${M.raw[1]}"/></linearGradient><clipPath id="${u}c"><path d="${STONE_PATH}"/></clipPath></defs>`;
+  s += `<ellipse cx="100" cy="260" rx="${off ? 74 : 78}" ry="7" fill="#1B2340" opacity=".16"/>`;
+  if(off) s += `<rect x="38" y="238" width="124" height="22" rx="8" fill="url(#${u}r)" stroke="${M.line}" stroke-width="3.500"/><rect x="47" y="242" width="106" height="5" rx="2.500" fill="#fff" opacity=".4"/><rect x="14" y="246" width="18" height="14" rx="5" fill="${M.raw[1]}" stroke="${M.line}" stroke-width="2.600"/><rect x="170" y="249" width="14" height="11" rx="4" fill="${M.raw[0]}" stroke="${M.line}" stroke-width="2.600"/>`;
+  else {
+    s += `<path d="${STONE_PATH}" fill="url(#${u}r)" stroke="${M.line}" stroke-width="3.500" stroke-linejoin="round"/><g clip-path="url(#${u}c)"><path d="M150 0L190 40V272H150L164 180L146 96Z" fill="#1B2340" opacity=".10"/><path d="M20 120L48 160L36 272H10Z" fill="#1B2340" opacity=".08"/><path d="M30 60L58 22L104 6L84 20L52 48L40 92Z" fill="#fff" opacity=".28"/>${M.vein ? `<path d="M14 96q40-14 62 14t70-4 50 16M20 214q34-18 60 0t52-4 50 8M120 0q-10 40 14 62t6 60" fill="none" stroke="${M.vein}" stroke-width="3" opacity=".75"/>` : ""}</g>`;
+    s += `<path d="M40 74l10 12-5 12M160 66l-9 11 6 10M58 238l12-8 9 6M140 230l-8 8" fill="none" stroke="${M.line}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+  }
+  /* the piece you are working on shows through the stone, clearer with every minute */
+  if(!off && P[o.cur] && !F[o.cur]) s += `<g opacity="${(.12 + .5 * Math.max(0, Math.min(1, o.prog || 0))).toFixed(2)}" class="relief">${P[o.cur]()}</g>`;
+  [7, 6, 4, 5, 3, 0, 1, 2].forEach(i => { if(has(i)) s += o.pop === i ? `<g class="pop">${P[i]()}</g>` : P[i](); });
+  if(o.cracks && !off) s += `<path d="M96 8l-8 18 7 12M172 130l-16 8-5 18M26 170l14 4 4 14M100 256l-6-12 8-8" fill="none" stroke="${M.line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(o.moss) s += [[46,232,24,10],[128,246,30,10],[160,96,15,9],[40,112,13,8],[92,200,20,9],[142,150,16,8],[72,30,18,8]].map(([x,y,a,b],i) => (o.wiped || []).includes(i) ? "" : `<g class="mossp" data-moss="${i}"><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#5FB36C" stroke="#2F7A40" stroke-width="2.400"/><circle cx="${x - a*.35}" cy="${y - b*.3}" r="2.400" fill="#9BE0A4"/><circle cx="${x + a*.3}" cy="${y + b*.1}" r="1.900" fill="#9BE0A4"/></g>`).join("");
+  return s + `</svg>`;
+}
+
 /* ---------- places: the scene behind the mascot ---------- */
 const colm = (x,y,h,w,f,s) => `<rect x="${x-w/2-1.5}" y="${y}" width="${w+3}" height="3" fill="${f}" stroke="${s}" stroke-width=".7"/><rect x="${x-w/2}" y="${y+3}" width="${w}" height="${h-6}" fill="${f}" stroke="${s}" stroke-width=".7"/><rect x="${x-w/2-1.5}" y="${y+h-3}" width="${w+3}" height="3" fill="${f}" stroke="${s}" stroke-width=".7"/>`;
 const temple = (x,y,w,h,f,s) => `<path d="M${x-w/2-3} ${y+h*.3}L${x} ${y}L${x+w/2+3} ${y+h*.3}Z" fill="${f}" stroke="${s}" stroke-width=".8" stroke-linejoin="round"/>` + [...Array(4)].map((_,i) => colm(x-w/2+w/8+i*w/4, y+h*.3, h*.62, w/9, f, s)).join("") + `<rect x="${x-w/2-4}" y="${y+h*.92}" width="${w+8}" height="${h*.08}" fill="${f}" stroke="${s}" stroke-width=".7"/>`;
@@ -1090,12 +1207,13 @@ function say(text, keep){
   clearTimeout(sayT); if(!keep) sayT = setTimeout(() => { setMood("idle"); say(lineFor(ui.tab), true); }, 5000);
 }
 function setMood(m){ mood = m; const c = $("#chipmini"); if(c){ c.innerHTML = chipSVG(myColor(), m); if(m !== "idle"){ c.classList.remove("hop"); void c.offsetWidth; c.classList.add("hop"); } } }
-const TIPS = ["Type a task and press enter. Words like “tomorrow” or “until Friday” set the date.", "Tap the mic and just say it.", "Already did something? Type it and tap the green check.", "Big goal? Put it in Goals and I’ll split it into small steps.", "In Calendar, long-press a day and tap another to plan a range."];
+const TIPS = ["Type a task and press enter. Words like “tomorrow” or “until Friday” set the date.", "Tap the mic and just say it.", "Already did something? Type it and tap the green check.", "Big goal? Put it in Goals and I’ll split it into small steps.", "In Calendar, long-press a day and tap another to plan a range.", "Only did some of it? Hold the circle and pick “A little” or “Half”.", "Put the phone face down on this screen and we start carving."];
 let tipI = 0;
 function lineFor(tab){
   const name = S.profile && S.profile.name ? S.profile.name : "";
   if(tab === "cal") return ui.rangeStart && !ui.rangeEnd ? "Now tap the last day of your goal." : "Tap a day to add to it. Long-press a day, then tap another, to plan a goal.";
   if(tab === "goals") return S.goals.some(g => !g.done) ? "Finish the next step of each goal. Small steps add up." : "Got something big? Name it and I’ll split it into steps.";
+  if(tab === "stone") return !S.camp ? "I’m in there somewhere. Shall we get me out?" : S.camp.finished ? "Look at us. Carved, not found." : "Every bit of effort takes some stone off.";
   if(tab === "me") return "This is you. Tap me anytime for a tip.";
   const t = today(), open = todayItems().filter(x => !x.done), rolled = open.filter(x => x.rolledFrom).length;
   const habitOpen = S.habits.some(h => !h.log[t]);
@@ -1214,7 +1332,7 @@ let undoFn = null;
 function completeTask(t, el){
   if(t.done){ uncomplete(t); return; }
   t.done = true; t.doneAt = Date.now(); t.doneDay = today();
-  const r = give(t.goalId ? R_STEP : SIZES[t.size || "m"], el); t.reward = r; setMood("happy");
+  const r = give(restOf(t.goalId ? R_STEP : SIZES[t.size || "m"], t.paid), el); t.reward = r; setMood("happy"); delete t.half;
   log("task_completed", Object.assign({id:t.id, step:!!t.goalId, size:t.size, rolled:t.rolled || 0}, firstMetrics()));
   const lines = ["Nice! That counts.", "One down. Keep it light.", "Done. That’s how habits are carved.", `+${r.xp} XP. Well done!`];
   say(lines[Math.floor(Math.random()*lines.length)]);
@@ -1229,15 +1347,16 @@ function uncomplete(t){
   t.done = false; const r = t.reward || (t.goalId ? R_STEP : SIZES[t.size || "m"]);
   give(r, null, -1); delete t.doneAt; delete t.doneDay; log("task_undone", {id:t.id});
   const g = goalOf(t); if(g && g.done){ g.done = false; give(R_GOAL, null, -1); }
-  computeModel(); notifSoon(); render();
+  campUndo(); computeModel(); notifSoon(); render();
 }
 function toggleHabit(h, el, day){
   const d = day || today();
-  if(h.log[d]){ delete h.log[d]; give(R_HABIT, null, -1); log("habit_unchecked", {id:h.id}); render(); return; }
-  h.log[d] = Date.now(); give(R_HABIT, el); setMood("happy");
+  const pd = h.paid && h.paid[d], back = () => { delete h.log[d]; give(restOf(R_HABIT, pd), null, -1); campUndo(); };
+  if(h.log[d]){ back(); log("habit_unchecked", {id:h.id}); render(); return; }
+  h.log[d] = Date.now(); give(restOf(R_HABIT, pd), el); setMood("happy");
   log("habit_checked", Object.assign({id:h.id, day:diffDays(h.start, d) + 1}, firstMetrics()));
   say(`Habit done. Day ${diffDays(h.start, d) + 1} of building it.`);
-  undoFn = () => { delete h.log[d]; give(R_HABIT, null, -1); render(); };
+  undoFn = () => { back(); render(); };
   toast(`${h.title} ✓`, true);
   afterDone(el); render();
 }
@@ -1295,35 +1414,27 @@ const styleName = n => n < 40 ? "Starter" : n > 60 ? "Striver" : "In between";
 /* 1. daily load: Starter gets a small target, Striver a stretch just above their recent best */
 function dailyTarget(){ const M = S.model || {}; return isStriver() ? Math.max(3, Math.min(8, (M.best7 || 2) + 1)) : Math.max(1, Math.min(3, Math.round(M.avg7 || 2))); }
 /* 2. streak rule: Striver keeps a daily streak (with make-up), Starter aims for 4 of 7 days */
-const WEEK_GOAL = 4;
-const activeDay = k => doneOnDay(k) > 0 || (S.repaired || []).includes(k);
-function streakFrom(k){ let n = 0; while(activeDay(k) && n < 400){ n++; k = addDays(k, -1); } return n; }
+function streakFrom(k){ let n = 0; const sk = S.skips || []; let g = 0; while(g++ < 400){ if(activeDay(k)) n++; else if(!sk.includes(k) && !paused(k)) break; k = addDays(k, -1); } return n; }
 function streak(){ const t = today(); return activeDay(t) ? streakFrom(t) : streakFrom(addDays(t, -1)); }
-function weekDays(){ const ws = weekStart(today()), t = today(); let n = 0; for(let i = 0; i < 7; i++){ const k = addDays(ws, i); if(k > t) break; if(activeDay(k) || (S.restDays || []).includes(k)) n++; } return n; }
-/* 3. missed-day flow: Starter gets an automatic rest day, Striver a make-up challenge */
+/* 3. missed days: forgiven by themselves for a Starter, a skip day to spend for a Striver */
 function checkMissed(){
   if(!S.profile) return;
-  const t = today(), y = addDays(t, -1); if(S.missedSeen === y || activeDay(y)) return;
-  let before = false; for(let i = 2; i <= 8; i++) if(activeDay(addDays(t, -i))){ before = true; break; }
-  if(!before) return;
+  const t = today(), y = addDays(t, -1); if(S.missedSeen === y || activeDay(y) || paused(y)) return;
+  const miss = []; let k = y; while(miss.length < 3 && !activeDay(k) && !paused(k) && !(S.skips || []).includes(k)){ miss.push(k); k = addDays(k, -1); }
+  let before = false; for(let i = 0; i < 8; i++) if(activeDay(addDays(k, -i))){ before = true; break; }
+  if(!before || miss.length > 2) return;                    /* longer breaks are the moss's job */
   S.missedSeen = y;
-  if(isStriver()){ const st = streakFrom(addDays(t, -2)); S.makeup = {day:t, forDay:y, need:Math.max(2, Math.min(6, dailyTarget())), streak:st, done:false}; log("makeup_offered", {need:S.makeup.need, streak:st}); }
-  else { S.restDays = (S.restDays || []).concat(y).slice(-40); S.restCard = t; log("rest_day_used", {day:y}); }
+  if(isStriver()){ if(miss.length <= skipsLeft() && streakFrom(k) > 0){ S.skipAsk = {day:t, days:miss, streak:streakFrom(k)}; log("skip_offered", {n:miss.length, streak:S.skipAsk.streak}); } }
+  else { S.restDays = (S.restDays || []).concat(miss).slice(-40); S.restCard = t; log("rest_day_used", {day:y}); }
 }
-/* 4. rewards: Starter gets small surprises, Striver a bonus for beating their best day; plus the make-up payoff */
+/* 4. rewards: small and often for a Starter, bigger and rarer for a Striver (full weeks). Extras fade from week 6. */
 function afterDone(el){
-  const t = today(), n = doneOnDay(t), M = S.model || {};
-  if(S.makeup && S.makeup.day === t && !S.makeup.done && n >= S.makeup.need){
-    S.makeup.done = true; S.repaired = (S.repaired || []).concat(S.makeup.forDay).slice(-40);
-    setTimeout(() => { give({xp:20, c:20}, el); setMood("wow"); say(`Make-up done! Your ${streak()}-day streak is safe.`); toast("Streak saved +20"); }, 700);
-    log("makeup_done", {streak:S.makeup.streak});
-  } else if(!isStriver() && Math.random() < .25){
+  const wk = campWeek(), r = campOn() ? campCalc() : null, odds = r && r.n >= 57 ? 0 : wk >= 6 ? .1 : .25;
+  if(!isStriver() && Math.random() < odds){
     const b = 3 + Math.floor(Math.random() * 6);
-    setTimeout(() => { S.coins += b; paintTop(true); toast(`Surprise from Chip: +${b} coins`); }, 900); log("bonus", {kind:"surprise", coins:b});
-  } else if(isStriver() && n >= 2 && n > (M.best7 || 0) && S.bestDay !== t){
-    S.bestDay = t; setTimeout(() => { S.coins += 15; paintTop(true); setMood("wow"); say(`New best day: ${n} done! +15 coins.`); }, 900); log("bonus", {kind:"best_day", count:n});
+    setTimeout(() => { S.coins += b; paintTop(true); setMood("wow"); say(`A little surprise: +${b} coins.`); save(); }, 900); log("bonus", {kind:"surprise", coins:b});
   }
-  computeModel(); notifSoon();
+  campCheck(el); computeModel(); notifSoon();
 }
 
 /* ---------- Chip's wardrobe (the full Chisel 1.2 wardrobe, priced in MVP coins) ---------- */
@@ -1352,7 +1463,7 @@ function levelRewards(from, to, el){
     unlocksAt(L).forEach(u => gifts.push(u.key));
   }
   S.coins += coins; S.lvlDone = to; log("level_reward", {level:to, coins, gifts});
-  setTimeout(() => levelSheet(to, coins, gifts), 650);
+  sheetSoon(() => levelSheet(to, coins, gifts), 650);
 }
 function levelSheet(L, coins, gifts){
   const gs = gifts.map(giftItem).filter(Boolean), g = gs[0], look = g ? lookFor(g.cat, g.it.id) : S.look;
@@ -1402,6 +1513,369 @@ function wardrobeBuy(){
   ui.tryOn = null; log("item_bought", {item:cat.id + ":" + it.id, price:c}); setMood("wow"); say(`Look at me! Thanks for the ${it.name.toLowerCase()}.`); toast(`${it.name} is yours!`); save(); render();
 }
 
+/* ---------- effort, the 60-day camp and the stone ---------- */
+const PNAME = ["the hand with the chisel","the other hand","the face","the shoulders","the chest","the robe","one leg","the other leg"];
+const PSHORT = ["your chisel hand","your other hand","your face","your shoulders","your chest","your robe","your leg","your last leg"];
+const CAMP_LEN = 60, CARVE_CAP_MIN = 120, COIN_CAP = 60;
+/* any effort counts for a day: something finished, a part of it, or a minute carved */
+const effOf = k => (S.eff && S.eff[k]) || {m:0, p:0};
+function addEff(k, m, p){ S.eff = S.eff || {}; const e = S.eff[k] || (S.eff[k] = {m:0, p:0}); e.m = Math.max(0, e.m + (m || 0)); e.p = Math.max(0, e.p + (p || 0)); }
+const activeDay = k => doneOnDay(k) > 0 || effOf(k).m >= 1 || effOf(k).p > 0 || (S.repaired || []).includes(k) || !!(S.camp && S.camp.sim && S.camp.sim[k]);
+const needNow = () => isStriver() ? 5 : 4;                       /* Starter: 4 of 7. Striver: 7 of 7 with 2 skip days, so 5 days of effort */
+const paused = k => !!(S.camp && S.camp.paused && S.camp.paused[k]);
+/* one piece per week. Days beyond the week goal go to a piece that is still waiting. Nothing is ever taken back. */
+function campCalc(upto){
+  const c = S.camp; if(!c) return null;
+  const end = upto || today(), cnt = Array(8).fill(0), ex = Array(8).fill(0), freed = Array(8).fill(null), need = w => (c.need && c.need[w]) || needNow(); let n = 0, act = 0;
+  for(let k = c.start, g = 0; k <= end && g < 1500; k = addDays(k, 1), g++){
+    if(paused(k)) continue; n++;
+    const w = Math.floor((n - 1) / 7); if(!activeDay(k)) continue; act++;
+    if(w < 8){ cnt[w]++; if(cnt[w] === need(w)){ freed[w] = freed[w] || k; continue; } if(cnt[w] < need(w)) continue; }
+    const j = freed.findIndex((f, i) => !f && i < Math.min(w, 8)); if(j >= 0){ ex[j]++; if(cnt[j] + ex[j] >= need(j)) freed[j] = k; }
+  }
+  Object.entries(c.sealed || {}).forEach(([i, k]) => { if(!freed[i] && k <= end) freed[i] = k; });
+  n = Math.max(1, n); const w = Math.min(8, Math.floor((n - 1) / 7)), waiting = freed.map((f, i) => !f && i < w ? i : -1).filter(i => i >= 0);
+  const cur = w < 8 && !freed[w] ? w : waiting.length ? waiting[0] : -1, total = freed.filter(Boolean).length;
+  return {n, w, cnt, ex, need:need(Math.min(w, 7)), freed, cur, waiting, total, act, have:cur >= 0 ? cnt[cur] + ex[cur] : 0, curNeed:cur >= 0 ? need(cur) : 0, prog:cur >= 0 ? (cnt[cur] + ex[cur]) / need(cur) : 1, all:total === 8};
+}
+const campOn = () => !!(S.camp && !S.camp.finished);
+const campWeek = () => { const c = campOn() && campCalc(); return c ? c.w + 1 : 0; };
+/* the seven days behind the week dots: the camp's own week, or Monday to Sunday without a camp */
+function weekList(){
+  const t = today();
+  if(!campOn()){ const ws = weekStart(t); return [...Array(7)].map((_, i) => addDays(ws, i)); }
+  const c = campCalc(), out = []; let n = 0; const from = c.w * 7;
+  for(let k = S.camp.start, g = 0; out.length < 7 && g < 1500; k = addDays(k, 1), g++){ if(paused(k)) continue; n++; if(n > from) out.push(k); }
+  return out;
+}
+const weekGoal = () => needNow();
+function weekDays(){ const t = today(); return weekList().filter(k => k <= t && activeDay(k)).length; }
+const skipsUsed = () => weekList().filter(k => (S.skips || []).includes(k)).length;
+const skipsLeft = () => Math.max(0, 2 - skipsUsed());
+/* quiet days in a row before today. Two of them and moss starts to grow. */
+function quietDays(){ let n = 0, k = addDays(today(), -1), g = 0; if(activeDay(today())) return 0; while(g++ < 60){ if(activeDay(k)) return n; if(!paused(k) && !(S.skips || []).includes(k)) n++; k = addDays(k, -1); } return 0; }
+const mossy = () => quietDays() >= 2;
+
+/* what the user picked for the figure */
+const kitOf = () => Object.assign({mat:"marble", tool:"blue", robe:"aegean"}, S.kit || {});
+const campReward = i => !!(S.claimed && S.claimed[i]);
+const KITS = {mat:["Stone", MATS], tool:["Chisel", TOOLS], robe:["Robe", ROBES]};
+const kitOwned = (k, it) => it.camp != null ? campReward(it.camp) : it.price === 0 || !!S.owned["st_" + k + ":" + it.id];
+function figure(o){
+  const c = S.camp ? campCalc(o && o.day) : null, k = Object.assign(kitOf(), (o && o.kit) || {}), fin = S.camp && S.camp.finished && !(o && o.day);
+  return statueSVG(Object.assign({mat:k.mat, tool:k.tool, robe:k.robe, look:S.look, eyes:c && !!c.freed[2] && campReward(2), freed:c ? c.freed : [], cur:c ? c.cur : 0, prog:c ? c.prog : 0, cracks:c && c.all, off:fin}, o || {}));
+}
+const MILE = {
+  0:{n:"Master’s chisel", d:"Your first special tool", kit:["tool","copper"]},
+  2:{n:"Open eyes",       d:"Your figure wakes up and looks at you"},
+  4:{n:"Golden vein",     d:"A rare stone you can’t buy", kit:["mat","goldvein"]},
+  8:{n:"Bronze you",      d:"A bronze figure, a laurel and the replay of your 60 days", kit:["mat","bronze"]}
+};
+const MILE_WHEN = {0:"Week 1 · hand", 2:"Week 3 · face", 4:"Week 5 · chest", 8:"Day 60 · off the stone"};
+
+/* sheets wait for each other, so a level-up never hides a freed piece */
+const sheetQ = [];
+function sheetSoon(fn, ms){ setTimeout(() => { if(sheetOpen || cvOpen()) sheetQ.push(fn); else fn(); }, ms || 0); }
+function nextSheet(){ if(sheetQ.length && !sheetOpen && !cvOpen()) sheetQ.shift()(); }
+
+function joinCamp(src){
+  if(campOn()) return;
+  S.camp = {id:uid(), start:today(), need:[needNow()], sealed:{}, paused:{}, finished:null}; S.claimed = {};
+  log("camp_joined", {src:src || "home", style:isStriver() ? "striver" : "starter", again:!!(S.gallery || []).length});
+  save(); setMood("wow"); say("There’s a better you in this stone. Any effort today chips at it.");
+}
+/* called after every effort: frees pieces, gives rewards, ends the camp */
+function campCheck(el){
+  const t = today();
+  if(S.mossBonus && activeDay(t)){ const q = S.mossBonus; S.mossBonus = null; S.wiped = []; setTimeout(() => { give({xp:0, c:15}, el, 1, true); say("Welcome back! +15 coins for returning."); }, 900); log("comeback", {quiet:q}); }
+  if(!campOn()) return;
+  const c = S.camp, k0 = campCalc(); c.need = c.need || []; if(k0.w < 8 && !k0.freed[k0.w]) c.need[k0.w] = needNow();
+  const r = campCalc(); c.sealed = c.sealed || {};
+  r.freed.forEach((f, i) => { if(f && !c.sealed[i]){ c.sealed[i] = f; pieceFreed(i, r, el); } });
+  if(r.all && r.n >= CAMP_LEN && activeDay(t)) finishCamp();
+  save();
+}
+/* undoing today's effort can take back a piece freed today, never an older one */
+function campUndo(){ if(!campOn()) return; const c = S.camp, t = today(); Object.keys(c.sealed || {}).forEach(i => { if(c.sealed[i] === t){ delete c.sealed[i]; if(!campCalc().freed[i]) return; c.sealed[i] = t; } }); }
+function pieceFreed(i, r, el){
+  const again = S.paid && S.paid[S.camp.id + i]; S.paid = S.paid || {}; if(again) return; S.paid[S.camp.id + i] = 1;
+  const full = isStriver() && r.cnt[i] >= 7, coins = isStriver() ? (full ? 60 : 40) : 20, m = MILE[i];
+  S.coins += coins; if(m){ S.claimed = S.claimed || {}; S.claimed[i] = t0(); }
+  log("piece_freed", {i, day:r.n, late:i < r.w, coins}); if(m) log("camp_reward", {i});
+  sheetSoon(() => pieceSheet(i, coins, full), 900);
+}
+const t0 = () => Date.now();
+function pieceSheet(i, coins, full){
+  const m = MILE[i], r = campCalc(), left = 8 - r.total;
+  openSheet(`<div class="pfree"><div class="stage">${figure({pop:i, eyes:campReward(2)})}${shards()}</div>
+    <h3>You freed ${PSHORT[i]}!</h3><p class="sub">${left ? `${left} piece${left > 1 ? "s" : ""} still in the stone.` : r.n < CAMP_LEN ? `All eight are out. ${CAMP_LEN - r.n} day${CAMP_LEN - r.n === 1 ? "" : "s"} until you step off.` : "All eight are out."}</p>
+    <div class="chips" style="justify-content:center"><span class="tag g big">+${coins} coins${full ? " · full week" : ""}</span>${m ? `<span class="tag v big">Special: ${m.n}</span>` : ""}</div>
+    ${m ? `<p class="sub" style="margin-top:8px">${m.d}. You can’t buy this one.</p>` : ""}
+    <div class="acts" style="justify-content:center">${m && m.kit ? `<button class="btn" data-act="kituse" data-k="${m.kit[0]}" data-i="${m.kit[1]}">Use it now</button>` : ""}<button class="btn ${m && m.kit ? "ghost" : ""}" data-act="sclose">Nice</button></div></div>`);
+  sheetCtx = {kind:"piece"};
+}
+const shards = () => `<i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i><i class="sh s6"></i>`;
+function finishCamp(){
+  const c = S.camp; c.finished = today(); S.claimed = S.claimed || {}; S.claimed[8] = t0(); S.coins += 150;
+  const r = campCalc(), min = campMinutes();
+  S.gallery = (S.gallery || []).concat({id:c.id, start:c.start, end:c.finished, days:r.act, min, kit:kitOf(), look:Object.assign({}, S.look), demo:!!c.demo});
+  log("camp_finished", {day:r.n, active:r.act, min}); log("camp_reward", {i:8});
+  sheetSoon(finaleSheet, 1200);
+}
+const campMinutes = () => S.camp ? Object.entries(S.eff || {}).filter(([k]) => k >= S.camp.start).reduce((a, [, e]) => a + e.m, 0) + (S.camp.simMin || 0) : 0;
+function finaleSheet(){
+  const r = campCalc();
+  openSheet(`<div class="pfree"><div class="stage tall">${figure({mood:"happy"})}${shards()}</div><h3>You stepped off the stone</h3>
+    <p class="sub">${r.act} days of effort, ${campMinutes()} minutes carved. Look at the way here, not only at the end: that is what you can keep doing.</p>
+    <div class="chips" style="justify-content:center"><span class="tag g big">+150 coins</span><span class="tag v big">Special: Bronze you</span></div>
+    <button class="btn wide" data-act="replay" style="margin-top:14px">Play my 60 days</button>
+    <div class="acts" style="justify-content:center"><button class="btn soft" data-act="campkeep">Keep going like this</button><button class="btn soft" data-act="campnew">Start a new stone</button></div></div>`);
+  sheetCtx = {kind:"finale"};
+}
+/* the replay: the stone from day 1 to today in about 8 seconds */
+let repT = null;
+function replay(){
+  const c = campCalc(), days = Math.max(1, c.n), all = []; for(let k = S.camp.start, n = 0; n < days && all.length < 400; k = addDays(k, 1)){ if(paused(k)) continue; n++; all.push(k); }
+  openSheet(`<div class="pfree"><div class="stage tall" id="repS"></div><h3 id="repD">Day 1</h3><p class="sub" id="repP">A rough stone.</p><button class="btn ghost" data-act="sclose">Close</button></div>`);
+  sheetCtx = {kind:"replay"}; log("replay_played", {days}); let i = 0; clearInterval(repT);
+  const step = () => { const bx = $("#repS"); if(!bx){ clearInterval(repT); return; }
+    const last = i >= all.length - 1, r = campCalc(all[Math.min(i, all.length - 1)]);
+    bx.innerHTML = last && S.camp.finished ? figure({mood:"happy"}) : figure({day:all[i], eyes:!!r.freed[2]});
+    $("#repD").textContent = `Day ${Math.min(i + 1, days)}`; $("#repP").textContent = last && S.camp.finished ? "You stepped off the stone." : `${r.total} of 8 pieces · ${r.act} day${r.act === 1 ? "" : "s"} of effort`;
+    if(last) clearInterval(repT); i++; };
+  step(); repT = setInterval(step, Math.max(90, Math.min(450, 8000 / all.length)));
+}
+
+/* ---------- carving: work now, with the phone face down. No sound, no vibration, no alarm. ---------- */
+const SIZE_MIN = {s:10, m:20, l:40};
+const blockLen = () => { if(isStriver()) return 25; const w = campWeek(); return w >= 6 ? 20 : w >= 3 ? 10 : 5; };
+/* a task a Starter put off comes back smaller: 40, 20, then 5 minutes. For a Striver it keeps its size. */
+function askMin(t){ const b = t.goalId ? 15 : SIZE_MIN[t.size || "m"]; if(!t.rolled || isStriver()) return b; return t.rolled === 1 ? Math.max(5, Math.round(b / 2)) : 5; }
+const cvOpen = () => !!S.carving;
+let cvTick = null, cvDecide = false, cvMin = -1;
+const cvMs = () => { const c = S.carving; return c ? Math.min(CARVE_CAP_MIN * 60000, c.acc + (c.since ? Date.now() - c.since : 0)) : 0; };
+const refItem = r => r.kind === "task" ? byId(S.tasks, r.id) : r.kind === "habit" ? byId(S.habits, r.id) : null;
+/* what to carve next: the unfinished one, then what moved over, then today's list, then the habit */
+function carveList(){
+  const t = today(), open = S.tasks.filter(x => !x.done && x.date <= t), out = [];
+  open.filter(x => x.half).sort((a, b) => b.half.at - a.half.at).forEach(x => out.push({kind:"task", id:x.id}));
+  open.filter(x => !x.half).sort((a, b) => (b.rolled ? 1 : 0) - (a.rolled ? 1 : 0) || a.created - b.created).forEach(x => out.push({kind:"task", id:x.id}));
+  S.habits.filter(h => !h.log[t]).forEach(h => out.push({kind:"habit", id:h.id}));
+  out.push({kind:"free"}); return out;
+}
+const nudgedNow = () => { const n = Date.now(); return S.nlog.some(x => (x.logged || x.at <= n) && (x.at > n - 45 * 60000 || (x.openedAt && x.openedAt > n - 30 * 60000))); };
+function carveStart(ref, via, ask){
+  if(cvOpen()) return;
+  ref = ref || carveList()[0]; const it = refItem(ref); if(!it && ref.kind !== "free") ref = {kind:"free"};
+  S.carving = {kind:ref.kind, id:ref.id || null, ask:ask || (it && ref.kind === "task" && !isStriver() ? Math.min(askMin(it), blockLen()) : blockLen()), acc:0, since:Date.now(), via:via || "tap", down:via === "flip", nudged:nudgedNow(), at:Date.now()};
+  cvDecide = false; log("carve_started", {kind:ref.kind, via:S.carving.via, ask:S.carving.ask, nudged:S.carving.nudged, style:isStriver() ? "striver" : "starter"}); saveNow();
+  closeSheet(true); $("#toast").classList.remove("show"); cvPaint(); cvLoop(); notifSync(false);          /* nudges are held back while carving */
+  if(via !== "flip") askMotion();
+}
+function cvLoop(){ clearInterval(cvTick); cvTick = setInterval(() => { if(!S.carving){ clearInterval(cvTick); return; } const m = Math.floor(cvMs() / 60000); if(m !== cvMin && !cvDecide) cvPaint(); }, 1000); }
+function cvPaint(){
+  const c = S.carving; let el = $("#carve"); if(!c){ if(el) el.remove(); return; }
+  if(!el){ el = document.createElement("div"); el.id = "carve"; document.body.appendChild(el); }
+  const it = refItem(c), title = it ? it.title : "Free carving", min = Math.floor(cvMs() / 60000); cvMin = min;
+  el.className = c.down && !cvDecide ? "dark" : "";
+  if(cvDecide){ cvResult(el, title, min); return; }
+  const cc = campOn() ? campCalc() : null, add = Math.min(1, cvMs() / 60000 / c.ask) / (cc && cc.curNeed ? cc.curNeed : 4);
+  el.innerHTML = `<div class="cvin"><div class="cvt">${esc(title)}</div>${carveList().length > 1 && min < 1 ? `<button class="cvsw" data-act="cvnext">Something else</button>` : `<span class="cvsw"></span>`}
+    <div class="cvs">${figure({prog:(cc ? cc.prog : 0) + add, look:S.look})}${dust(min)}</div>
+    <div class="cvm"><b>${min < 1 ? "Just started" : `${min} min`}</b><span>${min >= c.ask ? "Your block is done. Stop when you like." : `a block of ${c.ask}`}</span></div>
+    <p class="cvh">Put the phone face down and work. No sound, no alarm, no nudges. Pick it up when you’re done.</p>
+    <button class="btn wide" data-act="cvstop">I’m done for now</button></div>`;
+}
+const dust = m => `<span class="dust">${[...Array(Math.min(12, m))].map((_, i) => `<i style="left:${14 + (i * 37) % 72}%;width:${6 + (i * 5) % 8}px;height:${5 + (i * 3) % 6}px"></i>`).join("")}</span>`;
+function cvPause(){ const c = S.carving; if(!c) return; c.acc = cvMs(); c.since = null; cvDecide = true; saveNow(); cvPaint(); }
+function cvResume(){ const c = S.carving; if(!c) return; c.since = Date.now(); cvDecide = false; saveNow(); cvPaint(); cvLoop(); }
+const coinsFor = min => { const paidT = (S.cvc && S.cvc[today()]) || 0; return Math.max(0, Math.min(min, COIN_CAP - paidT)); };
+function cvResult(el, title, min){
+  const c = S.carving, free = c.kind === "free", hab = c.kind === "habit";
+  if(min < 1){ el.innerHTML = `<div class="cvin"><div class="cvt">${esc(title)}</div><div class="cvs">${figure({})}</div><div class="cvm"><b>Under a minute</b><span>Nothing is counted yet.</span></div><button class="btn wide" data-act="cvgo">Keep carving</button><button class="btn ghost wide" data-act="cvout" data-o="cancel">Close</button></div>`; return; }
+  const cn = coinsFor(min);
+  el.innerHTML = `<div class="cvin"><div class="cvt">${esc(title)}</div><div class="cvs">${figure({prog:(campOn() ? campCalc().prog : 0) + .1})}${shards()}</div>
+    <div class="cvm"><b>${min} minute${min === 1 ? "" : "s"} carved</b><span class="cvc"><i class="coin"></i> +${Math.round(cn * cfgNum("coin_mult", 1))}${cn < min ? " · today’s limit reached" : " · yours, finished or not"}</span></div>
+    ${free ? `<button class="btn wide" data-act="cvout" data-o="done">Done</button>` : `<button class="btn wide grn" data-act="cvout" data-o="done">${hab ? "Habit done" : "Finished it"}</button><button class="btn soft wide" data-act="cvout" data-o="some">${hab ? "Did a little" : "Did some of it"}</button>`}
+    <button class="btn ghost wide" data-act="cvgo">Keep carving</button></div>`;
+}
+function carveEnd(out){
+  const c = S.carving; if(!c) return; const min = Math.floor(cvMs() / 60000), it = refItem(c), t = today();
+  S.carving = null; cvDecide = false; clearInterval(cvTick); const el = $("#carve"); if(el) el.remove();
+  if(out === "cancel" || min < 1){ log("carve_cancelled", {via:c.via, s:Math.round((Date.now() - c.at) / 1000)}); saveNow(); render(); notifSoon(); nextSheet(); return; }
+  const cn = coinsFor(min); S.cvc = S.cvc || {}; S.cvc[t] = (S.cvc[t] || 0) + cn; Object.keys(S.cvc).forEach(k => { if(k < addDays(t, -7)) delete S.cvc[k]; });
+  addEff(t, min, 0); S.carves = (S.carves || []).concat({day:t, at:Date.now(), min, kind:c.kind, out, nudged:c.nudged, via:c.via}).slice(-600);
+  log("carve_done", {min, kind:c.kind, out, via:c.via, nudged:c.nudged, ask:c.ask, coins:cn, week:campWeek()});
+  render(); const anchor = document.querySelector(".pill.cn"); give({xp:min, c:cn}, anchor);
+  if(it && c.kind === "task"){ if(out === "done"){ delete it.half; completeTask(it, anchor); return; }
+    it.half = {min:((it.half && it.half.min) || 0) + min, day:t, at:Date.now(), calls:0}; }
+  if(it && c.kind === "habit" && out === "done" && !it.log[t]){ toggleHabit(it, anchor); return; }
+  setMood("happy"); say(c.kind === "task" ? `${min} minutes in. It stays half carved until you’re back.` : `${min} minutes carved. That counts.`);
+  afterDone(anchor); render(); nextSheet();
+}
+/* phone face down or up, from the angle of the phone (same on Android and iPhone) */
+let faceNow = null, faceCand = null, faceT = null, motionOk = false;
+function onTilt(e){
+  if(e.beta == null) return; motionOk = true;
+  const z = Math.cos(e.beta * Math.PI / 180) * Math.cos((e.gamma || 0) * Math.PI / 180), f = z < -.8 ? "down" : z > -.35 ? "up" : null;
+  if(!f || f === faceCand) return; faceCand = f; clearTimeout(faceT);
+  faceT = setTimeout(() => { const prev = faceNow; faceNow = f; if(prev !== f) flipped(f, prev); }, 700);
+}
+function flipped(f, prev){
+  const c = S.carving, typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "") && document.activeElement.value;
+  if(f === "down"){
+    if(c){ c.down = true; if(cvDecide) cvResume(); else cvPaint(); return; }
+    if(prev === "up" && S.settings.flip !== false && S.profile && !ob && !sheetOpen && !typing && (ui.tab === "today" || ui.tab === "stone")) carveStart(null, "flip");
+  } else if(c && c.down){
+    c.down = false;
+    if(c.via === "flip" && cvMs() < 60000){ carveEnd("cancel"); toast("Under a minute, so nothing was counted."); return; }
+    if(!cvDecide) cvPause();
+  }
+}
+function listenTilt(){ window.addEventListener("deviceorientation", onTilt); }
+function askMotion(){ const D = window.DeviceOrientationEvent; if(D && typeof D.requestPermission === "function" && !S.settings.motionAsked){ S.settings.motionAsked = true; try{ D.requestPermission().then(r => log("motion_permission", {r})).catch(() => {}); }catch(e){} } }
+listenTilt();                       /* always listen: newer Chrome has requestPermission too, but often needs no question */
+/* the app was closed while carving: the time still counts, but a forgotten phone does not */
+function cvRestore(){
+  const c = S.carving; if(!c) return; if(c.since){ const ms = cvMs(), lim = Math.max(c.ask, 30) * 60000; c.acc = ms > 90 * 60000 ? lim : ms; if(ms > 90 * 60000) setTimeout(() => toast(`You were away for long, so I counted ${Math.round(lim / 60000)} minutes.`), 700); }
+  c.since = null; c.down = false; cvDecide = true; cvPaint();
+}
+
+/* ---------- did a part of it ---------- */
+const PARTS = {1:["A little", .25], 2:["Half", .5]};
+function partSheet(kind, id){
+  const it = kind === "task" ? byId(S.tasks, id) : byId(S.habits, id); if(!it) return;
+  const cur = kind === "task" ? it.part || 0 : (it.part && it.part[today()]) || 0;
+  openSheet(`<h3>${esc(it.title)}</h3><p class="sub">How much did you do? A part counts for the day too.</p>
+    <div class="parts">${kind === "task" ? `<button data-act="part" data-n="1" class="${cur === 1 ? "on" : ""}"><i style="--p:.25"></i>A little</button><button data-act="part" data-n="2" class="${cur === 2 ? "on" : ""}"><i style="--p:.5"></i>Half</button>` : `<button data-act="part" data-n="1" class="${cur ? "on" : ""}"><i style="--p:.5"></i>A little</button>`}<button data-act="part" data-n="4"><i style="--p:1"></i>All of it</button></div>
+    <div class="acts"><button class="btn soft wide" data-act="carve" data-k="${kind}" data-id="${id}">${CHISEL} Do it now, together</button><button class="btn ghost" data-act="sclose">Close</button></div>`);
+  sheetCtx = {kind:"part", what:kind, id};
+}
+function markPart(kind, id, n, el){
+  const t = today(), it = kind === "task" ? byId(S.tasks, id) : byId(S.habits, id); if(!it) return;
+  if(n === 4){ if(kind === "task"){ if(!it.done) completeTask(it, el); } else if(!it.log[t]) toggleHabit(it, el); return; }
+  const full = kind === "task" ? (it.goalId ? R_STEP : SIZES[it.size || "m"]) : R_HABIT, share = kind === "task" ? PARTS[n][1] : .5;
+  const before = kind === "task" ? it.part || 0 : (it.part && it.part[t]) || 0, paid0 = kind === "task" ? it.paid || {xp:0, c:0} : (it.paid && it.paid[t]) || {xp:0, c:0};
+  if(before === n) return;
+  const r = give(restOf({xp:full.xp * share, c:full.c * share}, paid0), el), paid1 = {xp:paid0.xp + r.xp, c:paid0.c + r.c}, half0 = it.half;
+  if(kind === "task"){ it.part = n; it.paid = paid1; it.half = Object.assign({min:0}, it.half, {day:t, at:Date.now(), calls:0}); } else { it.part = it.part || {}; it.paid = it.paid || {}; it.part[t] = n; it.paid[t] = paid1; }
+  if(!before) addEff(t, 0, 1);
+  log("partly_done", {kind, id, part:n}); setMood("happy"); say(n === 2 ? "Half is a lot more than nothing. It waits for you." : "A little counts. It waits for you.");
+  undoFn = () => { give(r, null, -1); if(!before) addEff(t, 0, -1); if(kind === "task"){ if(before) it.part = before; else delete it.part; it.paid = paid0; if(half0) it.half = half0; else delete it.half; } else { if(before) it.part[t] = before; else delete it.part[t]; it.paid[t] = paid0; } campUndo(); render(); };
+  toast(`${kind === "task" ? PARTS[n][0] : "A little"} done: ${it.title}`, true); afterDone(el); render();
+}
+
+/* ---------- Home: the stone card ---------- */
+const CHISEL = '<svg class="chz" viewBox="0 0 24 24"><g transform="rotate(38 12 12)"><rect x="8.500" y="-.5" width="7" height="4" rx="1.600" fill="currentColor"/><rect x="9.300" y="4.300" width="5.400" height="7.200" rx="1.600" fill="currentColor" opacity=".6"/><path d="M9.300 12.600h5.400l.9 9.400H8.400z" fill="currentColor"/></g><path d="M3 20.500h4M2.500 16.500l2.500 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function dots(){
+  const t = today(), sk = S.skips || [];
+  return `<div class="wkd">${weekList().map(k => `<i class="${activeDay(k) ? "a" : sk.includes(k) ? "s" : k < t ? "r" : k === t ? "t" : ""}"><b>${WD[dparse(k).getDay()][0]}</b></i>`).join("")}</div>`;
+}
+function weekText(r){
+  const wd = weekDays(), g = weekGoal();
+  if(isStriver()) return `${wd}/7 days · ${skipsLeft()} skip day${skipsLeft() === 1 ? "" : "s"} left`;
+  return wd >= g ? `${wd}/${g} days · week won` : `${wd}/${g} days this week`;
+}
+function heroCard(){
+  const t = today(), half = S.tasks.filter(x => !x.done && x.half && x.date <= t).sort((a, b) => b.half.at - a.half.at)[0];
+  const tail = `<div class="htags"><span class="tag b" data-act="explain" data-k="target">${doneOnDay(t)}/${dailyTarget()} done today</span>${isStriver() ? (streak() ? `<span class="tag o" data-act="explain" data-k="streak">${streak()}-day streak</span>` : "") : weekStreak() ? `<span class="tag o" data-act="explain" data-k="wstreak">${weekStreak()}-week streak</span>` : ""}</div>`;
+  if(!S.camp) return `<div class="hero"><div class="hst" data-act="tab" data-tab="stone">${figure({cur:2, prog:.35})}</div><div class="hb"><small>60 days</small><b>There’s a better you in this stone</b><p>Any effort chips at it. One piece of you comes out each week.</p><button class="btn" data-act="campjoin">Start my 60 days</button></div></div>${tail}`;
+  if(S.camp.finished) return `<div class="hero"><div class="hst" data-act="tab" data-tab="stone">${figure({mood:"happy"})}</div><div class="hb"><small>You stepped off the stone</small><b>${half ? esc(half.title) + " is half done" : "Keep going like this"}</b>${dots()}<button class="btn" data-act="carve">${CHISEL} Carve</button></div></div>${tail}`;
+  const r = campCalc(), moss = mossy();
+  if(moss){ if(!S.mossBonus){ S.mossBonus = quietDays(); S.wiped = []; log("moss_shown", {quiet:S.mossBonus}); }
+    return `<div class="hero"><div class="hst mz">${figure({moss:true, wiped:S.wiped})}</div><div class="hb"><small>Day ${r.n} of ${CAMP_LEN}</small><b>Some moss grew on you</b><p>Wipe it off with your finger. Nothing is lost, and 15 coins wait for your first effort.</p><button class="btn" data-act="mosswipe">Wipe it off</button></div></div>`; }
+  const wait = r.waiting.length && r.cur !== r.waiting[0] ? ` · ${r.waiting.length} waiting` : "";
+  const head = half ? `${esc(half.title.length > 34 ? half.title.slice(0, 34) + "…" : half.title)} is half carved` : r.cur >= 0 ? `${r.waiting.includes(r.cur) ? "Still waiting" : "This week"}: ${PNAME[r.cur]}` : r.all ? `${Math.max(0, CAMP_LEN - r.n)} day${CAMP_LEN - r.n === 1 ? "" : "s"} until you step off` : "This week’s piece is out";
+  const sub = half ? (half.half.min ? `${half.half.min} min in. ` : "") + (r.cur >= 0 ? `${PSHORT[r.cur].replace(/^y/, "Y")} is still in the stone.` : "") : r.cur >= 0 ? `${r.curNeed - r.have} more day${r.curNeed - r.have === 1 ? "" : "s"} and it breaks free${wait}` : r.all && r.n >= CAMP_LEN ? "One last effort today." : "Extra days are a bonus.";
+  return `<div class="hero"><div class="hst" data-act="tab" data-tab="stone">${figure({})}</div><div class="hb"><small>Day ${r.n}${r.n <= CAMP_LEN ? ` of ${CAMP_LEN}` : ""} · ${weekText(r)}</small><b>${head}</b><p>${sub}</p>${dots()}<button class="btn" data-act="carve">${CHISEL} ${half ? "Continue" : "Carve"} · ${half && !isStriver() ? Math.min(askMin(half), blockLen()) : blockLen()} min</button></div></div>${tail}`;
+}
+/* weeks in a row in which the goal was reached (the running week counts once it is won) */
+function weekStreak(){
+  const g = weekGoal(), t = today(); let n = 0, ws = campOn() ? weekList()[0] : weekStart(t); const cnt = a => [...Array(7)].filter((_, i) => { const k = addDays(a, i); return k <= t && activeDay(k); }).length;
+  if(cnt(ws) >= g) n++; for(let i = 0; i < 60; i++){ ws = addDays(ws, -7); if(cnt(ws) >= g) n++; else break; } return n;
+}
+
+/* ---------- the Stone tab: figure, slider, rewards, workshop, treats ---------- */
+function renderStone(v){
+  let h = `<div class="title">Your stone</div>`;
+  const place = sceneSVG((S.look && S.look.scene) || "agora");
+  if(!S.camp){
+    h += `<p class="sub">Sixty days, one habit, one better you. Never stop carving your own statue.</p><div class="plinth"><span class="av-bg">${place}</span><div class="pst">${figure({cur:2, prog:.35})}</div></div>
+      <div class="card" style="margin-top:12px"><b>How it works</b><ul class="how"><li>Any effort counts for the day: a finished task, a part of one, or minutes you carve.</li><li>${isStriver() ? "Work 7 days a week, with 2 skip days you can spend" : "Reach 4 of 7 days"} and that week’s piece breaks free.</li><li>Miss a week and the piece waits. Extra days free it later. Nothing breaks.</li><li>About two months is normal for a habit. For some people it takes longer.</li></ul><button class="btn wide" data-act="campjoin">Start my 60 days</button></div>`;
+    v.innerHTML = h + kitHTML() + treatHTML(); return;
+  }
+  const r = campCalc(), fin = S.camp.finished, dmax = Math.max(1, r.n), sd = Math.min(dmax, ui.campDay || dmax), live = sd === dmax;
+  h += `<p class="sub">${S.camp.demo ? "Demo stone · " : ""}${fin ? `Finished on ${fmtShort(fin)}` : `Day ${r.n}${r.n <= CAMP_LEN ? ` of ${CAMP_LEN}` : ", keep going until all pieces are out"} · about two months, longer for some`}</p>
+    <div class="plinth"><span class="av-bg">${place}</span><div class="pst${mossy() && live && !fin ? " mz" : ""}" id="pst">${live ? figure({moss:mossy() && !fin, wiped:S.wiped, mood:fin ? "happy" : "idle"}) : figure({day:dayAt(sd), eyes:!!campCalc(dayAt(sd)).freed[2]})}</div></div>
+    <div class="card chg"><div class="chh"><b>See yourself change</b><span id="cdl">${live ? "Today" : "Day " + sd}</span></div><input type="range" class="slider" id="cday" min="1" max="${dmax}" value="${sd}" aria-label="Day"><div class="ends"><span>Day 1</span><span>Day ${dmax}</span></div>
+      <div class="three"><div><b>${r.act}</b><span>days</span></div><div><b>${campMinutes()}</b><span>minutes</span></div><div><b>${r.total}/8</b><span>pieces</span></div></div>
+      ${dmax > 1 ? `<button class="btn soft wide" data-act="replay">Play my ${fin ? "60 days" : dmax + " days"}</button>` : ""}</div>`;
+  if(!fin){
+    h += `<div class="card" style="margin-top:10px">${dots()}<p class="sub" style="margin:8px 0 10px">${weekText(r)}. ${r.cur >= 0 ? `${r.waiting.includes(r.cur) ? "Waiting" : "This week"}: ${PNAME[r.cur]}, ${r.have}/${r.curNeed}.` : "This week’s piece is out."}${r.waiting.length && !r.waiting.includes(r.cur) ? ` Still in the stone: ${r.waiting.map(i => PSHORT[i].replace("your ", "")).join(", ")}.` : ""}${r.w >= 5 ? " Chisel is getting quieter now, so the start is yours." : ""}</p>${ownStarts(r)}<button class="btn wide" data-act="carve">${CHISEL} Carve · ${blockLen()} min</button></div>`;
+  } else h += `<div class="card" style="margin-top:10px"><b>What now?</b><p class="sub">You know how it’s done. Keep going without a camp, or carve a new stone.</p><button class="btn wide" data-act="campnew">Start a new stone</button></div>`;
+  h += `<h2 class="sec">Special rewards</h2><div class="list">${Object.entries(MILE).map(([i, m]) => { const got = campReward(i), on = m.kit && kitOf()[m.kit[0]] === m.kit[1];
+    return `<div class="row rw${got ? "" : " lk"}"><div class="rwi">${i === "2" ? statueSVG({freed:[0,0,1], eyes:1, look:S.look, mat:kitOf().mat}) : statueSVG({freed:i === "0" ? [1] : [1,1,1,1,1], off:i === "8", look:S.look, eyes:1, mood:i === "8" ? "happy" : "idle", mat:m.kit && m.kit[0] === "mat" ? m.kit[1] : kitOf().mat, tool:i === "0" ? "copper" : kitOf().tool, robe:kitOf().robe})}</div><div class="rt"><div class="cue">${MILE_WHEN[i]}</div><div class="tt">${m.n}</div><small>${m.d}</small></div>${got ? (m.kit ? `<button class="btn soft" data-act="kituse" data-k="${m.kit[0]}" data-i="${on ? (m.kit[0] === "mat" ? "marble" : "blue") : m.kit[1]}">${on ? "Take off" : "Use"}</button>` : `<span class="tag g">Yours</span>`) : `<span class="tag">Locked</span>`}</div>`; }).join("")}</div>`;
+  h += kitHTML() + treatHTML();
+  if(!fin) h += `<h2 class="sec">Finals or a trip?</h2><div class="card"><b>Cover the stone</b><p class="sub">Pauses the camp for a day. No moss, no missed day. ${7 - Object.keys(S.camp.paused || {}).length} of 7 covers left.</p>${paused(today()) ? `<span class="tag g big">Covered today</span>` : `<button class="btn soft" data-act="cover">Cover today · <i class="coin"></i> 20</button>`}</div>`;
+  if((S.gallery || []).length) h += `<h2 class="sec">Finished figures</h2><div class="gal">${S.gallery.map(g => `<div>${statueSVG(Object.assign({off:1, look:g.look, mood:"happy"}, g.kit))}<b>${fmtShort(g.end)}</b><span>${g.days} days</span></div>`).join("")}</div>`;
+  v.innerHTML = h;
+}
+function dayAt(n){ let i = 0; for(let k = S.camp.start, g = 0; g < 1500; k = addDays(k, 1), g++){ if(paused(k)) continue; if(++i === n) return k; } return today(); }
+function ownStarts(r){ const from = addDays(today(), -6), c = (S.carves || []).filter(x => x.day >= from); if(r.w < 3 || c.length < 3) return ""; const own = c.filter(x => !x.nudged).length; return `<p class="own"><b>${own} of your last ${c.length}</b> carvings started without a nudge.</p>`; }
+/* workshop: coins and special rewards change the stone, the chisel and the robe */
+function kitHTML(){
+  const k = ui.kit || "mat", [, items] = KITS[k], kit = kitOf(), tr = ui.kitTry && ui.kitTry.k === k ? ui.kitTry.i : null, it = tr && items.find(x => x.id === tr);
+  let h = `<h2 class="sec">Workshop <span class="bal"><i class="coin"></i> ${S.coins}</span></h2><div class="card wr">`;
+  if(it) h += `<div class="buybar"><span>${esc(it.name)}</span><span class="bb-actions"><button class="lnk" data-act="kitcancel">Cancel</button>${it.price <= S.coins ? `<button class="btn" data-act="kitbuy">Buy · <i class="coin"></i> ${it.price}</button>` : `<span class="btn soft">${it.price - S.coins} coins to go</span>`}</span></div>`;
+  h += `<div class="wr-tabs" role="tablist">${Object.entries(KITS).map(([id, [n]]) => `<button role="tab" data-act="kittab" data-k="${id}" aria-selected="${id === k}">${n}</button>`).join("")}</div><div class="wr-grid">`;
+  h += items.map(x => { const own = kitOwned(k, x), on = kit[k] === x.id, lock = x.camp != null && !own;
+    return `<button class="witem ${on ? "on" : own ? "owned" : ""} ${tr === x.id ? "trying" : ""} ${lock ? "locked" : ""} ${x.camp != null ? "prem" : ""}" data-act="kitpick" data-k="${k}" data-i="${x.id}"><span class="wi-prev still kp">${statueSVG(Object.assign({}, kit, {[k]:x.id, freed:[1,1,1,1,1,1], eyes:1, look:S.look}))}</span><span class="wi-name">${esc(x.name)}</span><span class="wi-tag">${on ? "In use" : own ? "Use" : lock ? MILE_WHEN[x.camp].split(" · ")[0] : `<i class="coin"></i>${x.price}`}</span></button>`; }).join("");
+  return h + `</div></div>`;
+}
+function kitUse(k, i){ const it = KITS[k][1].find(x => x.id === i); if(!it || !kitOwned(k, it)) return false; S.kit = Object.assign(kitOf(), {[k]:i}); log("reward_used", {item:k + ":" + i}); save(); return true; }
+function kitPick(k, i){
+  const it = KITS[k][1].find(x => x.id === i);
+  if(it.camp != null && !kitOwned(k, it)){ toast(`Only from the camp: ${MILE_WHEN[it.camp].toLowerCase()}.`); return; }
+  if(kitUse(k, i)){ ui.kitTry = null; setMood("happy"); render(); return; }
+  ui.kitTry = {k, i}; render();
+}
+function kitBuy(){
+  const T = ui.kitTry, it = T && KITS[T.k][1].find(x => x.id === T.i); if(!it || it.price > S.coins) return;
+  S.coins -= it.price; S.owned["st_" + T.k + ":" + it.id] = true; ui.kitTry = null; log("item_bought", {item:"stone_" + T.k + ":" + it.id, price:it.price}); kitUse(T.k, it.id); setMood("wow"); toast(`${it.name} is yours!`); render();
+}
+/* treats: coins buy a real break, kept as a ticket until it is used */
+const TREATS = [{id:"t1", n:"One episode, no guilt", c:40}, {id:"t2", n:"30 minutes of gaming", c:50}, {id:"t3", n:"A coffee out", c:60}];
+const treats = () => S.treats || TREATS;
+function treatHTML(){
+  const tk = S.tickets || [];
+  return `<h2 class="sec">Treats for real life</h2><div class="card tr"><p class="sub" style="margin-top:0">Buy a break with the coins you earned. Keep the ticket and use it when you like.</p>
+    ${tk.length ? `<div class="tks">${tk.map(x => `<div class="tk"><b>${esc(x.n)}</b><button class="btn" data-act="tkuse" data-id="${x.id}">Use now</button></div>`).join("")}</div>` : ""}
+    ${treats().map(x => `<div class="set"><label>${esc(x.n)}</label><span class="trb"><button class="btn soft" data-act="trbuy" data-id="${x.id}" ${x.c > S.coins ? "disabled" : ""}><i class="coin"></i> ${x.c}</button><button class="x" data-act="trdel" data-id="${x.id}" aria-label="Remove">${I.x}</button></span></div>`).join("")}
+    <form id="trf" class="trf" autocomplete="off"><input class="field" id="trIn" placeholder="Your own treat…" enterkeyhint="done" maxlength="40"><select id="trC" class="field" aria-label="Price">${[20,40,60,100,200].map(c => `<option value="${c}" ${c === 40 ? "selected" : ""}>${c}</option>`).join("")}</select><button class="ib add" aria-label="Add treat">${I.plus}</button></form></div>`;
+}
+/* wiping moss off with a finger */
+let wiping = false;
+function wipeAt(x, y){
+  const el = document.elementFromPoint(x, y), g = el && el.closest && el.closest(".mossp"); if(!g) return;
+  S.wiped = (S.wiped || []).concat(+g.dataset.moss); g.classList.add("gone"); setTimeout(() => g.remove(), 260);
+  if(new Set(S.wiped).size >= 6) mossDone("finger");
+}
+function mossDone(how){ wiping = false; S.wiped = [0,1,2,3,4,5,6]; log("moss_wiped", {how}); document.querySelectorAll(".mossp").forEach(g => g.classList.add("gone")); save(); setTimeout(() => carveStart(null, "moss", 2), 420); }
+
+/* ---------- demo stone for tests and presentations (Admin view) ---------- */
+function demoCamp(day){
+  if(!S.camp || !S.camp.demo) S.campReal = {camp:S.camp || null, claimed:S.claimed || {}, kit:S.kit || null, carves:S.carves || []};
+  const start = addDays(today(), -(day - 1)), sim = {}, need = Array(8).fill(4), claimed = {}; let min = 0; const carves = [];
+  for(let n = 1; n < day; n++){ const w = Math.floor((n - 1) / 7), d = (n - 1) % 7, last = Math.floor((day - 1) / 7) === w && w < 8;
+    const on = w === 3 ? d < 2 : last ? d < 3 : w === 4 || w === 5 ? d < 6 : d < 5; if(!on) continue;
+    const k = addDays(start, n - 1), m = 8 + (n * 7) % 14; sim[k] = 1; min += m; carves.push({day:k, at:dparse(k).getTime() + 7e7, min:m, kind:"habit", out:"done", nudged:(n * 13) % 10 > w + 2, via:n % 2 ? "flip" : "tap"}); }
+  S.camp = {id:"demo" + day, start, need, sealed:{}, paused:{}, finished:null, demo:true, sim, simMin:min}; S.carves = carves; S.paid = S.paid || {};
+  const r = campCalc(addDays(today(), -1)); if(day > 1) r.freed.forEach((f, i) => { if(f){ S.camp.sealed[i] = f; S.paid["demo" + day + i] = 1; if(MILE[i]) claimed[i] = 1; } }); for(let i = 0; i < 9; i++) if(!S.camp.sealed[i]) delete S.paid["demo" + day + i];
+  S.claimed = claimed; S.mossBonus = null; S.wiped = []; ui.campDay = null; log("demo_set", {day}); closeSheet(true); go("stone");
+}
+function demoQuiet(){ if(!S.camp || !S.camp.demo) demoCamp(21); [1,2,3].forEach(i => delete S.camp.sim[addDays(today(), -i)]); S.mossBonus = null; S.wiped = []; log("demo_set", {quiet:3}); closeSheet(true); go("today"); }
+function demoOff(){ const b = S.campReal; if(b){ S.camp = b.camp; S.claimed = b.claimed; S.kit = b.kit; S.carves = b.carves; S.campReal = null; S.gallery = (S.gallery || []).filter(g => !g.demo); } S.mossBonus = null; S.wiped = []; closeSheet(true); go("today"); }
+
 /* ---------- toast with undo ---------- */
 let toastT = null;
 let toastFn = null;
@@ -1423,6 +1897,7 @@ const I = {
   home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 20z" fill="currentColor"/></svg>',
   cal:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="4" fill="currentColor"/><path d="M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="6" y="10" width="12" height="2.4" rx="1.2" fill="#fff"/></svg>',
   goal:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>',
+  stone:'<svg viewBox="0 0 24 24"><path d="M4 9l3-5.500 8-1.500 5 5 1.500 8-2 6.500H4L2.500 14z" fill="currentColor"/><circle cx="9.300" cy="11.500" r="1.400" fill="#fff"/><circle cx="14.700" cy="11.500" r="1.400" fill="#fff"/><path d="M9.500 15.200q2.500 2 5 0" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7.8" r="4.6" fill="currentColor"/><path d="M3.4 21.2c.6-4.8 4.1-7.7 8.6-7.7s8 2.9 8.6 7.7z" fill="currentColor"/></svg>',
   left:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   right:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -1439,7 +1914,7 @@ function shell(){
     <main class="view" id="view"></main>
     <nav class="tabbar">
       <button data-tab="today">${I.home}Today</button><button data-tab="cal">${I.cal}Calendar</button>
-      <button data-tab="goals">${I.goal}Goals</button><button data-tab="me">${I.user}Me</button>
+      <button data-tab="stone">${I.stone}Stone</button><button data-tab="goals">${I.goal}Goals</button><button data-tab="me">${I.user}Me</button>
     </nav>`;
   setMood("idle");
 }
@@ -1452,7 +1927,7 @@ function paintTop(bump){
 function render(){
   document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === ui.tab));
   const v = $("#view"), keep = document.activeElement && document.activeElement.id === "qaIn" ? $("#qaIn").value : null;
-  ({today:renderToday, cal:renderCal, goals:renderGoals, me:renderMe})[ui.tab](v);
+  ({today:renderToday, cal:renderCal, goals:renderGoals, stone:renderStone, me:renderMe})[ui.tab](v);
   if(keep != null && $("#qaIn")){ $("#qaIn").value = keep; }
   paintTop(false); save();
 }
@@ -1519,15 +1994,18 @@ function taskRow(t, showDate){
   if(t.rolledFrom && !t.done) meta.push(`<span class="tag o">Moved from ${rel(t.rolledFrom).toLowerCase() === "yesterday" ? "yesterday" : fmtShort(t.rolledFrom)}${t.rolled > 1 ? " · " + t.rolled + "×" : ""}</span>`);
   if(showDate && t.date !== today()) meta.push(`<span class="tag b">${rel(t.date)}</span>`);
   if(t.src === "voice") meta.push(`<span class="tag">Voice</span>`);
-  return `<div class="row${t.done ? " done" : ""}" data-id="${t.id}"><button class="ck" data-act="done" data-id="${t.id}" aria-label="Complete">${I.check}</button>
+  if(!t.done && t.part) meta.push(`<span class="tag g">${PARTS[t.part][0]} done</span>`);
+  if(!t.done && t.half && t.half.min) meta.push(`<span class="tag b">${t.half.min} min carved</span>`);
+  if(!t.done && t.rolled && !isStriver() && !g) meta.push(`<span class="tag g">Just ${askMin(t)} min of it today</span>`);
+  return `<div class="row${t.done ? " done" : ""}" data-id="${t.id}"><button class="ck${!t.done && t.part ? " half" : ""}" style="--p:${t.part ? PARTS[t.part][1] : 0}" data-act="done" data-id="${t.id}" data-hold="task" aria-label="Complete. Hold for a part of it.">${I.check}</button>
     <div class="rt" data-act="open" data-id="${t.id}"><div class="tt">${esc(t.title)}</div>${meta.length ? `<div class="meta">${meta.join("")}</div>` : ""}</div>
-    <span class="sz">+${Math.round((g ? R_STEP : SIZES[t.size || "m"]).xp * cfgNum("xp_mult", 1))}</span></div>`;
+    ${t.done || t.date > today() ? `<span class="sz">+${Math.round((g ? R_STEP : SIZES[t.size || "m"]).xp * cfgNum("xp_mult", 1))}</span>` : `<button class="cvb" data-act="carve" data-k="task" data-id="${t.id}" aria-label="Do it now">${CHISEL}Carve</button>`}</div>`;
 }
 function habitRow(h, day){
   const d = day || today(), on = !!h.log[d], n = diffDays(h.start, d) + 1;
-  return `<div class="row habit${on ? " done" : ""}"><button class="ck hab" data-act="habit" data-id="${h.id}" data-day="${d}" aria-label="Check habit">${I.check}</button>
+  return `<div class="row habit${on ? " done" : ""}"><button class="ck hab${!on && h.part && h.part[d] ? " half" : ""}" data-act="habit" data-id="${h.id}" data-day="${d}" ${d === today() ? 'data-hold="habit"' : ""} aria-label="Check habit. Hold for a part of it.">${I.check}</button>
     <div class="rt" data-act="habitopen" data-id="${h.id}"><div class="cue">${esc(h.anchor)}</div><div class="tt">${esc(h.title)}</div>
-    <div class="meta"><span class="tag g">Day ${n} · habit</span></div></div></div>`;
+    <div class="meta"><span class="tag g">Day ${n} · habit</span>${!on && h.part && h.part[d] ? `<span class="tag g">A little done</span>` : ""}</div></div>${!on && d === today() ? `<button class="cvb" data-act="carve" data-k="habit" data-id="${h.id}" aria-label="Do it now">${CHISEL}Carve</button>` : ""}</div>`;
 }
 function goalRow(g, compact){
   const st = goalSteps(g), dn = st.filter(s => s.done).length, t = today();
@@ -1545,23 +2023,17 @@ function emptyHTML(title, text, sugg){
 }
 
 /* ---------- Today ---------- */
-function dayCard(){
-  const t = today(), tgt = dailyTarget(), dn = doneOnDay(t), str = isStriver();
-  return `<div class="daycard"><div class="dc" data-act="explain" data-k="target"><div class="ring" style="--p:${Math.min(1, dn / tgt)}"><b>${dn}/${tgt}</b></div><span>today’s target</span></div>
-    ${str ? `<div class="dc" data-act="explain" data-k="streak"><b class="big">${streak()}</b><span>day streak</span></div>` : `<div class="dc" data-act="explain" data-k="week"><b class="big">${weekDays()}/${WEEK_GOAL}</b><span>days this week</span></div>`}
-    <div class="dc" data-act="lvl"><b class="big">${level(S.xp)}</b><span>level · next gift</span></div></div>`;
-}
 function renderToday(v){
   const t = today(), items = todayItems(), done = items.filter(x => x.done);
-  const open = items.filter(x => !x.done).sort((a,b) => (b.rolled ? 1 : 0) - (a.rolled ? 1 : 0) || ({l:0, m:1, s:2}[a.size || "m"] - {l:0, m:1, s:2}[b.size || "m"]) || (a.goalId ? 1 : 0) - (b.goalId ? 1 : 0) || a.created - b.created);
+  const open = items.filter(x => !x.done).sort((a,b) => (b.half ? 1 : 0) - (a.half ? 1 : 0) || (b.rolled ? 1 : 0) - (a.rolled ? 1 : 0) || ({l:0, m:1, s:2}[a.size || "m"] - {l:0, m:1, s:2}[b.size || "m"]) || (a.goalId ? 1 : 0) - (b.goalId ? 1 : 0) || a.created - b.created);
   const active = S.goals.filter(g => !g.done && g.start <= t);
   const upcoming = S.tasks.filter(x => !x.done && x.date > t && !x.goalId).sort((a,b) => a.date < b.date ? -1 : 1).slice(0, 3);
   let h = `<div class="title">${fmtDay(t)}</div>`;
-  if(S.profile) h += dayCard();
+  if(S.profile) h += heroCard();
   const msg = S.inbox.filter(m => !m.dismissed).pop();
   if(msg) h += `<div class="ask" style="margin:6px 0 4px;background:var(--goldL);border-color:#F5DFA0"><p><b>From the Chisel team</b><br>${esc(msg.text)}</p><button class="btn ghost" data-act="msgok" data-id="${msg.id}">OK</button></div>`;
-  if(S.restCard === t) h += `<div class="ask" style="background:var(--greenL);border-color:#BDE8D4"><p><b>Rest day used</b><br>Nothing got done yesterday, and that’s fine. Your week still counts.</p><button class="btn ghost" data-act="restok">OK</button></div>`;
-  if(S.makeup && S.makeup.day === t && !S.makeup.done) h += `<div class="ask" style="background:#FFF0E0;border-color:#F8D3A8"><p><b>Make-up challenge</b><br>You missed yesterday. Finish ${S.makeup.need} today to keep your ${S.makeup.streak}-day streak.</p><span class="tag o" style="font-size:14px">${doneOnDay(t)}/${S.makeup.need}</span></div>`;
+  if(S.restCard === t && !mossy()) h += `<div class="ask" style="background:var(--greenL);border-color:#BDE8D4"><p><b>Rest day.</b> Your week is still on.</p><button class="btn ghost" data-act="restok">OK</button></div>`;
+  if(S.skipAsk && S.skipAsk.day === t && isStriver()) h += `<div class="ask" style="background:#FFF0E0;border-color:#F8D3A8"><p><b>Keep your ${S.skipAsk.streak}-day streak?</b><br>${S.skipAsk.days.length > 1 ? "Two quiet days" : "Yesterday was quiet"}. You have ${skipsLeft()} skip day${skipsLeft() === 1 ? "" : "s"} this week.</p><button class="btn" data-act="skipuse">Spend ${S.skipAsk.days.length}</button><button class="btn ghost" data-act="skipno">No</button></div>`;
   h += qaHTML("Add a task… try “call mom tomorrow”");
   if(S.habits.length) h += `<h2 class="sec">Habit</h2><div class="list">${S.habits.map(x => habitRow(x)).join("")}</div>`;
   h += `<h2 class="sec">Today${open.length ? ` · ${open.length} open` : ""}</h2>`;
@@ -1569,7 +2041,7 @@ function renderToday(v){
   else if(!open.length) h += `<div class="card" style="text-align:center;color:var(--mute)"><b style="color:var(--ink)">All done for today</b><br>Add more above, or enjoy the rest of your day.</div>`;
   else h += `<div class="list">${open.map(x => taskRow(x)).join("")}</div>`;
   if(done.length) h += `<button class="more" data-act="toggledone">${ui.showDone ? "Hide" : "Show"} ${done.length} done today</button>${ui.showDone ? `<div class="list">${done.map(x => taskRow(x)).join("")}</div>` : ""}`;
-  if(native && !S.settings.asked && sess.first) h += `<div class="ask"><p><b>Want Chip’s nudges?</b><br>Up to 3 a day, at the times you usually get things done. Fewer if you ignore them.</p><button class="btn" data-act="notifyes">Yes</button><button class="btn ghost" data-act="notifno">Not now</button></div>`;
+  if(native && !S.settings.asked && sess.first) h += `<div class="ask"><p><b>Want Chip’s nudges?</b><br>Up to 3 a day, at the times you usually get things done. Fewer if you ignore them, and none while you carve.</p><button class="btn" data-act="notifyes">Yes</button><button class="btn ghost" data-act="notifno">Not now</button></div>`;
   if(active.length) h += `<h2 class="sec">Ongoing goals <button data-act="tab" data-tab="goals">All goals</button></h2><div class="list">${active.map(g => goalRow(g, true)).join("")}</div>`;
   if(upcoming.length) h += `<h2 class="sec">Coming up</h2><div class="list">${upcoming.map(x => taskRow(x, true)).join("")}</div>`;
   v.innerHTML = h; qaPreview();
@@ -1672,8 +2144,8 @@ function renderMe(v){
     ${metricRow("Doing more or less", m.trend === "up" ? "More" : m.trend === "down" ? "Less" : "Steady", m.trend === "up" ? 90 : m.trend === "down" ? 25 : 55)}
     ${metricRow("Big goals and their steps", m.goalsActive ? `${m.goalsActive} · ${m.goalRate == null ? "–" : m.goalRate + "% steps"}` : "none", m.goalsActive ? (m.goalRate == null ? 50 : m.goalRate) : null)}
     <div class="lab">So Chisel gives you</div>
-    <div class="adapt"><span><b>Daily target</b>${dailyTarget()} ${str ? "(your best + 1)" : "(kept small)"}</span><span><b>Streak rule</b>${str ? "Daily streak" : `${WEEK_GOAL} of 7 days`}</span>
-      <span><b>Missed a day</b>${str ? "Make-up challenge" : "Automatic rest day"}</span><span><b>Rewards</b>${str ? "Best-day bonus" : "Small surprises"}</span><span><b>Nudge tone</b>${str ? "Straight, a challenge" : "Encouraging"}</span><span><b>Usual time</b>${fmtHour(M.hour)}</span></div>
+    <div class="adapt"><span><b>Daily target</b>${dailyTarget()} ${str ? "(your best + 1)" : "(kept small)"}</span><span><b>Week goal</b>${str ? "7 of 7, 2 skip days" : "4 of 7 days"}</span><span><b>Carving block</b>${blockLen()} min${str ? "" : ", grows slowly"}</span><span><b>Put-off task</b>${str ? "Same size, first in line" : "Comes back smaller"}</span>
+      <span><b>Missed a day</b>${str ? "You spend a skip day" : "Forgiven by itself"}</span><span><b>Rewards</b>${str ? "Bigger, for full weeks" : "Small and often"}</span><span><b>Nudge tone</b>${str ? "Straight, a challenge" : "Encouraging"}</span><span><b>Usual time</b>${fmtHour(M.hour)}</span></div>
     ${M.manual != null ? `<button class="btn soft" data-act="profauto" style="margin-top:10px">Let Chisel decide again</button>` : ""}</div>`;
   h += `<h2 class="sec">Habit</h2>${S.habits.length ? `<div class="list">${S.habits.map(x => habitRow(x)).join("")}</div>` : `<div class="card">No habit yet.</div>`}`;
   const recent = S.nlog.filter(n => n.logged).slice(-5).reverse();
@@ -1682,11 +2154,12 @@ function renderMe(v){
     <div class="set"><label>Habit reminder time</label><input type="time" id="nTime" value="${S.settings.remind}"></div>
     ${recent.length ? `<div class="lab">Recent nudges and why</div>${recent.map(n => `<div class="nrow"><b>${esc(n.title)}</b><small>${new Date(n.at).toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"})} · ${n.opened ? "opened" : "not opened"}</small><span>Why: ${esc(n.why)}.</span></div>`).join("")}` : ""}</div>`;
   h += `<h2 class="sec">Settings</h2><div class="card" style="padding:4px 14px">
+    <div class="set"><label>Flip to carve<small>Phone face down on Today or Stone starts carving</small></label><input type="checkbox" class="sw" id="flipOn" ${S.settings.flip !== false ? "checked" : ""}></div>
     <div class="set"><label>Share usage data<small>Anonymous taps and events, never your task texts</small></label><input type="checkbox" class="sw" id="shareOn" ${S.settings.share ? "checked" : ""}></div>
     <div class="set"><label>Admin view<small>Events and key-result checks for this device</small></label><button class="btn soft" data-act="admin">Open</button></div>
     <div class="set"><label>Replay onboarding<small>Your tasks stay</small></label><button class="btn soft" data-act="reob">Replay</button></div>
     <div class="set"><label>Erase everything<small>Can’t be undone</small></label><button class="btn red" data-act="wipe">Erase</button></div></div>
-    <p class="sub" style="text-align:center;margin-top:14px">Chisel MVP ${VERSION} · OKR 2 build</p>`;
+    <p class="sub" style="text-align:center;margin-top:14px">Chisel MVP ${VERSION} · the 60-day stone</p>`;
   v.innerHTML = h;
 }
 
@@ -1703,7 +2176,7 @@ function openSheet(html){
 function closeSheet(now){
   const sc = $("#scrim"), sh = $("#sheet"); if(!sh) return; sheetOpen = false;
   if(now){ sc && sc.remove(); sh.remove(); return; }
-  sc.classList.remove("show"); sh.classList.remove("show"); setTimeout(() => { sc.remove(); sh.remove(); }, 260);
+  sc.classList.remove("show"); sh.classList.remove("show"); setTimeout(() => { sc.remove(); sh.remove(); nextSheet(); }, 260);
   render();
 }
 function taskSheet(t){
@@ -1713,8 +2186,9 @@ function taskSheet(t){
     <div class="lab">When & where</div><input class="field" id="sPlan" value="${esc(t.plan || "")}" placeholder="e.g. 8 pm at my desk (optional)" style="font-size:15px">
     <div class="lab">Day</div><div class="chips" style="margin-top:0"><button data-act="sday" data-d="${today()}" class="${t.date === today() ? "on" : ""}">Today</button><button data-act="sday" data-d="${addDays(today(),1)}" class="${t.date === addDays(today(),1) ? "on" : ""}">Tomorrow</button><button data-act="sday" data-d="${addDays(weekStart(today()),7)}">Next week</button><input type="date" id="sDate" value="${t.date}" class="field" style="width:auto;padding:6px 8px;font-size:14px"></div>
     ${g ? "" : `<div class="lab">Too big?</div><div class="chips" style="margin-top:0"><button data-act="split" data-n="0">Split · all today</button><button data-act="split" data-n="3">Split · over 3 days</button><button data-act="split" data-n="7">Split · over a week</button></div>`}
-    <div class="acts"><button class="btn wide" data-act="sdone">${t.done ? "Mark as not done" : "Mark as done"}</button><button class="btn red" data-act="sdel">Delete</button><button class="btn ghost" data-act="sclose">Close</button></div>`);
-  sheetCtx = {kind:"task", id:t.id};
+    ${t.done ? "" : `<div class="lab">How much is done?</div><div class="parts"><button data-act="part" data-n="1" class="${t.part === 1 ? "on" : ""}"><i style="--p:.25"></i>A little</button><button data-act="part" data-n="2" class="${t.part === 2 ? "on" : ""}"><i style="--p:.5"></i>Half</button><button data-act="part" data-n="4"><i style="--p:1"></i>All of it</button></div>`}
+    <div class="acts">${t.done ? `<button class="btn wide" data-act="sdone">Mark as not done</button>` : `<button class="btn wide" data-act="carve" data-k="task" data-id="${t.id}">${CHISEL} Do it now, together</button>`}<button class="btn red" data-act="sdel">Delete</button><button class="btn ghost" data-act="sclose">Close</button></div>`);
+  sheetCtx = {kind:"task", id:t.id, what:"task"};
   $("#sTitle").addEventListener("change", e => { const v = e.target.value.trim(); if(v){ t.title = v; save(); } });
   $("#sPlan").addEventListener("change", e => { const v = e.target.value.trim(); if(v) t.plan = v; else delete t.plan; log("when_where_set", {id:t.id, has:!!v}); save(); });
   $("#sDate").addEventListener("change", e => { if(e.target.value){ t.date = e.target.value; delete t.rolledFrom; save(); taskSheet(t); } });
@@ -1756,10 +2230,13 @@ function adminSheet(){
   const extra = Object.keys(cnt).filter(k => !CORE.includes(k)).sort();
   const ago = at => { if(!at) return "never"; const s = (Date.now() - at)/1000; return s < 60 ? "just now" : s < 3600 ? Math.round(s/60) + " min ago" : s < 86400 ? Math.round(s/3600) + " h ago" : Math.round(s/86400) + " d ago"; };
   openSheet(`<h3>Admin view · this device</h3>
-    <div class="lab">OKR 2 checks</div>
+    <div class="lab">Demo stone</div><div class="krbox">Jump to a day to test or present the camp. Your real stone is kept and comes back with “My real stone”. One effort today frees the next piece.<div class="demo">${[1,7,21,35,56,60].map(d => `<button class="btn soft" data-act="demo" data-d="${d}">Day ${d}</button>`).join("")}<button class="btn soft" data-act="demoquiet">3 quiet days</button>${S.camp && S.camp.demo ? `<button class="btn" data-act="demooff">My real stone</button>` : ""}</div></div>
+    <div class="lab">OKR 2 and 3 checks</div>
+    <div class="krbox"><b>Carving</b> ${(S.carves || []).length} carvings, ${(S.carves || []).reduce((a, x) => a + x.min, 0)} minutes · by flip ${(S.carves || []).filter(x => x.via === "flip").length} · without a nudge ${(S.carves || []).filter(x => !x.nudged).length} · coins from minutes today ${(S.cvc && S.cvc[today()]) || 0}/${COIN_CAP} · tilt sensor ${motionOk ? "works" : "no signal yet"}</div>
+    <div class="krbox"><b>Camp</b> ${(() => { const r = S.camp && campCalc(); return r ? `day ${r.n}, pieces ${r.total}/8, waiting ${r.waiting.length}, week ${r.w + 1}, block ${blockLen()} min, nudges ${nudgeCap()} a day${S.camp.finished ? ", finished" : ""}` : "not started"; })()}</div>
     <div class="krbox"><b>KR1</b> User model: ${styleName(S.model.score)} (${S.model.score}; answers ${S.model.onb}, behaviour ${S.model.beh ?? "–"}, weight ${Math.round(S.model.w * 100)}%${S.model.manual != null ? ", set by hand" : ""}) · usual time ${fmtHour(S.model.hour)} · nudges ignored ${S.model.ignoreRate == null ? "none sent yet" : S.model.ignoreRate + "% (" + S.model.ignoredInRow + " in a row)"} · archetype slot ${Object.keys(S.model.archetype || {}).length ? "filled" : "empty, filled by OKR 3"}</div>
     <div class="krbox"><b>KR2</b> Cap ${nudgeCap()} a day. Planned: ${S.nlog.filter(n => !n.logged).map(n => `${new Date(n.at).toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"})} ${n.sit}`).join(", ") || (native ? (S.settings.notif ? "none" : "nudges are off") : "only in the installed app")}</div>
-    <div class="krbox"><b>KR3</b> ${isStriver() ? "Striver" : "Starter"} set-up: target ${dailyTarget()}, ${isStriver() ? `daily streak ${streak()}` : `${weekDays()}/${WEEK_GOAL} days this week`}, missed day → ${isStriver() ? "make-up challenge" : "rest day"}, rewards → ${isStriver() ? "best-day bonus" : "surprises"}, tone → ${isStriver() ? "challenge" : "encouraging"}</div>
+    <div class="krbox"><b>KR3</b> ${isStriver() ? "Striver" : "Starter"} set-up: target ${dailyTarget()}, ${isStriver() ? `streak ${streak()}, ${skipsLeft()} skip days left` : `${weekDays()}/${weekGoal()} days this week`}, missed day → ${isStriver() ? "spend a skip day" : "forgiven"}, rewards → ${isStriver() ? "full-week chest" : "surprises"}, block ${blockLen()} min, tone → ${isStriver() ? "challenge" : "encouraging"}</div>
     <div class="krbox"><b>KR4</b> ${Object.keys(NOTE).length} situations × 2 tones = ${Object.keys(NOTE).length * 2} messages, each with a “Why this”: ${Object.keys(NOTE).join(", ")}</div>
     <div class="lab">OKR 1 checks</div>
     <div class="krbox"><b>KR1</b> Open → first finished thing: median ${secs(med(firsts.map(e => e.d.ms)))}, ${med(firsts.map(e => e.d.taps)) ?? "–"} taps (${firsts.length} session${firsts.length === 1 ? "" : "s"}). Last: ${firsts.length ? `${secs(firsts[firsts.length-1].d.ms)}, ${firsts[firsts.length-1].d.taps} taps` : "–"}</div>
@@ -1811,7 +2288,7 @@ function obRender(){
       <div class="preview" id="obPrev">${esc(ob.anchor)}, I’ll <b>${esc((ob.custom || ob.habit).replace(/^./, c => c.toLowerCase()))}</b>.</div>
       <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>Your style</span><span style="color:var(--blue2)">${profLabel(sc)}</span></div>
       <input type="range" class="slider" min="0" max="100" value="${sc}" disabled style="margin-top:8px"><div class="ends"><span>Starter</span><span>Striver</span></div></div>
-      <button class="btn wide" data-ob="finish">Start with this habit</button>`;
+      <button class="btn wide" data-ob="finish" data-c="1">Start my 60 days with this habit</button><button class="btn ghost wide" data-ob="finish">Just the task list for now</button>`;
   }
   el.innerHTML = h + `</div>`;
   const nm = $("#obName"); if(nm) nm.addEventListener("input", e => { ob.name = e.target.value; });
@@ -1833,7 +2310,7 @@ function obClick(b){
     else { S.habits[0].title = title; S.habits[0].anchor = ob.anchor; }
     log("onboarding_done", {ms:Date.now() - ob.t0, screens:5, score, habit:true, replay});
     $("#ob").remove(); ob = null; sess.start = Date.now(); sess.taps = 0; sess.first = false;
-    computeModel(); notifSoon(); shell(); go("today"); say(`Welcome${S.profile.name ? ", " + S.profile.name : ""}! Check off your habit to get your first win.`, true);
+    computeModel(); if(b.dataset.c && !campOn()) joinCamp("onboarding"); notifSoon(); shell(); go("today"); say(`Welcome${S.profile.name ? ", " + S.profile.name : ""}! Check off your habit to get your first win.`, true);
   }
 }
 
@@ -1872,27 +2349,31 @@ function voiceAdd(txt, tg){
 /* Each situation: title/body for a Starter (s) and a Striver (v), and why it was sent. */
 const NOTE = {
   habit:   {s:["{habit}", "{anchor}. Small and easy: one tap on Done and it counts."], v:["{habit}", "{anchor}. Day {hday}, don’t break the chain."], why:"your habit isn’t checked yet today"},
-  morning: {s:["Good morning", "{n} thing{ns} today. Start with “{first}”, it’s a small one."], v:["Today’s plan", "{n} on the list, target {target}. First up: “{first}”."], why:"you have tasks planned for today"},
+  morning: {s:["Good morning", "{n} thing{ns} today. Start with “{first}”."], v:["Today’s plan", "{n} on the list, target {target}. First up: “{first}”."], why:"you have tasks planned for today"},
   evening: {s:["Still time today", "{left} thing{ls} left. Even one counts."], v:["{left} to go", "You’re at {done}/{target}. Close the gap tonight."], why:"today’s tasks are still open around the time you usually finish things"},
   rolled:  {s:["Moved to today", "“{first}” moved over from yesterday. Try just 2 minutes of it?"], v:["Carried over", "“{first}” slipped yesterday. Knock it out first."], why:"a task moved over from yesterday"},
   step:    {s:["A small step for {goal}", "Today’s step: “{step}”."], v:["{goal}", "Step {si}/{sn} is due today: “{step}”."], why:"a step of one of your goals is planned for today"},
   deadline:{s:["{goal} ends {when}", "{sleft} step{sls} left. One today keeps it easy."], v:["{goal}: deadline {when}", "{sleft} step{sls} to go. Finish strong."], why:"one of your goals ends within 2 days"},
-  missed:  {s:["Fresh start", "Yesterday was a rest day, no problem. One small thing today?"], v:["Make-up challenge", "Finish {need} today to keep your {streak}-day streak."], why:"nothing got done yesterday"},
+  missed:  {s:["Fresh start", "Yesterday was a rest day, no problem. One small thing today?"], v:["Yesterday was quiet", "Spend a skip day or carve {need} minutes today. Your {streak}-day streak is still there."], why:"nothing got done yesterday"},
+  unfinished:{s:["{piece} is still in the stone", "“{task}” is half carved. {ask} minutes?"], v:["{piece} is still in the stone", "“{task}” is waiting. {ask} minutes on it."], why:"you left something half done"},
   week:    {s:["Almost there", "{week}/{wgoal} days this week. One thing today gets you closer."], v:["{streak}-day streak", "Finish one thing today to keep it alive."], why:"your weekly goal or streak needs one thing today"},
-  comeback:{s:["Whenever you’re ready", "One tiny task is enough to start again."], v:["Back to it?", "Your best day was {best} things. Start with one."], why:"you haven’t opened Chisel for 2 days"},
+  comeback:{s:["Some moss grew on your stone", "Two minutes wipes it off. Nothing is lost."], v:["Moss on your stone", "Wipe it off with 2 minutes. Everything you carved is still there."], why:"you haven’t opened Chisel for 2 days"},
   level:   {s:["So close", "One more task and Chip reaches level {lv}."], v:["Level {lv} in reach", "{xpleft} XP to go. One Medium task does it."], why:"you’re close to the next level"}
 };
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] != null ? v[k] : "");
 const at = (day, h) => { const d = dparse(day); d.setHours(Math.floor(h), Math.round((h % 1) * 60), 0, 0); return d; };
-function nudgeCap(){ const c = Math.round(cfgNum("notif_cap", 3)); return (S.model && S.model.ignoredInRow >= 3) ? 1 : Math.max(1, Math.min(5, c)); }
+function nudgeCap(){ const cr = campOn() ? campCalc() : null; if(cr && cr.n >= 57) return 0; if(cr && cr.w >= 5) return 1; const c = Math.round(cfgNum("notif_cap", 3)); return (S.model && S.model.ignoredInRow >= 3) ? 1 : Math.max(1, Math.min(5, c)); }
 function candidates(day){
   const t = today(), M = S.model || {}, str = isStriver(), tone = str ? "v" : "s", out = [];
   const hourL = Math.max(10, Math.min(22, M.hour != null ? M.hour : 19)), [rh, rm] = S.settings.remind.split(":").map(Number);
   const open = S.tasks.filter(x => !x.done && (x.date === day || (day > t && x.date === t && !x.goalId))), plain = open.filter(x => !x.goalId);
   const add = (sit, hour, vals, extra) => { const N = NOTE[sit], [ti, bo] = N[tone]; out.push({sit, at:at(day, hour), title:fill(ti, vals).slice(0, 60), body:fill(bo, vals).slice(0, 160), why:N.why, extra:extra || {}}); };
+  if(paused(day)) return out;
+  const hf = S.tasks.find(x => !x.done && x.half && diffDays(x.half.day, day) >= 1 && diffDays(x.half.day, day) <= 2);          /* two calls, then silence */
+  if(hf){ const r = campOn() ? campCalc() : null; add("unfinished", Math.min(21.5, hourL), {piece:r && r.cur >= 0 ? PSHORT[r.cur].replace(/^y/, "Y") : "A piece", task:hf.title, ask:isStriver() ? askMin(hf) : Math.min(askMin(hf), blockLen())}, {task:hf.id}); }
   const h = S.habits[0];
   if(h && !h.log[day]) add("habit", rh + rm / 60, {habit:h.title, anchor:h.anchor, hday:diffDays(h.start, day) + 1}, {hid:h.id});
-  if(day > t && doneOnDay(t) === 0 && S.profile){ const st = streakFrom(addDays(t, -1)); add("missed", 9, {need:Math.max(2, Math.min(6, dailyTarget())), streak:st}); }
+  if(day > t && doneOnDay(t) === 0 && S.profile){ const st = streakFrom(addDays(t, -1)); add("missed", 9, {need:blockLen(), streak:st}); }
   if(open.length) add("morning", 9, {n:open.length, ns:open.length > 1 ? "s" : "", first:(plain[0] || open[0]).title, target:dailyTarget()}, open.length === 1 ? {task:open[0].id} : {});
   const rolledT = open.filter(x => x.rolledFrom && !x.goalId)[0];
   if(day === t && rolledT) add("rolled", 11, {first:rolledT.title}, {task:rolledT.id});
@@ -1902,16 +2383,16 @@ function candidates(day){
   if(dg){ const left = goalSteps(dg).filter(x => !x.done).length; if(left) add("deadline", 17.5, {goal:dg.title, when:dg.end === day ? "today" : rel(dg.end).toLowerCase() === "tomorrow" ? "tomorrow" : fmtDay(dg.end), sleft:left, sls:left > 1 ? "s" : ""}); }
   if(open.length) add("evening", hourL, {left:open.length, ls:open.length > 1 ? "s" : "", done:day === t ? doneOnDay(t) : 0, target:dailyTarget()}, open.length === 1 ? {task:open[0].id} : {});
   const wk = weekDays(), sk = streak();
-  if(str ? sk >= 2 : (wk < WEEK_GOAL && wk >= 1)) if(day === t ? doneOnDay(t) === 0 : true) add("week", Math.min(21.5, hourL + 1.5), {week:wk, wgoal:WEEK_GOAL, streak:sk});
+  if(str ? sk >= 2 : (wk < weekGoal() && wk >= 1)) if(day === t ? doneOnDay(t) === 0 : true) add("week", Math.min(21.5, hourL + 1.5), {week:wk, wgoal:weekGoal(), streak:sk});
   const need = lvlNeed(level(S.xp)) - S.xp;
   if(need <= 20 && day === t) add("level", Math.max(hourL - 1, 12), {lv:level(S.xp) + 1, xpleft:need});
   return out;
 }
 function planNudges(){
-  const now = Date.now(), t = today(), cap = nudgeCap(), plan = [];
+  const now = Date.now() + (S.carving ? 2 * 36e5 : 0), t = today(), cap = nudgeCap(), plan = [];     /* nothing in the next 2 hours while carving */
   for(const day of [t, addDays(t, 1)]){
     const c = candidates(day).filter(n => n.at.getTime() > now + 5*60000).sort((a, b) => a.at - b.at), chosen = [];
-    const prio = ["missed","habit","rolled","step","deadline","evening","morning","week","level"];
+    const prio = ["unfinished","missed","habit","rolled","step","deadline","evening","morning","week","level"];
     c.sort((a, b) => prio.indexOf(a.sit) - prio.indexOf(b.sit));
     for(const n of c){ if(chosen.length >= cap) break; if(chosen.some(x => Math.abs(x.at - n.at) < 90*60000)) continue; chosen.push(n); }
     plan.push(...chosen.sort((a, b) => a.at - b.at));
@@ -1940,7 +2421,7 @@ async function notifSync(ask){
     plan.forEach((n, i) => {
       const id = 900 + i, act = n.extra.hid ? "habit" : n.extra.task ? "task" : undefined;
       list.push({id, title:n.title, body:n.body, largeBody:n.body + "\n\nWhy this: " + n.why + ".", schedule:{at:n.at, allowWhileIdle:true}, actionTypeId:act,
-        extra:Object.assign({sit:n.sit, why:n.why, day:dkey(n.at)}, n.extra), smallIcon:"ic_stat_chip", iconColor:"#1E7BD8", largeIcon:"chip_large"});
+        extra:Object.assign({sit:n.sit, why:n.why, day:dkey(n.at)}, n.extra), smallIcon:"ic_stat_chip", iconColor:"#1E7BD8", largeIcon:(n.sit === "unfinished" || n.sit === "comeback") ? `stone_${campOn() ? Math.min(8, campCalc().freed.findIndex(f => !f) < 0 ? 8 : campCalc().total) : 0}` : "chip_large"});
       S.nlog.push({id, at:n.at.getTime(), sit:n.sit, title:n.title, why:n.why, logged:false, opened:false});
     });
     if(list.length) await LN.schedule({notifications:list});
@@ -1955,10 +2436,11 @@ function notifListeners(){
     LN.addListener("localNotificationReceived", n => { const s = S.nlog.find(x => x.id === n.id && !x.logged); if(s){ s.logged = true; log("notification_sent", {id:n.id, sit:s.sit}); } });
     LN.addListener("localNotificationActionPerformed", ev => {
       const n = ev.notification || {}, ex = n.extra || {};
-      const s = S.nlog.slice().reverse().find(x => x.id === n.id); if(s){ if(!s.logged){ s.logged = true; log("notification_sent", {id:n.id, sit:s.sit}, s.at); } s.opened = true; }
+      const s = S.nlog.slice().reverse().find(x => x.id === n.id); if(s){ if(!s.logged){ s.logged = true; log("notification_sent", {id:n.id, sit:s.sit}, s.at); } s.opened = true; s.openedAt = Date.now(); }
       log("notification_opened", {id:n.id, action:ev.actionId, sit:ex.sit});
       if(ev.actionId === "done" && ex.hid){ const h = byId(S.habits, ex.hid); if(h && !h.log[ex.day]){ h.log[ex.day] = Date.now(); S.xp += R_HABIT.xp; S.coins += R_HABIT.c; log("habit_checked", {id:h.id, day:diffDays(h.start, ex.day) + 1, from:"notification"}); toast(`${h.title} ✓ from the notification`); } }
-      if(ev.actionId === "done" && ex.task){ const t = byId(S.tasks, ex.task); if(t && !t.done){ t.done = true; t.doneAt = Date.now(); t.doneDay = today(); const r = SIZES[t.size || "m"]; S.xp += r.xp; S.coins += r.c; t.reward = Object.assign({fixed:true}, r); log("task_completed", {id:t.id, step:!!t.goalId, size:t.size, from:"notification"}); toast(`Done: ${t.title}`); } }
+      if(ev.actionId === "done" && ex.task){ const t = byId(S.tasks, ex.task); if(t && !t.done){ t.done = true; t.doneAt = Date.now(); t.doneDay = today(); const r = restOf(t.goalId ? R_STEP : SIZES[t.size || "m"], t.paid); S.xp += r.xp; S.coins += r.c; t.reward = Object.assign({fixed:true}, r); log("task_completed", {id:t.id, step:!!t.goalId, size:t.size, from:"notification"}); delete t.half; toast(`Done: ${t.title}`); } }
+      if(ev.actionId === "done") campCheck();
       computeModel();
       if(document.querySelector("#view")){ render(); if(ex.why){ setMood("happy"); say(`I nudged you because ${ex.why}.`); } }
       notifSoon();
@@ -1978,6 +2460,31 @@ document.addEventListener("click", e => {
   const a = b.dataset.act, id = b.dataset.id;
   switch(a){
     case "chip": { const tl = Array.isArray(S.cfg.tips) && S.cfg.tips.length ? S.cfg.tips : TIPS; setMood("happy"); say(String(tl[tipI++ % tl.length]).slice(0, 200)); break; }
+    case "carve": { const k = b.dataset.k, ref = k ? {kind:k, id} : null; const hb = k === "habit"; carveStart(ref, "tap", hb ? Math.min(5, blockLen()) : 0); break; }
+    case "cvstop": cvPause(); break;
+    case "cvgo": cvResume(); break;
+    case "cvout": carveEnd(b.dataset.o); break;
+    case "cvnext": { const l = carveList(), c = S.carving, i = l.findIndex(x => x.kind === c.kind && (x.id || null) === c.id), nx = l[(i + 1) % l.length], it = refItem(nx); c.kind = nx.kind; c.id = nx.id || null; c.ask = nx.kind === "task" && it && !isStriver() ? Math.min(askMin(it), blockLen()) : blockLen(); save(); cvPaint(); break; }
+    case "part": { const w = sheetCtx.what, i = sheetCtx.id; closeSheet(); setTimeout(() => markPart(w, i, +b.dataset.n, document.querySelector(`[data-id="${i}"].ck`)), 280); break; }
+    case "campjoin": joinCamp(ui.tab); render(); notifSoon(); break;
+    case "campnew": closeSheet(true); S.camp = null; joinCamp("again"); ui.campDay = null; go("stone"); break;
+    case "campkeep": log("camp_keep"); closeSheet(); say("Good. The habit is yours now, I’m just the stone."); break;
+    case "replay": replay(); break;
+    case "mosswipe": mossDone("button"); break;
+    case "kittab": ui.kit = b.dataset.k; ui.kitTry = null; render(); break;
+    case "kitpick": kitPick(b.dataset.k, b.dataset.i); break;
+    case "kitbuy": kitBuy(); break;
+    case "kitcancel": ui.kitTry = null; render(); break;
+    case "kituse": kitUse(b.dataset.k, b.dataset.i); if(sheetOpen) closeSheet(); else render(); setMood("wow"); break;
+    case "trbuy": { const x = treats().find(y => y.id === id); if(!x || x.c > S.coins) break; S.coins -= x.c; const tk = {id:uid(), n:x.n, c:x.c, at:Date.now()}; S.tickets = (S.tickets || []).concat(tk); log("treat_bought", {price:x.c}); undoFn = () => { S.coins += x.c; S.tickets = S.tickets.filter(y => y !== tk); render(); }; toast(`Ticket saved: ${x.n}`, true); render(); break; }
+    case "tkuse": { const x = (S.tickets || []).find(y => y.id === id); if(!x) break; S.tickets = S.tickets.filter(y => y !== x); log("treat_used", {price:x.c}); setMood("happy"); say("Enjoy it. You earned it."); undoFn = () => { S.tickets.push(x); render(); }; toast(`Enjoy: ${x.n}`, true); render(); break; }
+    case "trdel": { const old = treats(); S.treats = old.filter(y => y.id !== id); undoFn = () => { S.treats = old; render(); }; toast("Treat removed", true); render(); break; }
+    case "cover": { const c = S.camp, t = today(); if(!campOn() || paused(t)) break; if(Object.keys(c.paused || {}).length >= 7){ toast("All 7 covers are used."); break; } if(S.coins < 20){ toast(`You need ${20 - S.coins} more coins.`); break; } S.coins -= 20; c.paused = c.paused || {}; c.paused[t] = 1; log("stone_covered"); undoFn = () => { delete c.paused[t]; S.coins += 20; render(); }; toast("Covered for today. See you tomorrow.", true); notifSoon(); render(); break; }
+    case "skipuse": { const q = S.skipAsk; if(q){ S.skips = (S.skips || []).concat(q.days).slice(-60); S.skipAsk = null; log("skip_day_used", {n:q.days.length}); setMood("happy"); say("Spent. Your streak goes on."); } render(); break; }
+    case "skipno": S.skipAsk = null; log("skip_declined"); render(); break;
+    case "demo": demoCamp(+b.dataset.d); break;
+    case "demoquiet": demoQuiet(); break;
+    case "demooff": demoOff(); break;
     case "done": { const t = byId(S.tasks, id); if(t){ completeTask(t, b); if(sheetOpen && sheetCtx && sheetCtx.kind === "goal"){ const g = byId(S.goals, sheetCtx.id); if(g) goalSheet(g); } } break; }
     case "open": { const t = byId(S.tasks, id); if(t) taskSheet(t); break; }
     case "habit": { const h = byId(S.habits, id); if(h) toggleHabit(h, b, b.dataset.day); break; }
@@ -1996,7 +2503,7 @@ document.addEventListener("click", e => {
     case "wcancel": ui.tryOn = null; setMood("idle"); render(); break;
     case "wear": wear(b.dataset.i); closeSheet(); break;
     case "lvl": { const L = level(S.xp); toast(`Level ${L} · ${lvlNeed(L) - S.xp} XP to level ${L + 1}: +${lvlCoins(L + 1)} coins${(() => { const n = unlocksAt(L + 1).map(u => u.it.name).concat(LEVEL_GIFTS[L + 1] ? [giftName(LEVEL_GIFTS[L + 1])] : []); return n.length ? " and " + n.join(", ") : ""; })()}`); break; }
-    case "explain": { const k = b.dataset.k; toast(k === "target" ? (isStriver() ? `Target ${dailyTarget()}: your best recent day + 1.` : `Target ${dailyTarget()}: kept small on purpose. Finishing beats overloading.`) : k === "streak" ? "Days in a row with at least one thing done. Miss one? A make-up challenge can save it." : `Days this week with at least one thing done. ${WEEK_GOAL} of 7 is the goal; a missed day becomes a rest day.`); break; }
+    case "explain": { const k = b.dataset.k; toast(k === "target" ? (isStriver() ? `Target ${dailyTarget()}: your best recent day + 1.` : `Target ${dailyTarget()}: kept small on purpose. Finishing beats overloading.`) : k === "streak" ? "Days in a row with some effort. Two skip days a week keep it alive." : `Weeks in a row with ${weekGoal()} days of effort. A missed day doesn’t break it.`); break; }
     case "restok": S.restCard = null; render(); break;
     case "profauto": S.profile.manual = null; computeModel(); log("profile_auto"); render(); notifSoon(); break;
     case "msgok": { const m = S.inbox.find(x => String(x.id) === String(id)); if(m){ m.dismissed = true; log("message_dismissed", {id:m.id}); } render(); break; }
@@ -2031,15 +2538,18 @@ document.addEventListener("click", e => {
 document.addEventListener("submit", e => {
   if(e.target.id === "qa"){ e.preventDefault(); qaSubmit(false); }
   else if(e.target.id === "ng"){ e.preventDefault(); goalSubmit(); }
+  else if(e.target.id === "trf"){ e.preventDefault(); const v = $("#trIn").value.trim(); if(!v) return; S.treats = treats().concat({id:uid(), n:v.slice(0, 40), c:+$("#trC").value}); log("treat_added", {price:+$("#trC").value}); render(); }
 });
 document.addEventListener("input", e => {
   if(e.target.id === "qaIn") qaPreview();
+  if(e.target.id === "cday"){ const n = +e.target.value, mx = +e.target.max; ui.campDay = n === mx ? null : n; const d = dayAt(n), r = campCalc(d), live = n === mx; $("#cdl").textContent = live ? "Today" : "Day " + n; $("#pst").innerHTML = live ? figure({mood:S.camp.finished ? "happy" : "idle"}) : figure({day:d, eyes:!!r.freed[2]}); }
   if(e.target.id === "prof"){ S.profile = S.profile || {}; S.profile.manual = +e.target.value; computeModel(); const lb = e.target.closest(".card").querySelector("b"); if(lb) lb.textContent = styleName(+e.target.value); save(); }
 });
 document.addEventListener("change", e => {
   if(e.target.id === "ngEnd"){ ui.goalEnd = e.target.value; render(); }
   if(e.target.id === "ngSplit" || e.target.id === "rsplit"){ ui.goalSplit = e.target.checked; qaPreview(); }
   if(e.target.id === "nOn"){ if(e.target.checked) notifSync(true).then(render); else { S.settings.notif = false; notifSync(false); save(); } }
+  if(e.target.id === "flipOn"){ S.settings.flip = e.target.checked; save(); }
   if(e.target.id === "nTime" && e.target.value){ S.settings.remind = e.target.value; save(); notifSync(false); }
   if(e.target.id === "prof"){
     const v = +e.target.value, auto = S.model ? S.model.auto : null;
@@ -2057,6 +2567,15 @@ function dayTap(d){
   if(ui.rangeStart && ui.rangeEnd){ ui.rangeStart = ui.rangeEnd = null; }
   ui.sel = d; if(d.slice(0,7) !== ui.calMonth) ui.calMonth = d.slice(0,7); render();
 }
+let holdT = null, held = false;
+document.addEventListener("pointerdown", e => {
+  held = false; const hb = e.target.closest("[data-hold]"); clearTimeout(holdT);
+  if(hb && !hb.closest(".done")) holdT = setTimeout(() => { held = true; buzz(); partSheet(hb.dataset.hold, hb.dataset.id); }, 480);
+  if(e.target.closest(".mz")){ wiping = true; wipeAt(e.clientX, e.clientY); }
+});
+document.addEventListener("pointermove", e => { if(wiping) wipeAt(e.clientX, e.clientY); });
+["pointerup","pointercancel"].forEach(ev => document.addEventListener(ev, () => { clearTimeout(holdT); wiping = false; }));
+document.addEventListener("click", e => { if(held){ held = false; if(e.target.closest("[data-hold],.scrim")){ e.stopPropagation(); e.preventDefault(); } } }, true);
 document.addEventListener("pointerdown", e => {
   if(e.target.closest(".qsz button")) e.preventDefault();
   const day = e.target.closest(".day"); if(!day || ui.tab !== "cal") return;
@@ -2064,7 +2583,7 @@ document.addEventListener("pointerdown", e => {
   pressT = setTimeout(() => { pressed = true; buzz(); ui.rangeStart = day.dataset.day; ui.rangeEnd = null; ui.sel = day.dataset.day; render(); say(lineFor("cal"), true); }, 450);
 });
 ["pointerup","pointercancel","pointermove"].forEach(ev => document.addEventListener(ev, e => { if(ev !== "pointermove" || Math.abs(e.movementY) > 6 || Math.abs(e.movementX) > 6) clearTimeout(pressT); }));
-document.addEventListener("contextmenu", e => { if(e.target.closest(".day")) e.preventDefault(); });
+document.addEventListener("contextmenu", e => { if(e.target.closest(".day,[data-hold],.mz")) e.preventDefault(); });
 
 /* ---------- team dashboard sync: send events, get messages and settings ---------- */
 const CLOUD = window.CHISEL_CLOUD || {};
@@ -2074,7 +2593,8 @@ function deviceInfo(){
   return {name:(p.name || "").slice(0, 40), score:S.model ? Math.round(S.model.score) : (p.score == null ? null : p.score), color:p.color || "", version:VERSION, platform:native ? "android" : "web",
     extra:{notif:!!S.settings.notif, habits:S.habits.length, lang:navigator.language || "", level:level(S.xp), coins:S.coins,
       model:S.model ? {score:S.model.score, auto:S.model.auto, onb:S.model.onb, beh:S.model.beh, w:S.model.w, manual:S.model.manual, style:S.model.style, m:S.model.m, hour:S.model.hour, ignoreRate:S.model.ignoreRate, ignoredInRow:S.model.ignoredInRow} : null,
-      target:dailyTarget(), streak:streak(), week:weekDays(), look:{color:S.look.color, hat:S.look.hat, face:S.look.eyes, owned:Object.keys(S.owned).length}}};
+      target:dailyTarget(), streak:streak(), week:weekDays(),
+      camp:S.camp && !S.camp.demo ? (() => { const r = campCalc(); return {day:r.n, pieces:r.total, waiting:r.waiting.length, active:r.act, min:campMinutes(), done:!!S.camp.finished}; })() : null, look:{color:S.look.color, hat:S.look.hat, face:S.look.eyes, owned:Object.keys(S.owned).length}}};
 }
 async function sync(keepalive){
   if(!CLOUD.url || !CLOUD.key || syncing) return;
@@ -2109,10 +2629,11 @@ function dailyModelLog(){ computeModel(); if(S.modelDay !== today() && S.profile
 function opened(){ const n = rollover(); log("app_opened", {cold:false, rolled:n}); S.lastDay = today(); reconcileSent(); dailyModelLog(); checkMissed(); return n; }
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
-  if(document.hidden){ hiddenAt = Date.now(); saveNow(); sync(true); return; }
+  if(document.hidden){ faceCand = null; hiddenAt = Date.now(); saveNow(); sync(true); return; }
   if(hiddenAt && Date.now() - hiddenAt > 30000){ sess = {start:Date.now(), taps:0, first:false}; opened(false); notifSync(false); sync(); if(!ob){ render(); say(lineFor(ui.tab), true); } }
+  if(S.carving && !cvDecide) cvPaint();
 });
-if(AppP){ try{ AppP.addListener("backButton", () => { if(ob && ob.step){ ob.step--; obRender(); } else if(sheetOpen) closeSheet(); else if(ui.tab !== "today") go("today"); else AppP.exitApp(); }); }catch(e){} }
+if(AppP){ try{ AppP.addListener("backButton", () => { if(S.carving){ if(!cvDecide) cvPause(); } else if(ob && ob.step){ ob.step--; obRender(); } else if(sheetOpen) closeSheet(); else if(ui.tab !== "today") go("today"); else AppP.exitApp(); }); }catch(e){} }
 
 /* ---------- start ---------- */
 S.look = Object.assign({}, DEFAULT_LOOK, S.look);
@@ -2121,7 +2642,8 @@ const rolledNow = rollover();
 reconcileSent(); dailyModelLog(); checkMissed();
 notifListeners();
 if(!S.profile) startOnboarding();
-render(); say(lineFor("today"), true);
+if(S.camp && S.camp.finished == null) campCheck();
+render(); cvRestore(); say(lineFor("today"), true);
 if(rolledNow) setTimeout(() => toast(`${rolledNow} unfinished task${rolledNow > 1 ? "s" : ""} moved to today`), 600);
 $("#app").hidden = false; $("#boot").remove(); clearTimeout(window.__slow);
 log("app_opened", {cold:true, loadMs:Math.round(performance.now()), scriptMs:Math.round(performance.now() - T0), rolled:rolledNow}); S.lastDay = today();
@@ -2137,7 +2659,7 @@ syncLoop();
       if(/^[0-9a-f]{40}$/.test(sha) && m[1].toLowerCase() !== sha){ save(); location.replace(`https://raw.githack.com/BarkinK7/Chisel/${sha}/www/index.html${location.search}${location.hash}`); } })
     .catch(() => {});
 })();
-window.__chisel = {S, parseQuick, render, sync, computeModel, planNudges, candidates, checkMissed, dailyTarget, streak, weekDays};
+window.__chisel = {S, campCalc, carveStart, carveEnd, cvPause, markPart, demoCamp, flipped, statueSVG, nudgeCap, askMin, blockLen, streakFrom, parseQuick, render, sync, computeModel, planNudges, candidates, checkMissed, dailyTarget, streak, weekDays};
 }catch(err){ clearTimeout(window.__slow); window.__fail("Something went wrong while loading (" + (err && err.message ? err.message : err) + ")."); }
 </script>
 </body>

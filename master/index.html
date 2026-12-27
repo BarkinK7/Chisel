@@ -158,11 +158,11 @@ function demoData(){
   names.forEach((nm, i) => {
     const did = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12), start = now - (R(12) + 1) * 864e5;
     const sc = R(101), st = sc >= 50 ? "striver" : "starter";
-    dev.push({id:did, name:nm, score:sc, color:"clay", version:"0.2.0", platform:i % 4 ? "android" : "web", info:{notif:i % 3 !== 0, habits:1, lang:"tr-TR", level:1 + R(4), coins:R(300), target:st === "striver" ? 3 + R(4) : 1 + R(3), streak:R(9), week:R(5),
-      model:{score:sc, auto:sc, onb:R(101), beh:R(101), w:.7 * Math.min(1, (R(10) + 1) / 7), manual:null, style:st, hour:8 + R(14), ignoreRate:R(70), ignoredInRow:R(3), m:{openDays:1 + R(7), completion:30 + R(70), addsPerDay:+(R(50) / 10).toFixed(1), trend:["up","flat","down"][R(3)], goalsActive:R(3), goalRate:R(2) ? R(101) : null, activeDays14:1 + R(13)}},
+    dev.push({id:did, name:nm, score:sc, color:"clay", version:"0.3.0", platform:i % 4 ? "android" : "web", info:{notif:i % 3 !== 0, habits:1, lang:"tr-TR", level:1 + R(4), coins:R(300), target:st === "striver" ? 3 + R(4) : 1 + R(3), streak:R(9), week:R(5),
+      model:{score:sc, auto:sc, onb:R(101), beh:R(101), w:.7 * Math.min(1, (R(10) + 1) / 7), manual:null, style:st, hour:8 + R(14), ignoreRate:R(70), ignoredInRow:R(3), m:{openDays:1 + R(7), completion:30 + R(70), addsPerDay:+(R(50) / 10).toFixed(1), trend:["up","flat","down"][R(3)], goalsActive:R(3), goalRate:R(2) ? R(101) : null, activeDays14:1 + R(13)}}, camp:i % 3 ? {day:1 + R(40), pieces:R(6), waiting:R(2), active:1 + R(25), min:R(400), done:false} : null,
       look:{color:"clay", hat:["cap","beanie",null][R(3)], face:null, owned:R(4)}}, first_seen:new Date(start).toISOString(), last_seen:new Date(now - R(3) * 864e5 - R(36e5)).toISOString()});
-    const push = (t, at, d) => ev.push({id:id++, device_id:did, t, at:new Date(at).toISOString(), d:d || {}, v:"0.2.0"});
-    const SITS = ["habit","morning","evening","rolled","step","deadline","missed","week","comeback","level"];
+    const push = (t, at, d) => ev.push({id:id++, device_id:did, t, at:new Date(at).toISOString(), d:d || {}, v:"0.3.0"});
+    const SITS = ["unfinished","habit","morning","evening","rolled","step","deadline","missed","week","comeback","level"];
     ["regular","miss","drive"].forEach((q, k) => push("onboarding_answered", start + 5000 + k*4000, {q, a:["start","onoff","steady"][R(3)]}));
     push("onboarding_done", start + 20000 + R(60000), {ms:40000 + R(90000), screens:5, score:R(101), habit:true});
     for(let d = 0; d < 12; d++){
@@ -179,8 +179,10 @@ function demoData(){
       if(R(2)) push("habit_checked", day + 4000e3, {day:d + 1});
       if(R(3) === 0) push("task_rolled_over", day + 3600e3, {times:1});
       for(let k = 0, nn = R(4); k < nn; k++){ const sit = SITS[R(SITS.length)]; push("notification_sent", day + (30000 + k * 9000) * 1e3, {sit}); if(R(5) < 2) push("notification_opened", day + (30000 + k * 9000 + 100) * 1e3, {sit, action:R(2) ? "done" : "tap"}); }
-      if(R(4) === 0) push("bonus", day + 3800e3, st === "striver" ? {kind:"best_day", count:3 + R(4)} : {kind:"surprise", coins:3 + R(6)});
-      if(R(7) === 0) push(st === "striver" ? "makeup_offered" : "rest_day_used", day + 3500e3, {});
+      if(R(4) === 0) push("bonus", day + 3800e3, st === "striver" ? {kind:"full_week", coins:60} : {kind:"surprise", coins:3 + R(6)});
+      if(R(7) === 0) push(st === "striver" ? "skip_offered" : "rest_day_used", day + 3500e3, {});
+      if(d === 0) push("camp_joined", day + 3500e3, {style:st}); if(R(3)) push("carve_done", day + 3750e3, {min:3 + R(24), kind:"task", out:R(3) ? "done" : "some", via:R(2) ? "flip" : "tap", nudged:R(10) > 5, ask:5, coins:3 + R(24), week:1 + Math.floor(d / 7)});
+      if(d % 7 === 4) push("piece_freed", day + 3760e3, {i:Math.floor(d / 7), day:d + 1, late:false}); if(R(9) === 0) push("treat_bought", day + 3900e3, {price:40});
       if(R(8) === 0) push("item_bought", day + 3900e3, {item:["cap","beanie","glasses","party","rose","headphones"][R(6)], price:40 + R(100)});
       if(R(3) === 0) push("voice_used", day + 3605e3, {chars:12 + R(20)});
     }
@@ -220,7 +222,13 @@ function metrics(){
   const items = {}; ev.filter(e => e.t === "item_bought").forEach(e => { const k = (e.d && e.d.item) || "?"; items[k] = (items[k] || 0) + 1; });
   const sizes = {}; ev.filter(e => e.t === "task_added" && e.d && e.d.size).forEach(e => { const k = {s:"Small", m:"Medium", l:"Big"}[e.d.size] || e.d.size; sizes[k] = (sizes[k] || 0) + 1; });
   const bonus = {}; ev.filter(e => e.t === "bonus").forEach(e => { const k = (e.d && e.d.kind) || "?"; bonus[k] = (bonus[k] || 0) + 1; });
-  return {sitSent, sitOpen, nDays, overCap, styles, items, sizes, bonus, users, dau:activeOn(t), wau, firsts, kr1, obs, cnt, adds, tasksOnly, ret, days14, activeOn, evByDay, taps, onbDone, firstWin, cameBack};
+  /* carving: minutes, how it started, continued within 48 hours, started without a nudge per camp week */
+  const cv = ev.filter(e => e.t === "carve_done"), carve = {n:cv.length, min:0, coins:0, mins:[], via:{}, unfinished:0, left48:0, back48:0, late:ev.filter(e => e.t === "piece_freed" && e.d && e.d.late).length, wk:[...Array(9)].map(() => [0, 0])};
+  cv.forEach(e => { const d = e.d || {}; carve.min += d.min || 0; carve.coins += d.coins || 0; carve.mins.push(d.min || 0); carve.via[d.via || "?"] = (carve.via[d.via || "?"] || 0) + 1;
+    if(d.week){ const w = carve.wk[Math.min(8, d.week - 1)]; w[1]++; if(!d.nudged) w[0]++; }
+    if(d.out === "some"){ carve.unfinished++; const at = new Date(e.at).getTime(), back = ev.some(x => x.device_id === e.device_id && (x.t === "carve_done" || x.t === "task_completed") && new Date(x.at).getTime() > at + 1000 && new Date(x.at).getTime() < at + 48 * 36e5);
+      if(back || Date.now() - at > 48 * 36e5){ carve.left48++; if(back) carve.back48++; } } });
+  return {carve, sitSent, sitOpen, nDays, overCap, styles, items, sizes, bonus, users, dau:activeOn(t), wau, firsts, kr1, obs, cnt, adds, tasksOnly, ret, days14, activeOn, evByDay, taps, onbDone, firstWin, cameBack};
 }
 
 /* ---------- views ---------- */
@@ -264,10 +272,19 @@ function viewOverview(m){
   const sits = [...new Set(Object.keys(m.sitSent).concat(Object.keys(m.sitOpen)))].sort((a, b) => (m.sitSent[b] || 0) - (m.sitSent[a] || 0));
   const sentAll = Object.values(m.sitSent).reduce((a, b) => a + b, 0), openAll = Object.values(m.sitOpen).reduce((a, b) => a + b, 0);
   const models = D.devices.map(d => d.info && d.info.model).filter(Boolean), avg = f => { const v = models.map(f).filter(x => x != null && !isNaN(x)); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-  h += `<h2>OKR 2 key results, all users</h2><div class="grid g2">
+  const K = m.carve, lab = {tap:"1 tap", flip:"Phone face down", moss:"After wiping moss"};
+  h += `<h2>OKR 2 · carving, all users</h2><div class="grid g2">
+    <div class="card"><b>KR1–KR3 · carving and effort coins</b><p><b>${K.n}</b> carvings, <b>${K.min}</b> minutes, median <b>${med(K.mins) ?? "–"}</b> min. <b>${K.coins}</b> coins paid for minutes. ${pct(K.unfinished, K.n)} ended unfinished and still got paid.</p>${hbars(Object.fromEntries(Object.entries(K.via).map(([k, v]) => [lab[k] || k, v])), 4)}</div>
+    <div class="card"><b>KR4 · called back</b><p>“Unfinished” nudges: ${m.sitSent.unfinished || 0} sent, <b>${pct(m.sitOpen.unfinished || 0, m.sitSent.unfinished || 0)}</b> opened. Unfinished stones continued within 48 hours: <b>${pct(K.back48, K.left48)}</b> (${K.back48}/${K.left48}). Target: 50%.</p></div>
+    <div class="card"><b>KR5 · Starter and Striver rules at work</b>${hbars({"Missed day forgiven (Starter)":m.cnt.rest_day_used || 0, "Skip day offered (Striver)":m.cnt.skip_offered || 0, "Skip day spent (Striver)":m.cnt.skip_day_used || 0, "Surprise coins (Starter)":m.bonus.surprise || 0, "Did a part of it":m.cnt.partly_done || 0, "Moved for overload":m.cnt.task_moved || 0}, 6)}</div>
+    <div class="card"><b>Rewards used</b>${hbars({"Special camp rewards earned":m.cnt.camp_reward || 0, "Stone, chisel or robe put on":m.cnt.reward_used || 0, "Treat tickets bought":m.cnt.treat_bought || 0, "Treat tickets used":m.cnt.treat_used || 0}, 4)}</div></div>`;
+  h += `<h2>OKR 3 · the 60-day camp, all users</h2><div class="grid g2">
+    <div class="card"><b>KR5 · carvings started without a nudge</b>${K.wk.some(x => x[1]) ? bars(K.wk.slice(0, 8).map(x => x[1] ? Math.round(x[0] / x[1] * 100) : 0), K.wk.slice(0, 8).map((_, i) => "W" + (i + 1))) : `<p class="muted">No camp carvings yet.</p>`}<p class="small muted">Percent of carvings per camp week. It should rise from week 6.</p></div>
+    <div class="card"><b>KR1 and KR3 · camp and comeback</b>${hbars({"Joined the camp":m.cnt.camp_joined || 0, "Pieces freed":m.cnt.piece_freed || 0, "Late pieces freed":K.late, "Moss shown":m.cnt.moss_shown || 0, "Moss wiped":m.cnt.moss_wiped || 0, "Came back":m.cnt.comeback || 0, "Finished 60 days":m.cnt.camp_finished || 0}, 8)}</div>
+    <div class="card" style="grid-column:1/-1"><b>Where people are in their 60 days</b><table><tr><th>Person</th><th>Day</th><th>Pieces</th><th>Waiting</th><th>Days of effort</th><th>Minutes</th></tr>${D.devices.filter(d => d.info && d.info.camp).map(d => { const c = d.info.camp; return `<tr><td>${devName(d)}</td><td>${c.done ? "finished" : c.day}</td><td>${c.pieces}/8</td><td>${c.waiting}</td><td>${c.active}</td><td>${c.min}</td></tr>`; }).join("") || `<tr><td colspan="6" class="muted">Nobody is in the camp yet</td></tr>`}</table></div></div>`;
+  h += `<h2>First version of OKR 2 · user model and nudges</h2><div class="grid g2">
     <div class="card"><b>KR1 · user model</b>${hbars(m.styles, 3)}<p class="small">Average over ${models.length} people: opens ${avg(x => x.m && x.m.openDays) ?? "–"}/7 days, finishes ${avg(x => x.m && x.m.completion) ?? "–"}% of what's planned, behaviour weight ${avg(x => x.w * 100) ?? "–"}%. ${models.filter(x => x.manual != null).length} set their style by hand.</p></div>
     <div class="card"><b>KR2 · nudge cap and throttling</b><p>${sentAll} nudges sent, <b>${pct(openAll, sentAll)}</b> opened. Most in one day for one person: <b>${m.nDays.length ? Math.max(...m.nDays) : 0}</b> (cap ${D.config.notif_cap || 3}). Days over the cap: <b>${m.overCap}</b>. Average ignore rate ${avg(x => x.ignoreRate) ?? "–"}%.</p></div>
-    <div class="card"><b>KR3 · Starter vs Striver adaptation</b>${hbars({"Rest days used (Starter)":m.cnt.rest_day_used || 0, "Make-up offered (Striver)":m.cnt.makeup_offered || 0, "Make-up won (Striver)":m.cnt.makeup_done || 0, "Surprise coins (Starter)":m.bonus.surprise || 0, "Best-day bonus (Striver)":m.bonus.best_day || 0, "Moved for overload":m.cnt.task_moved || 0}, 6)}</div>
     <div class="card"><b>KR4 · situations</b><table><tr><th>Situation</th><th>Sent</th><th>Opened</th><th>Rate</th></tr>${sits.map(k => `<tr><td>${esc(k)}</td><td>${m.sitSent[k] || 0}</td><td>${m.sitOpen[k] || 0}</td><td>${pct(m.sitOpen[k] || 0, m.sitSent[k] || 0)}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No nudges yet</td></tr>`}</table></div>
     <div class="card"><b>Task size picked</b>${hbars(m.sizes, 3)}</div>
     <div class="card"><b>Coins spent on Chip</b>${Object.keys(m.items).length ? hbars(m.items, 12) : `<p class="muted">Nothing bought yet.</p>`}<p class="small muted">${m.cnt.level_reward || 0} level rewards given.</p></div></div>`;

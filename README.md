@@ -1,4 +1,4 @@
-# Chisel MVP · OKR 1 + OKR 2 demo (branch `okr1-mvp`)
+# Chisel MVP · OKR 1, 2 and 3 (branch `okr1-mvp`)
 
 This branch rebuilds Chisel as a lean MVP for the ID455 OKR 1 deliverable: *logging a task and getting rewarded is faster than opening the feed.* The old app on `main` is untouched.
 
@@ -13,6 +13,19 @@ This branch rebuilds Chisel as a lean MVP for the ID455 OKR 1 deliverable: *logg
 - **Adaptation (KR3).** Starter: daily target 1–3, 4-of-7-days week instead of a streak, a missed day becomes a rest day, surprise coins, overload warning with a "Move" button. Striver: target = best day + 1, daily streak, a missed day becomes a make-up challenge, best-day bonus.
 - **Situations (KR4).** 10 situations × 2 tones = 20 messages, each with a "Why this": habit, morning, evening, rolled, step, deadline, missed, week, comeback, level.
 - **Also:** task size (Small/Medium/Big) and "Make it a goal" while adding; calendar tasks listed under Goals > Planned tasks; level-ups now give coins and items; Chip's wardrobe (hats, glasses, colors) to spend coins on.
+
+### 0.3.0 · carve yourself in 60 days (OKR 2 and OKR 3, rewritten 28 Dec)
+
+- **Two ways to do a task.** Mark it later as usual, or do it together: tap **Carve**, or put the phone face down on Today or Stone. Picking it up pauses and shows the minutes. No sound, no vibration, no alarm, and nudges are held back while carving.
+- **A part of it counts.** Hold the circle (or open the task): *A little*, *Half*, *All of it*. The rest of the reward comes when it is finished.
+- **Effort coins.** 1 coin and 1 XP per minute, up to 60 coins a day, finished or not.
+- **Called back.** An unfinished task is first on Home and gets up to 2 nudges with a picture of the stone, then silence.
+- **The 60-day camp (Stone tab).** Your own Chip stands in a stone. Each week with enough days of effort frees one of 8 pieces. A missed piece waits and extra days free it later. After day 60, with all pieces out, one last effort steps it off the stone.
+- **Starter and Striver rules.** Week goal 4 of 7 / 7 of 7 with 2 skip days; blocks 5→10→20 min / 25 min; missed day forgiven / spend a skip day; small surprises / bigger full-week rewards; put-off tasks come back smaller (40, 20, 5 min) / same size.
+- **Moss.** After 2 quiet days moss grows. Wipe it off, a 2-minute carve starts, and the first effort pays 15 coins extra.
+- **Using rewards.** Workshop (stones, chisels, robes), 4 camp-only rewards, and *Treats*: tickets for real breaks, bought with coins and used whenever.
+- **Getting quieter.** From week 6 one nudge a day and fewer surprises, none in the last 4 days. The dashboard shows how many carvings start without a nudge, week by week.
+- **For demos:** Me > Admin view > Demo stone jumps to day 1, 7, 21, 35, 56, 60 or 3 quiet days, and puts your real stone back after.
 
 ## Master app: see everyone's data and step in
 
