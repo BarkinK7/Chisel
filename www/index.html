@@ -1516,6 +1516,7 @@ function wardrobeBuy(){
 /* ---------- effort, the 60-day camp and the stone ---------- */
 const PNAME = ["the hand with the chisel","the other hand","the face","the shoulders","the chest","the robe","one leg","the other leg"];
 const PSHORT = ["your chisel hand","your other hand","your face","your shoulders","your chest","your robe","your leg","your last leg"];
+const stillIn = i => `${PSHORT[i].replace(/^y/, "Y")} ${i === 3 ? "are" : "is"} still in the stone`;
 const CAMP_LEN = 60, CARVE_CAP_MIN = 120, COIN_CAP = 60;
 /* any effort counts for a day: something finished, a part of it, or a minute carved */
 const effOf = k => (S.eff && S.eff[k]) || {m:0, p:0};
@@ -1568,7 +1569,7 @@ function figure(o){
 const MILE = {
   0:{n:"Master’s chisel", d:"Your first special tool", kit:["tool","copper"]},
   2:{n:"Open eyes",       d:"Your figure wakes up and looks at you"},
-  4:{n:"Golden vein",     d:"A rare stone you can’t buy", kit:["mat","goldvein"]},
+  4:{n:"Golden vein",     d:"A rare stone with gold running through it", kit:["mat","goldvein"]},
   8:{n:"Bronze you",      d:"A bronze figure, a laurel and the replay of your 60 days", kit:["mat","bronze"]}
 };
 const MILE_WHEN = {0:"Week 1 · hand", 2:"Week 3 · face", 4:"Week 5 · chest", 8:"Day 60 · off the stone"};
@@ -1786,7 +1787,7 @@ function heroCard(){
     return `<div class="hero"><div class="hst mz">${figure({moss:true, wiped:S.wiped})}</div><div class="hb"><small>Day ${r.n} of ${CAMP_LEN}</small><b>Some moss grew on you</b><p>Wipe it off with your finger. Nothing is lost, and 15 coins wait for your first effort.</p><button class="btn" data-act="mosswipe">Wipe it off</button></div></div>`; }
   const wait = r.waiting.length && r.cur !== r.waiting[0] ? ` · ${r.waiting.length} waiting` : "";
   const head = half ? `${esc(half.title.length > 34 ? half.title.slice(0, 34) + "…" : half.title)} is half carved` : r.cur >= 0 ? `${r.waiting.includes(r.cur) ? "Still waiting" : "This week"}: ${PNAME[r.cur]}` : r.all ? `${Math.max(0, CAMP_LEN - r.n)} day${CAMP_LEN - r.n === 1 ? "" : "s"} until you step off` : "This week’s piece is out";
-  const sub = half ? (half.half.min ? `${half.half.min} min in. ` : "") + (r.cur >= 0 ? `${PSHORT[r.cur].replace(/^y/, "Y")} is still in the stone.` : "") : r.cur >= 0 ? `${r.curNeed - r.have} more day${r.curNeed - r.have === 1 ? "" : "s"} and it breaks free${wait}` : r.all && r.n >= CAMP_LEN ? "One last effort today." : "Extra days are a bonus.";
+  const sub = half ? (half.half.min ? `${half.half.min} min in. ` : "") + (r.cur >= 0 ? stillIn(r.cur) + "." : "") : r.cur >= 0 ? `${r.curNeed - r.have} more day${r.curNeed - r.have === 1 ? "" : "s"} and it breaks free${wait}` : r.all && r.n >= CAMP_LEN ? "One last effort today." : "Extra days are a bonus.";
   return `<div class="hero"><div class="hst" data-act="tab" data-tab="stone">${figure({})}</div><div class="hb"><small>Day ${r.n}${r.n <= CAMP_LEN ? ` of ${CAMP_LEN}` : ""} · ${weekText(r)}</small><b>${head}</b><p>${sub}</p>${dots()}<button class="btn" data-act="carve">${CHISEL} ${half ? "Continue" : "Carve"} · ${half && !isStriver() ? Math.min(askMin(half), blockLen()) : blockLen()} min</button></div></div>${tail}`;
 }
 /* weeks in a row in which the goal was reached (the running week counts once it is won) */
@@ -2182,11 +2183,11 @@ function closeSheet(now){
 function taskSheet(t){
   const g = goalOf(t);
   openSheet(`<h3>${g ? "Step" : "Task"}</h3><input class="field" id="sTitle" value="${esc(t.title)}">
-    ${g ? `<p class="sub" style="margin-top:8px">Part of <b>${esc(g.title)}</b></p>` : `<div class="seg">${Object.entries(SIZES).map(([k,z]) => `<button data-act="size" data-k="${k}" class="${(t.size || "m") === k ? "on" : ""}">${z.n}<small>+${z.xp} XP · +${z.c}</small></button>`).join("")}</div>`}
+    ${t.done ? "" : `<div class="lab">How much is done?</div><div class="parts"><button data-act="part" data-n="1" class="${t.part === 1 ? "on" : ""}"><i style="--p:.25"></i>A little</button><button data-act="part" data-n="2" class="${t.part === 2 ? "on" : ""}"><i style="--p:.5"></i>Half</button><button data-act="part" data-n="4"><i style="--p:1"></i>All of it</button></div>`}
+    ${g ? `<p class="sub" style="margin-top:8px">Part of <b>${esc(g.title)}</b></p>` : `<div class="lab">Size</div><div class="seg" style="margin-top:0">${Object.entries(SIZES).map(([k,z]) => `<button data-act="size" data-k="${k}" class="${(t.size || "m") === k ? "on" : ""}">${z.n}<small>+${z.xp} XP · +${z.c}</small></button>`).join("")}</div>`}
     <div class="lab">When & where</div><input class="field" id="sPlan" value="${esc(t.plan || "")}" placeholder="e.g. 8 pm at my desk (optional)" style="font-size:15px">
     <div class="lab">Day</div><div class="chips" style="margin-top:0"><button data-act="sday" data-d="${today()}" class="${t.date === today() ? "on" : ""}">Today</button><button data-act="sday" data-d="${addDays(today(),1)}" class="${t.date === addDays(today(),1) ? "on" : ""}">Tomorrow</button><button data-act="sday" data-d="${addDays(weekStart(today()),7)}">Next week</button><input type="date" id="sDate" value="${t.date}" class="field" style="width:auto;padding:6px 8px;font-size:14px"></div>
     ${g ? "" : `<div class="lab">Too big?</div><div class="chips" style="margin-top:0"><button data-act="split" data-n="0">Split · all today</button><button data-act="split" data-n="3">Split · over 3 days</button><button data-act="split" data-n="7">Split · over a week</button></div>`}
-    ${t.done ? "" : `<div class="lab">How much is done?</div><div class="parts"><button data-act="part" data-n="1" class="${t.part === 1 ? "on" : ""}"><i style="--p:.25"></i>A little</button><button data-act="part" data-n="2" class="${t.part === 2 ? "on" : ""}"><i style="--p:.5"></i>Half</button><button data-act="part" data-n="4"><i style="--p:1"></i>All of it</button></div>`}
     <div class="acts">${t.done ? `<button class="btn wide" data-act="sdone">Mark as not done</button>` : `<button class="btn wide" data-act="carve" data-k="task" data-id="${t.id}">${CHISEL} Do it now, together</button>`}<button class="btn red" data-act="sdel">Delete</button><button class="btn ghost" data-act="sclose">Close</button></div>`);
   sheetCtx = {kind:"task", id:t.id, what:"task"};
   $("#sTitle").addEventListener("change", e => { const v = e.target.value.trim(); if(v){ t.title = v; save(); } });
@@ -2355,7 +2356,7 @@ const NOTE = {
   step:    {s:["A small step for {goal}", "Today’s step: “{step}”."], v:["{goal}", "Step {si}/{sn} is due today: “{step}”."], why:"a step of one of your goals is planned for today"},
   deadline:{s:["{goal} ends {when}", "{sleft} step{sls} left. One today keeps it easy."], v:["{goal}: deadline {when}", "{sleft} step{sls} to go. Finish strong."], why:"one of your goals ends within 2 days"},
   missed:  {s:["Fresh start", "Yesterday was a rest day, no problem. One small thing today?"], v:["Yesterday was quiet", "Spend a skip day or carve {need} minutes today. Your {streak}-day streak is still there."], why:"nothing got done yesterday"},
-  unfinished:{s:["{piece} is still in the stone", "“{task}” is half carved. {ask} minutes?"], v:["{piece} is still in the stone", "“{task}” is waiting. {ask} minutes on it."], why:"you left something half done"},
+  unfinished:{s:["{piece}", "“{task}” is half carved. {ask} minutes?"], v:["{piece}", "“{task}” is waiting. {ask} minutes on it."], why:"you left something half done"},
   week:    {s:["Almost there", "{week}/{wgoal} days this week. One thing today gets you closer."], v:["{streak}-day streak", "Finish one thing today to keep it alive."], why:"your weekly goal or streak needs one thing today"},
   comeback:{s:["Some moss grew on your stone", "Two minutes wipes it off. Nothing is lost."], v:["Moss on your stone", "Wipe it off with 2 minutes. Everything you carved is still there."], why:"you haven’t opened Chisel for 2 days"},
   level:   {s:["So close", "One more task and Chip reaches level {lv}."], v:["Level {lv} in reach", "{xpleft} XP to go. One Medium task does it."], why:"you’re close to the next level"}
@@ -2370,7 +2371,7 @@ function candidates(day){
   const add = (sit, hour, vals, extra) => { const N = NOTE[sit], [ti, bo] = N[tone]; out.push({sit, at:at(day, hour), title:fill(ti, vals).slice(0, 60), body:fill(bo, vals).slice(0, 160), why:N.why, extra:extra || {}}); };
   if(paused(day)) return out;
   const hf = S.tasks.find(x => !x.done && x.half && diffDays(x.half.day, day) >= 1 && diffDays(x.half.day, day) <= 2);          /* two calls, then silence */
-  if(hf){ const r = campOn() ? campCalc() : null; add("unfinished", Math.min(21.5, hourL), {piece:r && r.cur >= 0 ? PSHORT[r.cur].replace(/^y/, "Y") : "A piece", task:hf.title, ask:isStriver() ? askMin(hf) : Math.min(askMin(hf), blockLen())}, {task:hf.id}); }
+  if(hf){ const r = campOn() ? campCalc() : null; add("unfinished", Math.min(21.5, hourL), {piece:r && r.cur >= 0 ? stillIn(r.cur) : "Something waits in the stone", task:hf.title, ask:isStriver() ? askMin(hf) : Math.min(askMin(hf), blockLen())}, {task:hf.id}); }
   const h = S.habits[0];
   if(h && !h.log[day]) add("habit", rh + rm / 60, {habit:h.title, anchor:h.anchor, hday:diffDays(h.start, day) + 1}, {hid:h.id});
   if(day > t && doneOnDay(t) === 0 && S.profile){ const st = streakFrom(addDays(t, -1)); add("missed", 9, {need:blockLen(), streak:st}); }
